@@ -1,13 +1,6 @@
 import {ImageIcon} from '@sanity/icons/Image'
 import {defineField, defineType} from 'sanity'
 import {CurrentImage} from '../components/CurrentImage'
-import {supportsMobileImage} from '../../cms/image-targets.mjs'
-import {REGISTRY} from '../lib/registry'
-
-const slotsWithMobile = new Set(
-  Object.values(REGISTRY.pages).flatMap(page => page.images.filter(supportsMobileImage).map(slot => slot.id)),
-)
-
 const imageOptions = {hotspot: true, accept: 'image/jpeg,image/png,image/webp'}
 const isSvg = (assetRef?: string) => assetRef?.endsWith('-svg')
 
@@ -32,25 +25,11 @@ export const imageSlot = defineType({
     defineField({
       name: 'image',
       type: 'image',
-      title: 'Ảnh mới (BIO-A) · Ảnh chính',
+      title: 'Ảnh mới (BIO-A)',
       description:
-        'Tải JPEG, PNG hoặc WebP. Website dùng ảnh này cho các khung của vị trí, trừ bản điện thoại nếu bạn chọn ảnh riêng bên dưới. Để trống để dùng ảnh mặc định của website.',
+        'Chọn một ảnh JPEG, PNG hoặc WebP. Website tự căn ảnh cho các khung điện thoại, máy tính bảng và máy tính. Để trống để sử dụng ảnh mặc định.',
       options: imageOptions,
       validation: Rule => Rule.custom(value => !isSvg(value?.asset?._ref) || 'Chỉ nhận ảnh JPEG, PNG hoặc WebP'),
-    }),
-    defineField({
-      name: 'mobileImage',
-      type: 'image',
-      title: 'Ảnh riêng cho điện thoại (tùy chọn)',
-      description:
-        'Chọn ảnh có bố cục hợp với khung điện thoại. Với ảnh đầu Trang chủ, đặt chủ thể gần giữa và chừa nền phía trên cho chữ. Để trống để website cắt ảnh chính theo khung điện thoại.',
-      options: imageOptions,
-      hidden: ({document}) => typeof document?.slotId !== 'string' || !slotsWithMobile.has(document.slotId),
-      validation: Rule => Rule.custom((value, {document}) => {
-        if (!value?.asset || typeof document?.slotId !== 'string' || !slotsWithMobile.has(document.slotId)) return true
-        if (!(document.image as {asset?: unknown} | undefined)?.asset) return 'Hãy chọn ảnh chính trước khi chọn ảnh điện thoại'
-        return !isSvg(value.asset._ref) || 'Chỉ nhận ảnh JPEG, PNG hoặc WebP'
-      }),
     }),
     defineField({name: 'altVi', title: 'Mô tả ảnh (tiếng Việt)', description: 'Đọc bởi trình đọc màn hình và Google. Ví dụ: "Dây chuyền chiết rót kem tại nhà máy Bio-A".', type: 'string', validation: altRule('VI')}),
     defineField({name: 'altEn', title: 'Mô tả ảnh (tiếng Anh)', type: 'string', validation: altRule('EN')}),
@@ -62,6 +41,8 @@ export const imageSlot = defineType({
       components: {input: CurrentImage},
     }),
     defineField({name: 'frameInfo', title: 'Khung ảnh', type: 'string', readOnly: true, hidden: true}),
+    // Keep existing documents valid while removing this field from every editor form.
+    defineField({name: 'mobileImage', type: 'image', readOnly: true, hidden: true}),
     defineField({name: 'page', type: 'string', readOnly: true, hidden: true}),
     defineField({name: 'slotId', type: 'string', readOnly: true, hidden: true}),
     defineField({name: 'order', type: 'number', readOnly: true, hidden: true}),

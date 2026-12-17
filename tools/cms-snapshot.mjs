@@ -7,8 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import crypto from "node:crypto";
+import sharp from "sharp";
 import { legalApprovalValid } from "../cms/legal-hash.mjs";
-import { isMobileImageTarget, supportsMobileImage } from "../cms/image-targets.mjs";
 
 export class CmsError extends Error {}
 const fail = msg => { throw new CmsError(msg); };
@@ -41,7 +41,7 @@ async function http(url, init = {}, tries = 3){
 
 const IMG = `{crop, hotspot, "asset": asset->{_id, url, mimeType, "dim": metadata.dimensions}}`;
 const QUERY = `{
-  "images": *[_type == "imageSlot" && defined(image.asset)] | order(_id) {_id, slotId, altVi, altEn, "img": image${IMG}, "mobileImg": mobileImage${IMG}},
+  "images": *[_type == "imageSlot" && defined(image.asset)] | order(_id) {_id, slotId, altVi, altEn, "img": image${IMG}},
   "pages": *[_type match "page_*"] | order(_id),
   "blog": *[_type == "blogPost"] | order(_id) {..., "img": image${IMG}},
   "careers": *[_type == "career"] | order(_id) {..., "img": image${IMG}},
@@ -56,13 +56,14 @@ const slugOk = v => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v || "");
 const RASTER = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 // Rectangle (pixels) with the target ratio, inside the editor's crop, centred on the hotspot.
-export function rectFor(img, ratio){
+export function rectFor(img, ratio, limits){
   const W = img.asset.dim.width, H = img.asset.dim.height;
   const c = { top: 0, bottom: 0, left: 0, right: 0, ...(img.crop || {}) };
   const hs = { x: 0.5, y: 0.5, ...(img.hotspot || {}) };
   const x0 = c.left * W, x1 = (1 - c.right) * W, y0 = c.top * H, y1 = (1 - c.bottom) * H;
   let w = x1 - x0, h = y1 - y0;
   if (ratio){ if (w / h > ratio) w = h * ratio; else h = w / ratio; }
+  if (limits){ w = Math.min(w, limits.w); h = Math.min(h, limits.h); }
   const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
   const x = clamp(hs.x * W - w / 2, x0, x1 - w), y = clamp(hs.y * H - h / 2, y0, y1 - h);
   return { x: Math.round(x), y: Math.round(y), w: Math.max(1, Math.round(w)), h: Math.max(1, Math.round(h)) };
@@ -79,6 +80,57 @@ export function targetSize(target){
   return { ratio: nat.w / nat.h, width: Math.min(2400, Math.max(nat.w, Math.ceil(maxFrame * 2))), exact: intrinsic ? nat : null };
 }
 
+// Cover can crop the generated image again when its actual frame is narrower.
+// Extend the image edges when that crop would magnify a small part of the photo.
+export function imageFraming(img, target, width, height){
+  const coverFrames = Object.values(target.frames || {}).filter(frame =>
+    frame.w > 0 && frame.h > 0 && (frame.fit === "cover" || frame.bgSize === "cover"));
+  if (!coverFrames.length) return null;
+  const source = rectFor(img);
+  const shortSide = Math.min(source.w, source.h);
+  const visibleSide = Math.min(...coverFrames.flatMap(frame => [
+    Math.min(width, height * frame.w / frame.h),
+    Math.min(height, width * frame.h / frame.w)
+  ]));
+  const coverScale = Math.max(width / source.w, height / source.h);
+  if (visibleSide / coverScale >= shortSide * 0.65) return null;
+
+  const scale = visibleSide / (shortSide * 0.9);
+  const rect = rectFor(img, null, {w: width / scale, h: height / scale});
+  const w = Math.min(width, Math.max(1, Math.round(rect.w * scale)));
+  const h = Math.min(height, Math.max(1, Math.round(rect.h * scale)));
+  const left = Math.floor((width - w) / 2);
+  // Preserve the existing space for copy above the Home hero's mobile subject.
+  const belowCopy = target.kind === "source" && target.key.startsWith("section.block.block-title#0|");
+  const top = Math.round((height - h) * (belowCopy ? 0.72 : 0.5));
+  return {rect, w, h, edges: {left, top, right: width - w - left, bottom: height - h - top}};
+}
+
+async function extendImageEdges(body, edges){
+  const {data, info} = await sharp(body).extend({...edges, extendWith: "copy"})
+    .ensureAlpha().raw().toBuffer({resolveWithObject: true});
+  const {width, height, channels} = info;
+  const fade = Math.max(2, Math.round(Math.min(width, height) / 32));
+  const blurred = await sharp(data, {raw: {width, height, channels}})
+    .blur(fade * 1.5).raw().toBuffer();
+
+  // Soften the extended edge colors and blend the join inside the photograph.
+  for (let y = 0; y < height; y++){
+    const vertical = Math.min(edges.top ? y - edges.top : fade, edges.bottom ? height - edges.bottom - 1 - y : fade);
+    for (let x = 0; x < width; x++){
+      const horizontal = Math.min(edges.left ? x - edges.left : fade, edges.right ? width - edges.right - 1 - x : fade);
+      const weight = Math.max(0, Math.min(horizontal, vertical, fade)) / fade;
+      if (weight === 1) continue;
+      const offset = (y * width + x) * channels;
+      for (let channel = 0; channel < channels; channel++){
+        const index = offset + channel;
+        data[index] = Math.round(data[index] * weight + blurred[index] * (1 - weight));
+      }
+    }
+  }
+  return sharp(data, {raw: {width, height, channels}}).webp({quality: 82}).toBuffer();
+}
+
 export async function liveSnapshot({ pid, ds = "production", token, outDir, registry }){
   if (!/^[a-z0-9]{6,12}$/.test(pid || "")) fail("invalid SANITY_PROJECT_ID");
   if (!/^[a-z0-9_-]{1,64}$/.test(ds)) fail("invalid SANITY_DATASET");
@@ -93,21 +145,25 @@ export async function liveSnapshot({ pid, ds = "production", token, outDir, regi
   if (!data) fail("empty query result");
 
   const written = new Map();
-  async function saveImage(img, base, { ratio = null, width, exact = null }){
+  async function saveImage(img, base, { ratio = null, width, exact = null }, target){
     if (!img?.asset?.url || !img.asset.dim) fail("image without asset metadata: " + base);
     // Only raster formats are accepted: an uploaded SVG could carry script and would be served from the site origin.
     if (!RASTER.has(img.asset.mimeType)) fail(`image format ${img.asset.mimeType} not accepted (JPEG/PNG/WebP only): ${base}`);
     const id = img.asset._id.replace(/^image-/, "");
-    const r = rectFor(img, ratio);
+    const original = rectFor(img, ratio);
     let W, H;
     if (exact){ W = exact.w; H = exact.h; }
-    else { W = Math.min(width, r.w); H = Math.max(1, Math.round(W / (ratio || r.w / r.h))); }
-    const q = `rect=${r.x},${r.y},${r.w},${r.h}&w=${W}&h=${H}&fit=scale&fm=webp&q=82`;
-    const file = `${base}-${sha256(id + "?" + q).slice(0, 10)}-${W}x${H}.webp`;
+    else { W = Math.min(width, original.w); H = Math.max(1, Math.round(W / (ratio || original.w / original.h))); }
+    const framing = target && !exact ? imageFraming(img, target, W, H) : null;
+    const r = framing?.rect ?? original;
+    const q = `rect=${r.x},${r.y},${r.w},${r.h}&w=${framing?.w ?? W}&h=${framing?.h ?? H}&fit=scale&fm=webp&q=82`;
+    const padding = framing ? "&edge-extension-v1=" + Object.values(framing.edges).join(",") : "";
+    const file = `${base}-${sha256(id + "?" + q + padding).slice(0, 10)}-${W}x${H}.webp`;
     if (!written.has(file)){
       const body = Buffer.from(await (await http(img.asset.url + "?" + q)).arrayBuffer());
       if (body.length < 100 || body.toString("latin1", 8, 12) !== "WEBP") fail("image download is not a WebP file: " + base);
-      fs.writeFileSync(path.join(ASSETS, file), body);
+      const output = framing ? await extendImageEdges(body, framing.edges) : body;
+      fs.writeFileSync(path.join(ASSETS, file), output);
       written.set(file, true);
     }
     return { file: "/assets/cms/" + file, w: W, h: H, type: "image/webp" };
@@ -115,7 +171,7 @@ export async function liveSnapshot({ pid, ds = "production", token, outDir, regi
 
   const snapshot = { version: 2, projectId: pid, dataset: ds, fetchedAt: new Date().toISOString(), images: {}, texts: {}, seo: {}, blog: [], careers: [], legal: {}, waitingEn: [] };
 
-  // ---- Image slots: preserve the source frame and use the optional mobile image for mobile targets. ----
+  // Each registered frame is generated from the same uploaded photo.
   const slots = new Map(Object.values(registry.pages).flatMap(p => p.images).map(s => [s.id, s]));
   for (const d of data.images){
     const slot = slots.get(d.slotId);
@@ -126,11 +182,7 @@ export async function liveSnapshot({ pid, ds = "production", token, outDir, regi
     // alt (never Vietnamese or invented text on the English page).
     if (!String(d.altEn || "").trim()) snapshot.waitingEn.push("image:" + slot.id);
     const files = {};
-    const mobile = d.mobileImg?.asset && supportsMobileImage(slot) ? d.mobileImg : null;
-    for (const t of slot.targets){
-      const img = mobile && isMobileImageTarget(t) ? mobile : d.img;
-      files[t.key] = (await saveImage(img, slot.id, targetSize(t))).file;
-    }
+    for (const t of slot.targets) files[t.key] = (await saveImage(d.img, slot.id, targetSize(t), t)).file;
     snapshot.images[slot.id] = { files, altVi: d.altVi.trim(), altEn: String(d.altEn || "").trim() };
   }
 

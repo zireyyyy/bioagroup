@@ -30,11 +30,11 @@ Chạy `tools/cms-release.mjs create` rồi `verify` trong một thư mục bi�
 
 ### Chọn ảnh theo thiết bị
 
-Trong Studio, vào **Ảnh website → tên trang → vị trí ảnh**. Chọn **Ảnh chính**. Website tạo ảnh đúng tỷ lệ cho từng khung. 21 trong 41 vị trí có sẵn khung điện thoại riêng và hiện thêm **Ảnh riêng cho điện thoại (tùy chọn)**. Để trống ô này để dùng ảnh chính, hoặc chọn lại cùng tệp từ thư viện để chỉnh ảnh điện thoại riêng. Các vị trí dùng chung một khung tiếp tục dùng một trường ảnh.
+Trong Studio, vào **Ảnh website → tên trang → vị trí ảnh**. Tải một tệp vào **Ảnh mới (BIO-A)**. Mỗi vị trí có một ô ảnh. Khi xuất bản, website tạo các tệp từ cùng ảnh theo các khung có sẵn trong danh mục. Ảnh mặc định của website được dùng khi ô còn trống.
 
-Với hero Trang chủ, máy tính và tablet dùng bản ngang khoảng 1,90:1. Ảnh riêng cho điện thoại nên xấp xỉ 768 × 928 hoặc lớn hơn cùng tỷ lệ, tập trung chủ thể ở giữa theo chiều ngang và chừa nền phía trên cho chữ. Khung hiển thị trên điện thoại hẹp hơn tệp, nên giữ các phần quan trọng cách mép ảnh. Ảnh điện thoại được chọn theo ngưỡng có sẵn của hero là 768 px trở xuống.
+Với hero Trang chủ, trình duyệt chọn tệp đã tạo cho điện thoại ở 768 px trở xuống. Máy tính và tablet dùng bản ngang. Khi một khung phủ ảnh sẽ cắt quá nhiều, bước build giảm mức phóng và kéo dài nền từ mép ảnh. Bản hero điện thoại đặt ảnh thấp hơn để có khoảng trống cho chữ. Khung, nội dung và nút giữ nguyên bố cục đã duyệt.
 
-Nhập mô tả VI/EN, xuất bản trong Studio và kiểm tra trên CMS Preview ở 390 hoặc 402 px, 834 px và 1440 px. Khi dùng hai ảnh cùng một vị trí, mô tả nên phù hợp với cả hai ảnh. Trường ảnh điện thoại bổ sung cho dữ liệu đang có. Không cần chuyển đổi hoặc tải lại ảnh cũ để tiếp tục dùng chúng.
+Nhập mô tả VI/EN, xuất bản trong Studio và kiểm tra trên CMS Preview ở 390 hoặc 402 px, 834 px và 1440 px. Cơ chế tự căn giữ phần giữa hoặc điểm lấy nét sẵn có theo bố cục nguồn. Khi thay ảnh, kiểm tra các chi tiết quan trọng ở gần mép. Dữ liệu ảnh chính hiện có tiếp tục được sử dụng.
 
 ## R29-B — Ghim nội dung đã duyệt
 
