@@ -2,6 +2,8 @@
 
 Continue the BIO-A Group website project from repository **`zireyyyy/bioagroup`**. This file is a stable bootstrap and MUST NOT contain per-version status or an outdated owner acceptance claim.
 
+**First read `CODEX_HANDOFF.md`** (current state + next phase R29 GO-LIVE). Item 9 below: automatic VI→EN translation is DEFERRED by the owner; VI and EN are edited by hand.
+
 Before doing any work:
 1. Read `START_HERE.md` and `AGENTS.md` on the *verified authoritative branch*.
 2. Read ONLY the top `CURRENT RUNTIME SNAPSHOT` in `FULL_HANDOFF.md` first. Confirm Production HEAD, current candidate PR/head SHA, owner PASS/FROZEN, active task, pending tests and rollback using live GitHub tools. Do not infer that latest commit is promoted or that individual Tablet PASS means FULL TABLET PASS.
