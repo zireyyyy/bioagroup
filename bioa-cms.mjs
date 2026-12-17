@@ -139,9 +139,13 @@ function replaceImages($, root, slots, lang, where){
 function layoutMobileHero($, root, slots){
   const hero = root.find(".block-title").first();
   const adaptiveHero = slots.find(slot => CMS.images?.[slot.id]?.mobileHero);
-  const surface = adaptiveHero && CMS.images[adaptiveHero.id].mobileHero.surface;
+  const art = adaptiveHero && CMS.images[adaptiveHero.id].mobileHero;
+  const surface = art?.surface;
   if (!hero.length || !/^#[a-f\d]{6}$/i.test(surface || "")) return;
   hero.attr("data-bioa-adaptive-mobile-hero", "").attr("style", (hero.attr("style") || "") + ";--bioa-hero-surface:" + surface);
+  if (typeof art.ground === "number" && art.ground >= .25 && art.ground <= .45){
+    hero.attr("data-bioa-cta-ground", String(art.ground));
+  }
   $("head").append(`<style id="bioa-cms-adaptive-hero">
 @media (max-width: 768px) {
   .block-title[data-bioa-adaptive-mobile-hero] {
@@ -149,10 +153,12 @@ function layoutMobileHero($, root, slots){
     --hero-copy-gap:12px;
     --hero-bottom-padding:clamp(6px,2vw,16px);
     --hero-button-height:54px;
+    --hero-cta-reserve:calc(var(--hero-button-height) + var(--hero-bottom-padding) + 12px);
     --hero-photo-fade:clamp(16px,calc(48px - 4vw),32px);
     --hero-photo-mask:linear-gradient(transparent,black var(--hero-photo-fade));
     height:auto!important;
   }
+  .block-title[data-bioa-cta-ground] { --hero-cta-reserve:0px; }
   @supports (height: 1svh) {
     .block-title[data-bioa-adaptive-mobile-hero] {
       --hero-photo-height:clamp(300px,max(84vw,min(102vw,68svh)),550px);
@@ -164,7 +170,7 @@ function layoutMobileHero($, root, slots){
   .block-title[data-bioa-adaptive-mobile-hero] .content { height:auto; }
   .block-title[data-bioa-adaptive-mobile-hero] .text-large { margin-bottom:0; }
   .block-title[data-bioa-adaptive-mobile-hero] .content .btn {
-    margin-top:calc(var(--hero-photo-height) + var(--hero-copy-gap) - var(--hero-button-height) - var(--hero-bottom-padding));
+    margin-top:calc(var(--hero-photo-height) + var(--hero-copy-gap) + var(--hero-cta-reserve) - var(--hero-button-height) - var(--hero-bottom-padding));
   }
   .block-title[data-bioa-adaptive-mobile-hero] .bg {
     height:auto; inset:0; overflow:hidden;
@@ -172,7 +178,7 @@ function layoutMobileHero($, root, slots){
   }
   .block-title[data-bioa-adaptive-mobile-hero] .bg picture {
     position:absolute;
-    inset:auto 0 0;
+    inset:auto 0 var(--hero-cta-reserve);
     display:block;
     height:var(--hero-photo-height);
     -webkit-mask-image:var(--hero-photo-mask);
@@ -180,6 +186,9 @@ function layoutMobileHero($, root, slots){
   }
   .block-title[data-bioa-adaptive-mobile-hero] .bg__media {
     display:block; height:100%!important; object-position:center 82%;
+  }
+  .block-title[data-bioa-adaptive-mobile-hero]:not([data-bioa-cta-ground]) .bg__media {
+    object-fit:contain; object-position:center;
   }
 }
 </style>`);

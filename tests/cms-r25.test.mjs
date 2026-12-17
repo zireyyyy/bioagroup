@@ -40,7 +40,7 @@ const slotWith = (page, pred) => REG.pages[page].images.find(pred);
 
 test("an uploaded Home hero keeps the original picture breakpoint and scopes the adaptive CSS", () => {
   const hero = slotWith("home", slot => slot.targets.some(target => target.kind === "source"));
-  const rep = {files: files(hero), altVi: "Ảnh BIO-A", altEn: "BIO-A image", mobileHero: {surface: "#c4bbb1"}};
+  const rep = {files: files(hero), altVi: "Ảnh BIO-A", altEn: "BIO-A image", mobileHero: {surface: "#c4bbb1", ground: .25}};
   const r = run({images: {[hero.id]: rep}}, `
     const vi = page("/"), en = page("/en/"), other = page("/about/");
     cms.applyCms(vi, "/", "vi");
@@ -49,6 +49,7 @@ test("an uploaded Home hero keeps the original picture breakpoint and scopes the
     return {
       viSource: vi(".block-title[data-bioa-adaptive-mobile-hero] picture source").attr("media"),
       enSource: en(".block-title[data-bioa-adaptive-mobile-hero] picture source").attr("media"),
+      ground: vi(".block-title").attr("data-bioa-cta-ground"),
       css: vi("#bioa-cms-adaptive-hero").text(),
       otherStyles: other("#bioa-cms-adaptive-hero").length,
     };
@@ -56,6 +57,7 @@ test("an uploaded Home hero keeps the original picture breakpoint and scopes the
   assert.ok(r.ok, r.err);
   assert.equal(r.value.viSource, "(max-width: 768px)");
   assert.equal(r.value.enSource, "(max-width: 768px)");
+  assert.equal(r.value.ground, "0.25");
   assert.match(r.value.css, /@media \(max-width: 768px\)/);
   assert.equal(r.value.otherStyles, 0);
 });

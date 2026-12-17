@@ -8,6 +8,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import crypto from "node:crypto";
 import { legalApprovalValid } from "../cms/legal-hash.mjs";
+import { reserveHeroGround } from "./cms-hero-art.mjs";
 
 export class CmsError extends Error {}
 const fail = msg => { throw new CmsError(msg); };
@@ -92,7 +93,7 @@ export async function liveSnapshot({ pid, ds = "production", token, outDir, regi
   if (!data) fail("empty query result");
 
   const written = new Map();
-  async function saveImage(img, base, { ratio = null, width, exact = null }){
+  async function saveImage(img, base, { ratio = null, width, exact = null }, prepareHero = false){
     if (!img?.asset?.url || !img.asset.dim) fail("image without asset metadata: " + base);
     // Only raster formats are accepted: an uploaded SVG could carry script and would be served from the site origin.
     if (!RASTER.has(img.asset.mimeType)) fail(`image format ${img.asset.mimeType} not accepted (JPEG/PNG/WebP only): ${base}`);
@@ -102,14 +103,17 @@ export async function liveSnapshot({ pid, ds = "production", token, outDir, regi
     if (exact){ W = exact.w; H = exact.h; }
     else { W = Math.min(width, r.w); H = Math.max(1, Math.round(W / (ratio || r.w / r.h))); }
     const q = `rect=${r.x},${r.y},${r.w},${r.h}&w=${W}&h=${H}&fit=scale&fm=webp&q=82`;
-    const file = `${base}-${sha256(id + "?" + q).slice(0, 10)}-${W}x${H}.webp`;
+    const version = prepareHero ? "&hero-ground-v1" : "";
+    const file = `${base}-${sha256(id + "?" + q + version).slice(0, 10)}-${W}x${H}.webp`;
     if (!written.has(file)){
       const body = Buffer.from(await (await http(img.asset.url + "?" + q)).arrayBuffer());
       if (body.length < 100 || body.toString("latin1", 8, 12) !== "WEBP") fail("image download is not a WebP file: " + base);
-      fs.writeFileSync(path.join(ASSETS, file), body);
-      written.set(file, true);
+      const art = prepareHero ? await reserveHeroGround(body) : null;
+      if (prepareHero && !art) return null;
+      fs.writeFileSync(path.join(ASSETS, file), art?.body ?? body);
+      written.set(file, art?.ground ?? 0);
     }
-    return { file: "/assets/cms/" + file, w: W, h: H, type: "image/webp" };
+    return { file: "/assets/cms/" + file, w: W, h: H, type: "image/webp", ground: written.get(file) };
   }
 
   const snapshot = { version: 2, projectId: pid, dataset: ds, fetchedAt: new Date().toISOString(), images: {}, texts: {}, seo: {}, blog: [], careers: [], legal: {}, waitingEn: [] };
@@ -128,16 +132,27 @@ export async function liveSnapshot({ pid, ds = "production", token, outDir, regi
     let mobileHero;
     for (const target of slot.targets){
       const size = targetSize(target);
-      if (slot.page === "home" && target.kind === "source" && target.key.startsWith("section.block.block-title#0|")){
-        // This is the photo below the mobile hero copy. Render a wider crop than
-        // the old full-height portrait while preserving the original picture media rule.
-        size.ratio = 1.08;
-        size.width = Math.max(size.width, Math.round(target.natural.w * 1.5));
-        const color = /^#[a-f\d]{6}$/i.test(d.lightSurface || "") ? d.lightSurface : "#f2efe3";
-        const [r, g, b] = color.slice(1).match(/../g).map(channel => parseInt(channel, 16));
-        mobileHero = {surface: r * 0.2126 + g * 0.7152 + b * 0.0722 >= 145 ? color : "#f2efe3"};
+      const heroSource = slot.page === "home" && target.kind === "source" && target.key.startsWith("section.block.block-title#0|");
+      if (!heroSource){
+        files[target.key] = (await saveImage(d.img, slot.id, size)).file;
+        continue;
       }
-      files[target.key] = (await saveImage(d.img, slot.id, size)).file;
+      if (!d.img?.asset?.dim) fail("image without asset metadata: " + slot.id);
+      const crop = rectFor(d.img);
+      // A wide master works for the entire phone range without changing tablet.
+      // An upload without enough identifiable ground keeps its full crop and a separate CTA.
+      const art = crop.w / crop.h >= 1.4 && await saveImage(d.img, slot.id, {...size, ratio: 1.4, width: target.natural.w * 2}, true);
+      const asset = art || await saveImage(d.img, slot.id, {
+        ratio: null,
+        width: Math.max(1, Math.min(target.natural.w * 2, Math.floor(1800 * crop.w / crop.h)))
+      });
+      files[target.key] = asset.file;
+      const color = /^#[a-f\d]{6}$/i.test(d.lightSurface || "") ? d.lightSurface : "#f2efe3";
+      const [r, g, b] = color.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+      mobileHero = {
+        surface: r * 0.2126 + g * 0.7152 + b * 0.0722 >= 145 ? color : "#f2efe3",
+        ground: asset.ground
+      };
     }
     snapshot.images[slot.id] = { files, altVi: d.altVi.trim(), altEn: String(d.altEn || "").trim(), mobileHero };
   }
