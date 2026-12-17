@@ -3,20 +3,19 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import sharp from "sharp";
 import { liveSnapshot } from "../tools/cms-snapshot.mjs";
 
 const registry = JSON.parse(await fs.readFile(new URL("../cms/registry.json", import.meta.url), "utf8"));
-
 const hero = registry.pages.home.images.find(slot => slot.id === "home_01725156");
-const [desktop, phone] = hero.targets;
-const img = {
-  asset: {_id: "image-main", url: "https://cdn.example.test/main", mimeType: "image/webp", dim: {width: 1920, height: 1012}}
-};
 
-test("one upload provides desktop and mobile hero crops without altering CDN pixels", async t => {
+test("one source renders both native hero targets using only CDN crops", async t => {
+  const img = {
+    asset: {_id: "image-main", url: "https://cdn.example.test/main", mimeType: "image/webp", dim: {width: 1920, height: 1012}}
+  };
   const images = [{slotId: hero.id, img, altVi: "Ảnh BIO-A", altEn: "BIO-A image"}];
   const downloads = [];
+  const body = Buffer.alloc(128);
+  body.write("WEBP", 8);
   t.mock.method(globalThis, "fetch", async (url, options) => {
     const request = new URL(url);
     if (request.hostname.endsWith(".sanity.io")){
@@ -24,33 +23,23 @@ test("one upload provides desktop and mobile hero crops without altering CDN pix
       return Response.json({result: {images, pages: [], blog: [], careers: [], seo: [], legal: []}});
     }
     assert.equal(request.pathname, "/main");
-    const width = Number(request.searchParams.get("w")), height = Number(request.searchParams.get("h"));
-    const crop = request.searchParams.get("rect").split(",").map(Number);
-    const center = await sharp({
-      create: {width: Math.round(width / 3), height: Math.round(height / 3), channels: 3, background: "#147046"}
-    }).png().toBuffer();
-    const webp = await sharp({create: {width, height, channels: 3, background: "#dacabc"}})
-      .composite([{input: center, gravity: "centre"}]).webp().toBuffer();
-    downloads.push({width, height, crop, webp});
-    return new Response(webp);
+    const {searchParams} = request;
+    downloads.push({
+      rect: searchParams.get("rect"),
+      width: Number(searchParams.get("w")),
+      height: Number(searchParams.get("h"))
+    });
+    return new Response(body);
   });
-  const outDir = await fs.mkdtemp(path.join(os.tmpdir(), "bioa-img-"));
+  const outDir = await fs.mkdtemp(path.join(os.tmpdir(), "bioa-native-img-"));
   t.after(() => fs.rm(outDir, {recursive: true, force: true}));
   const snapshot = await liveSnapshot({pid: "example", token: "test", outDir, registry});
-  assert.equal(downloads.length, 2);
-  const rep = snapshot.images[hero.id];
-  assert.match(rep.mobileHeroBackdrop, /^#[a-f0-9]{6}$/);
-  for (const [target, width, height, index] of [[desktop, 1920, 1012, 0], [phone, 780, 842, 1]]){
-    const filename = path.basename(snapshot.images[hero.id].files[target.key]);
-    assert.equal(downloads[index].width, width);
-    assert.equal(downloads[index].height, height);
-    assert.deepEqual(await fs.readFile(path.join(outDir, "assets", filename)), downloads[index].webp);
+  const files = snapshot.images[hero.id].files;
+  assert.deepEqual(downloads, [
+    {rect: "0,0,1920,1012", width: 1920, height: 1012},
+    {rect: "541,0,838,1012", width: 780, height: 943}
+  ]);
+  for (const file of Object.values(files)){
+    assert.deepEqual(await fs.readFile(path.join(outDir, "assets", path.basename(file))), body);
   }
-  assert.deepEqual(downloads[0].crop, [0, 0, 1920, 1012]);
-  assert.ok(downloads[1].crop[2] > 900);
-  assert.equal(downloads[1].crop[3], 1012);
-
-  images[0].img = {...img, asset: {...img.asset, dim: {width: 768, height: 1024}}};
-  const portrait = await liveSnapshot({pid: "example", token: "test", outDir, registry});
-  assert.equal(portrait.images[hero.id].mobileHeroBackdrop, undefined);
 });

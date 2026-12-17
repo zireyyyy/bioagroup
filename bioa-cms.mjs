@@ -136,32 +136,6 @@ function replaceImages($, root, slots, lang, where){
   }
 }
 
-function layoutWideMobileHero($, root){
-  const backdrop = CMS.images?.home_01725156?.mobileHeroBackdrop;
-  if (!/^#[0-9a-f]{6}$/.test(backdrop || "")) return;
-  const hero = root.find(".block-title").first();
-  hero.attr("data-bioa-mobile-photo", "").attr("style", (hero.attr("style") || "") + ";--bioa-hero-copy-surface:" + backdrop);
-  $("head").append(`<style id="bioa-cms-mobile-hero">
-@media (max-width: 768px) {
-  .block-title[data-bioa-mobile-photo] { --hero-photo-height:clamp(350px,108vw,650px); height:auto; }
-  .block-title[data-bioa-mobile-photo] .wrapper,
-  .block-title[data-bioa-mobile-photo] .content { height:auto; }
-  .block-title[data-bioa-mobile-photo] .text-large { margin-bottom:0; }
-  .block-title[data-bioa-mobile-photo] .content .btn { margin-top:calc(var(--hero-photo-height) - 12px); }
-  .block-title[data-bioa-mobile-photo] .bg { height:auto; inset:0; overflow:hidden; }
-  .block-title[data-bioa-mobile-photo] .bg::before {
-    content:""; position:absolute; inset:0 0 calc(var(--hero-photo-height) + 44px); background:var(--bioa-hero-copy-surface);
-  }
-  .block-title[data-bioa-mobile-photo] .bg picture {
-    position:absolute; inset:auto 0 44px; display:block; height:var(--hero-photo-height);
-  }
-  .block-title[data-bioa-mobile-photo] .bg__media {
-    display:block; height:var(--hero-photo-height); object-position:center bottom; border-radius:0 0 20px 20px;
-  }
-}
-</style>`);
-}
-
 function replaceTexts($, root, page, lang, where){
   const values = CMS.texts?.[page] || {};
   for (const slot of REGISTRY.pages[page].texts){
@@ -214,7 +188,6 @@ export function applyCms($, route, lang){
   if (page){
     const root = contentRoot($);
     replaceImages($, root, REGISTRY.pages[page].images, lang, route);
-    if (page === "home") layoutWideMobileHero($, root);
     replaceTexts($, root, page, lang, route);
   }
   applySeo($, route, lang);

@@ -7,7 +7,6 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import crypto from "node:crypto";
-import sharp from "sharp";
 import { legalApprovalValid } from "../cms/legal-hash.mjs";
 
 export class CmsError extends Error {}
@@ -93,37 +92,29 @@ export async function liveSnapshot({ pid, ds = "production", token, outDir, regi
   if (!data) fail("empty query result");
 
   const written = new Map();
-  async function saveImage(img, base, { ratio = null, width, exact = null }, sampleBackdrop = false){
+  async function saveImage(img, base, { ratio = null, width, exact = null }){
     if (!img?.asset?.url || !img.asset.dim) fail("image without asset metadata: " + base);
-    if (!RASTER.has(img.asset.mimeType)) fail("image format " + img.asset.mimeType + " not accepted (JPEG/PNG/WebP only): " + base);
+    // Only raster formats are accepted: an uploaded SVG could carry script and would be served from the site origin.
+    if (!RASTER.has(img.asset.mimeType)) fail(`image format ${img.asset.mimeType} not accepted (JPEG/PNG/WebP only): ${base}`);
     const id = img.asset._id.replace(/^image-/, "");
     const r = rectFor(img, ratio);
-    const W = exact?.w ?? Math.min(width, r.w);
-    const H = exact?.h ?? Math.max(1, Math.round(W / (ratio || r.w / r.h)));
-    const q = ["rect=" + [r.x, r.y, r.w, r.h].join(","), "w=" + W, "h=" + H, "fit=scale&fm=webp&q=82"].join("&");
-    const file = base + "-" + sha256(id + "?" + q).slice(0, 10) + "-" + W + "x" + H + ".webp";
+    let W, H;
+    if (exact){ W = exact.w; H = exact.h; }
+    else { W = Math.min(width, r.w); H = Math.max(1, Math.round(W / (ratio || r.w / r.h))); }
+    const q = `rect=${r.x},${r.y},${r.w},${r.h}&w=${W}&h=${H}&fit=scale&fm=webp&q=82`;
+    const file = `${base}-${sha256(id + "?" + q).slice(0, 10)}-${W}x${H}.webp`;
     if (!written.has(file)){
       const body = Buffer.from(await (await http(img.asset.url + "?" + q)).arrayBuffer());
       if (body.length < 100 || body.toString("latin1", 8, 12) !== "WEBP") fail("image download is not a WebP file: " + base);
       fs.writeFileSync(path.join(ASSETS, file), body);
       written.set(file, true);
     }
-    // The copy area can use the color of the image's upper edge. Image pixels stay untouched.
-    let backdrop;
-    if (sampleBackdrop){
-      const colors = await sharp(await fs.promises.readFile(path.join(ASSETS, file)))
-        .extract({left: 0, top: 0, width: W, height: Math.max(1, Math.round(H * 0.02))})
-        .resize(1, 1, {fit: "fill"}).flatten({background: "#f2efe3"}).toColourspace("srgb").raw().toBuffer();
-      const [r, g, b] = colors;
-      const lightness = r * 0.2126 + g * 0.7152 + b * 0.0722;
-      backdrop = lightness >= 135 ? "#" + colors.subarray(0, 3).toString("hex") : "#f2efe3";
-    }
-    return { file: "/assets/cms/" + file, w: W, h: H, type: "image/webp", backdrop };
+    return { file: "/assets/cms/" + file, w: W, h: H, type: "image/webp" };
   }
 
   const snapshot = { version: 2, projectId: pid, dataset: ds, fetchedAt: new Date().toISOString(), images: {}, texts: {}, seo: {}, blog: [], careers: [], legal: {}, waitingEn: [] };
 
-  // Each registered frame is generated from the same uploaded photo.
+  // ---- Image slots: one upload, one file per target, each cut to the ratio that target shows today. ----
   const slots = new Map(Object.values(registry.pages).flatMap(p => p.images).map(s => [s.id, s]));
   for (const d of data.images){
     const slot = slots.get(d.slotId);
@@ -134,17 +125,8 @@ export async function liveSnapshot({ pid, ds = "production", token, outDir, regi
     // alt (never Vietnamese or invented text on the English page).
     if (!String(d.altEn || "").trim()) snapshot.waitingEn.push("image:" + slot.id);
     const files = {};
-    const heroCrop = slot.id === "home_01725156" && d.img?.asset?.dim ? rectFor(d.img) : null;
-    let mobileHeroBackdrop;
-    for (const target of slot.targets){
-      const size = targetSize(target);
-      const wideMobileHero = heroCrop && target.kind === "source" && heroCrop.w > heroCrop.h;
-      // The wide hero uses its own real-photo area under the copy on phones.
-      const asset = await saveImage(d.img, slot.id, wideMobileHero ? {...size, ratio: 1 / 1.08} : size, wideMobileHero);
-      files[target.key] = asset.file;
-      if (wideMobileHero) mobileHeroBackdrop = asset.backdrop;
-    }
-    snapshot.images[slot.id] = { files, altVi: d.altVi.trim(), altEn: String(d.altEn || "").trim(), mobileHeroBackdrop };
+    for (const t of slot.targets) files[t.key] = (await saveImage(d.img, slot.id, targetSize(t))).file;
+    snapshot.images[slot.id] = { files, altVi: d.altVi.trim(), altEn: String(d.altEn || "").trim() };
   }
 
   // ---- Page texts ----
