@@ -26,7 +26,7 @@ Chạy `tools/cms-release.mjs create` rồi `verify` trong một thư mục bi�
 2. Chủ dự án trả lời [phiếu xác nhận nhà máy](../r28d/OWNER_FACTORY_FACT_CHECK.md). Ưu tiên B1–B8 và phần C còn lại sau D1, đặc biệt là GMP, HACCP, số liệu, phạm vi sản xuất, kiểm nghiệm và câu kỹ thuật đang hiện công khai trên Preview. Xử lý E1–E5 theo lựa chọn của chủ dự án. Giữ phần EN đã duyệt ở D1 làm mốc đối chiếu.
 3. Với các mục được duyệt, sửa VI trước rồi cập nhật EN theo VI đã chốt. Chạy `npm run test:content`, tái tạo registry bằng `node tools/cms-registry.mjs dist --measure` và kiểm tra khung chữ bằng `tests/r28d-d1-layout-qa.mjs` và `tests/r28d-d1-layout-compare.mjs`.
 4. Nếu cần đồng bộ ô nội dung, sao lưu và ghi nhận revision, chạy `node tools/cms-sync-slots.mjs --from <commit-trước-khi-sửa>` ở chế độ mô phỏng, gửi danh sách thay đổi để chủ dự án duyệt rồi thêm `--apply`. Đối chiếu trước/sau và kiểm tra Preview cập nhật. Dữ liệu nhà máy còn thiếu xác nhận giữ nguyên trong giai đoạn chuẩn bị và cần chủ dự án chốt trước khi mở website.
-5. Triển khai lại Studio là lựa chọn riêng để mở quyền sửa 31 ô chữ EN của D1. Chỉ thực hiện khi chủ dự án duyệt và giữ nhãn nhập VI/EN thủ công. 41 vị trí ảnh hiện có thể sửa trong Studio.
+5. Studio đã được triển khai lại theo yêu cầu sửa ảnh R29-A ngày 17/12/2026, với cách nhập VI/EN thủ công và danh mục D1 hiện hành. 41 vị trí ảnh có thể sửa trong Studio.
 
 ### Chọn ảnh theo thiết bị
 
