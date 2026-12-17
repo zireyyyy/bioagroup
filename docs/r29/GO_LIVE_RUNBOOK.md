@@ -1,0 +1,70 @@
+# R29 — Quy trình mở website BIO-A
+
+## R29-0 — Kiểm tra ngày 17/12/2026
+
+| Hạng mục | Kết quả |
+|---|---|
+| GitHub | `main` ở `9d044a7`. Ba nhánh `r28/blog-icon-cms`, `cms-preview` và `r28d/d1-en-parity` cùng ở `ce42af6`. `e9fc54f` là commit bàn giao tài liệu cục bộ. |
+| [PR #14](https://github.com/zireyyyy/bioagroup/pull/14) | Bản nháp, mở, hai kiểm tra `candidate-validation` và `Cloudflare Pages` đều đạt tại `ce42af6`. |
+| [CMS Preview](https://cms-preview.bioagroup.pages.dev/_bioa-cms.json) | `mode: live`, commit `ce42af6508ee`, snapshot `ace6e005fffd48b5`, 38 bài Blog, `waitingEn: []`. Khách gọi `/api/chat` nhận 503 và `noindex`. |
+| Production | Khách vào `https://bioagroup.vn/` nhận 503 và `noindex`. `https://www.bioagroup.vn/` chuyển 301 về tên miền chính. |
+| Quyền vận hành | GitHub CLI đọc được dự án. Tài khoản đang hoạt động có `push: false`. Trước R29-B/C, kiểm tra quyền ghi của tài khoản được giao thực hiện và quyền vận hành Cloudflare Pages. |
+
+### Chạy thử gói CMS
+
+Chạy `tools/cms-release.mjs create` rồi `verify` trong một thư mục biệt lập, chỉ chép `cms/registry.json` của ứng viên. Công cụ ghi gói mô phỏng vào thư mục này. Giá trị `--approved-by` ghi rõ đây là mô phỏng. Dùng quyền đọc Sanity. Giữ gói mô phỏng trong thư mục tạm bên ngoài checkout và loại khỏi ZIP bàn giao.
+
+- Gói thử `r202612170325-35d1d16f` đã qua `verify`. Snapshot `ace6e005fffd48b5` khớp Preview. SHA-256 `35d1d16fecb40086b6fab31c4f8945749b47df4a768c6149f56094936d2608f6`.
+- Gói có 6 trang nội dung, 38 bài Blog, 3 mục tuyển dụng, 9 trang SEO và 0 ô ảnh có ảnh thay thế. Preview vẫn hiển thị ảnh có sẵn trong website.
+- Hai bản ghi Privacy/Cookie của Sanity thiếu dấu duyệt hợp lệ cho nội dung hiện tại. Công cụ giữ bản đã duyệt trong mã nguồn. So sánh cả VI/EN trước khi mở website.
+- `previous: null` vì đây sẽ là lần đầu ghim nội dung CMS. Mốc quay lui là bản Production đang chạy trước R29.
+- Mô phỏng `CF_PAGES_BRANCH=main` đã giải nén gói khi chặn mạng ở bước đọc CMS. Build hoàn tất và `npm run test:content` báo 0 lỗi trên 55 cặp nội dung, 33 mục kiểm tra dữ kiện và 27 mục kiểm tra số liệu. Lượt build đầu thiếu dependency ở thư mục mô phỏng, đã chạy lại thành công với bộ dependency cục bộ.
+
+## R29-A — Chốt nội dung với chủ dự án
+
+1. Chủ dự án đăng ảnh thay thế trong Studio, đợi Preview cập nhật, rồi kiểm tra đúng vị trí và tỷ lệ trên máy tính, máy tính bảng và điện thoại, ở cả VI và EN.
+2. Chủ dự án trả lời [phiếu xác nhận nhà máy](../r28d/OWNER_FACTORY_FACT_CHECK.md). Ưu tiên B1–B8 và phần C còn lại sau D1, đặc biệt là GMP, HACCP, số liệu, phạm vi sản xuất, kiểm nghiệm và câu kỹ thuật đang hiện công khai trên Preview. Xử lý E1–E5 theo lựa chọn của chủ dự án. Giữ phần EN đã duyệt ở D1 làm mốc đối chiếu.
+3. Với các mục được duyệt, sửa VI trước rồi cập nhật EN theo VI đã chốt. Chạy `npm run test:content`, tái tạo registry bằng `node tools/cms-registry.mjs dist --measure` và kiểm tra khung chữ bằng `tests/r28d-d1-layout-qa.mjs` và `tests/r28d-d1-layout-compare.mjs`.
+4. Nếu cần đồng bộ ô nội dung, sao lưu và ghi nhận revision, chạy `node tools/cms-sync-slots.mjs --from <commit-trước-khi-sửa>` ở chế độ mô phỏng, gửi danh sách thay đổi để chủ dự án duyệt rồi thêm `--apply`. Đối chiếu trước/sau và kiểm tra Preview cập nhật. Dữ liệu nhà máy còn thiếu xác nhận giữ nguyên trong giai đoạn chuẩn bị và cần chủ dự án chốt trước khi mở website.
+5. Triển khai lại Studio là lựa chọn riêng để mở quyền sửa 31 ô chữ EN của D1. Chỉ thực hiện khi chủ dự án duyệt và giữ nhãn nhập VI/EN thủ công. 41 vị trí ảnh hiện có thể sửa trong Studio.
+
+## R29-B — Ghim nội dung đã duyệt
+
+Chủ dự án duyệt đúng nội dung đang hiển thị trên CMS Preview. Ghi lại thời điểm, commit, `snapshotSha`, 38 bài Blog và `waitingEn: []`. Kiểm tra riêng các ảnh vừa thay và bản Privacy/Cookie kế thừa từ mã nguồn. Nếu CMS thay đổi sau lần duyệt, đối chiếu và xin duyệt lại nội dung thay đổi trước khi ghim.
+
+Tại checkout của nhánh ứng viên PR #14, sau khi nạp quyền đọc Sanity vào phiên làm việc, chạy các lệnh sau. Dùng tên người duyệt thực tế và mã snapshot đã duyệt.
+
+```powershell
+node tools/cms-release.mjs create --approved-by '<tên người duyệt>' --note 'R29: Preview snapshot <sha đã duyệt>'
+node tools/cms-release.mjs verify
+git diff --check
+```
+
+Đối chiếu `cms/release/current.json` với snapshot đã duyệt. Kiểm tra nội dung công khai trong archive trước khi đưa lên kho mã công khai. Dừng khi snapshot lệch hoặc còn mục chờ EN. Commit đúng `current.json` và archive `.json.gz` vào nhánh ứng viên. Giả lập build `main` với bundle nguồn riêng bằng lệnh dưới đây trong một checkout kiểm thử. Log cần ghi `CMS mode: release`, dùng đúng gói đã ghim và không đọc Sanity.
+
+```powershell
+. D:\BIOA_WORKSPACE\bioa-env.ps1
+$env:CF_PAGES_BRANCH = 'main'
+npm run build
+npm run test:content
+```
+
+Cập nhật đầu PR #14 sau khi được duyệt phát hành gói. Kiểm tra lại GitHub Actions và Cloudflare Pages trên đúng SHA mới. Xác minh Cloudflare Production chọn `main`, tự triển khai khi `main` thay đổi, dùng Functions fail closed, `BIOA_DEPLOY_ENV=production`, `BIOA_SITE_MODE=maintenance` và chỉ đọc dữ liệu CMS từ gói ghim. Lưu ID đầy đủ của bản Production đang chạy và xác nhận có thể chọn quay lui trong Dashboard. Dừng R29-B sau khi chốt ứng viên sẵn sàng hợp nhất.
+
+## R29-C — Hợp nhất, xác minh khi bảo trì, rồi mở website
+
+1. **Chủ dự án duyệt hợp nhất PR #14.** Xác thực nhánh đích `main`, SHA ứng viên được duyệt, kết quả kiểm tra và khả năng fast-forward từ `cms-preview` vào đầu `main` mới. Khi dùng GitHub Merge, giữ lịch sử ứng viên để workflow `Sync CMS preview branch` có thể fast-forward. Dùng merge commit nếu chính sách kho mã cho phép. Nếu chỉ cho squash/rebase, chốt phương án đồng bộ Preview trước khi hợp nhất. Trong GitHub, chuyển PR sang Ready for review rồi Merge đúng SHA. Có thể dùng `gh pr ready 14 --repo zireyyyy/bioagroup` và `gh pr merge 14 --repo zireyyyy/bioagroup --merge --match-head-commit <sha-ứng-viên>` nếu tài khoản và chính sách kho mã cho phép.
+2. **Kỹ thuật xác minh bản Production mới khi còn bảo trì.** Đợi **Cloudflare Production** báo triển khai thành công từ đúng SHA trên `main` và log xác nhận gói CMS đã duyệt. Xác minh `Sync CMS preview branch` thành công. Khách kiểm tra `/`, `/en/`, `/api/lead/config`, trang gốc `bioagroup.pages.dev` và URL triển khai Production mới đều 503 + `noindex`. `/robots.txt` chặn thu thập. `www` chuyển 301 và giữ đường dẫn/tham số. Người có quyền xem riêng mở VI/EN, kiểm tra ảnh và thanh điều hướng. Dừng ở đây nếu build, bản ghim hoặc cơ chế bảo trì lệch.
+3. **Chủ dự án duyệt chuyển `BIOA_SITE_MODE` sang `public`.** Trong Cloudflare → Workers & Pages → `bioagroup` → Settings → Variables and secrets → Production, đặt `BIOA_SITE_MODE=public`, sau đó redeploy đúng SHA `main` đã xác minh ở bước 2. Ghi lại SHA, ID triển khai và giờ mở. Giữ quyền xem riêng và cấu hình fail closed.
+4. **Kỹ thuật kiểm tra sau mở.** Từ phiên khách mới, kiểm tra `/`, `/en/`, Giới thiệu, Gia công Mỹ phẩm, Blog và Liên hệ ở khoảng 1440/834/390 px, bằng VI và EN. Kiểm tra ảnh/CSS/JS tải đủ, các trang lập chỉ mục trả 200, có canonical/hreflang và hết `noindex`. Soát `robots.txt`, `sitemap.xml`, 38 bài ở mỗi ngôn ngữ, 13 slug cũ × 2 ngôn ngữ trả 301 đúng trang mới 200, và `www` giữ path/query. Các trang chủ động để `noindex` như Privacy/Cookie, mẫu tuyển dụng và các host Preview vẫn giữ quy tắc tương ứng.
+5. **Kỹ thuật và chủ dự án kiểm tra tương tác.** Gửi thử nội dung giả lập trong khung chat và thấy trả lời tại chỗ, một đường dẫn Zalo ở VI hoặc Telegram ở EN. Xác minh Turnstile nạp được, yêu cầu thiếu xác thực bị từ chối và chỉ gửi một biểu mẫu liên hệ có nhãn QA khi chủ dự án cho phép. Kiểm tra một bản ghi tương ứng ở D1/Google Sheets bằng tài khoản vận hành. Giữ hồ sơ QA đã được chỉ định trong bàn giao. Ghi kết quả theo thiết bị và ngôn ngữ, tách kết quả kỹ thuật khỏi xác nhận của chủ dự án.
+
+### Quay lui khi lỗi
+
+Chốt quyền quay lui khẩn cấp cùng đợt duyệt mở website. Kích hoạt khi cổng bảo trì sai, mở nhầm nội dung, mất chức năng liên hệ, hoặc có lỗi nghiêm trọng ở website/SEO.
+
+1. Với lỗi sau khi mở, đưa cấu hình Production về `BIOA_SITE_MODE=maintenance`. Nếu cần đóng site ngay, dùng Cloudflare → Deployments → bản Production **đã xác minh ở chế độ maintenance** → **Rollback to this deployment**. Nếu lỗi do ứng viên R29, chọn bản trước R29 ở `9d044a7` (ID tiền tố ghi nhận `d187b3a4`, đối chiếu ID đầy đủ trước khi chuyển). [Cloudflare Pages Rollbacks](https://developers.cloudflare.com/pages/configuration/rollbacks/)
+2. Kiểm tra khách nhận lại 503 + `noindex` ở tên miền chính, URL Production và API. Xác minh `www` vẫn 301. Kiểm tra cả URL cố định của bản vừa mở; nếu nó vẫn phục vụ công khai, báo chủ dự án và xử lý riêng trên Cloudflare trong phạm vi quyền đã duyệt.
+3. Sau khi dịch vụ đã an toàn, sửa lịch sử theo hướng tiến bằng PR revert có phê duyệt. Nếu chỉ lỗi nội dung ghim và có gói cũ được duyệt, chạy `node tools/cms-release.mjs pin <archive-cũ> --approved-by '<tên người duyệt>'`, rồi `verify` và triển khai theo quy trình bảo trì. Lần đầu ghim chưa có archive cũ, nên hoàn tác commit phát hành để build dùng nội dung trong mã nguồn. Giữ đợt khôi phục Sanity độc lập với việc quay lui Production.
+
+R30 bắt đầu sau khi R29 hoàn tất. Dịch tự động vẫn hoãn và AI live cần quyết định riêng của chủ dự án.
