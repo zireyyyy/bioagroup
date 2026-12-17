@@ -28,6 +28,14 @@ Chạy `tools/cms-release.mjs create` rồi `verify` trong một thư mục bi�
 4. Nếu cần đồng bộ ô nội dung, sao lưu và ghi nhận revision, chạy `node tools/cms-sync-slots.mjs --from <commit-trước-khi-sửa>` ở chế độ mô phỏng, gửi danh sách thay đổi để chủ dự án duyệt rồi thêm `--apply`. Đối chiếu trước/sau và kiểm tra Preview cập nhật. Dữ liệu nhà máy còn thiếu xác nhận giữ nguyên trong giai đoạn chuẩn bị và cần chủ dự án chốt trước khi mở website.
 5. Triển khai lại Studio là lựa chọn riêng để mở quyền sửa 31 ô chữ EN của D1. Chỉ thực hiện khi chủ dự án duyệt và giữ nhãn nhập VI/EN thủ công. 41 vị trí ảnh hiện có thể sửa trong Studio.
 
+### Chọn ảnh theo thiết bị
+
+Trong Studio, vào **Ảnh website → tên trang → vị trí ảnh**. Chọn **Ảnh chính**. Website tạo ảnh đúng tỷ lệ cho từng khung. 21 trong 41 vị trí có sẵn khung điện thoại riêng và hiện thêm **Ảnh riêng cho điện thoại (tùy chọn)**. Để trống ô này để dùng ảnh chính, hoặc chọn lại cùng tệp từ thư viện để chỉnh ảnh điện thoại riêng. Các vị trí dùng chung một khung tiếp tục dùng một trường ảnh.
+
+Với hero Trang chủ, máy tính và tablet dùng bản ngang khoảng 1,90:1. Ảnh riêng cho điện thoại nên xấp xỉ 768 × 928 hoặc lớn hơn cùng tỷ lệ, tập trung chủ thể ở giữa theo chiều ngang và chừa nền phía trên cho chữ. Khung hiển thị trên điện thoại hẹp hơn tệp, nên giữ các phần quan trọng cách mép ảnh. Ảnh điện thoại được chọn theo ngưỡng có sẵn của hero là 768 px trở xuống.
+
+Nhập mô tả VI/EN, xuất bản trong Studio và kiểm tra trên CMS Preview ở 390 hoặc 402 px, 834 px và 1440 px. Khi dùng hai ảnh cùng một vị trí, mô tả nên phù hợp với cả hai ảnh. Trường ảnh điện thoại bổ sung cho dữ liệu đang có. Không cần chuyển đổi hoặc tải lại ảnh cũ để tiếp tục dùng chúng.
+
 ## R29-B — Ghim nội dung đã duyệt
 
 Chủ dự án duyệt đúng nội dung đang hiển thị trên CMS Preview. Ghi lại thời điểm, commit, `snapshotSha`, 38 bài Blog và `waitingEn: []`. Kiểm tra riêng các ảnh vừa thay và bản Privacy/Cookie kế thừa từ mã nguồn. Nếu CMS thay đổi sau lần duyệt, đối chiếu và xin duyệt lại nội dung thay đổi trước khi ghim.

@@ -8,6 +8,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 import crypto from "node:crypto";
 import { legalApprovalValid } from "../cms/legal-hash.mjs";
+import { isMobileImageTarget, supportsMobileImage } from "../cms/image-targets.mjs";
 
 export class CmsError extends Error {}
 const fail = msg => { throw new CmsError(msg); };
@@ -40,7 +41,7 @@ async function http(url, init = {}, tries = 3){
 
 const IMG = `{crop, hotspot, "asset": asset->{_id, url, mimeType, "dim": metadata.dimensions}}`;
 const QUERY = `{
-  "images": *[_type == "imageSlot" && defined(image.asset)] | order(_id) {_id, slotId, altVi, altEn, "img": image${IMG}},
+  "images": *[_type == "imageSlot" && defined(image.asset)] | order(_id) {_id, slotId, altVi, altEn, "img": image${IMG}, "mobileImg": mobileImage${IMG}},
   "pages": *[_type match "page_*"] | order(_id),
   "blog": *[_type == "blogPost"] | order(_id) {..., "img": image${IMG}},
   "careers": *[_type == "career"] | order(_id) {..., "img": image${IMG}},
@@ -114,7 +115,7 @@ export async function liveSnapshot({ pid, ds = "production", token, outDir, regi
 
   const snapshot = { version: 2, projectId: pid, dataset: ds, fetchedAt: new Date().toISOString(), images: {}, texts: {}, seo: {}, blog: [], careers: [], legal: {}, waitingEn: [] };
 
-  // ---- Image slots: one upload, one file per target, each cut to the ratio that target shows today. ----
+  // ---- Image slots: preserve the source frame and use the optional mobile image for mobile targets. ----
   const slots = new Map(Object.values(registry.pages).flatMap(p => p.images).map(s => [s.id, s]));
   for (const d of data.images){
     const slot = slots.get(d.slotId);
@@ -125,7 +126,11 @@ export async function liveSnapshot({ pid, ds = "production", token, outDir, regi
     // alt (never Vietnamese or invented text on the English page).
     if (!String(d.altEn || "").trim()) snapshot.waitingEn.push("image:" + slot.id);
     const files = {};
-    for (const t of slot.targets) files[t.key] = (await saveImage(d.img, slot.id, targetSize(t))).file;
+    const mobile = d.mobileImg?.asset && supportsMobileImage(slot) ? d.mobileImg : null;
+    for (const t of slot.targets){
+      const img = mobile && isMobileImageTarget(t) ? mobile : d.img;
+      files[t.key] = (await saveImage(img, slot.id, targetSize(t))).file;
+    }
     snapshot.images[slot.id] = { files, altVi: d.altVi.trim(), altEn: String(d.altEn || "").trim() };
   }
 
