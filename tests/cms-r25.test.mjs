@@ -38,6 +38,28 @@ test("no snapshot: applyCms and the merges change nothing", () => {
 const files = slot => Object.fromEntries(slot.targets.map((t, i) => [t.key, `/assets/cms/${slot.id}-${i}.webp`]));
 const slotWith = (page, pred) => REG.pages[page].images.find(pred);
 
+test("wide CMS hero layout is limited to Home and the mobile breakpoint", () => {
+  const hero = REG.pages.home.images.find(slot => slot.id === "home_01725156");
+  const rep = {files: files(hero), altVi: "Ảnh BIO-A", altEn: "BIO-A image", mobileHeroBackdrop: "#afaa9b"};
+  const r = run({images: {[hero.id]: rep}}, `
+    const home = page("/"), en = page("/en/"), about = page("/about/");
+    cms.applyCms(home, "/", "vi");
+    cms.applyCms(en, "/en/", "en");
+    cms.applyCms(about, "/about/", "vi");
+    return {
+      vi: home(".block-title[data-bioa-mobile-photo]").length,
+      en: en(".block-title[data-bioa-mobile-photo]").length,
+      style: home("#bioa-cms-mobile-hero").text(),
+      about: about("#bioa-cms-mobile-hero").length,
+    };
+  `);
+  assert.ok(r.ok, r.err);
+  assert.equal(r.value.vi, 1);
+  assert.equal(r.value.en, 1);
+  assert.equal(r.value.about, 0);
+  assert.match(r.value.style, /@media \(max-width: 768px\)/);
+});
+
 test("registry v2: one slot per position — shared files split, desktop/mobile pairs and <picture> sources explicit", () => {
   const home = REG.pages.home.images;
   const uses = name => home.filter(s => s.targets.some(t => t.url.endsWith("/" + name)));
