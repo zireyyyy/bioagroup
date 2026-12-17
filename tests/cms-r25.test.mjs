@@ -38,6 +38,28 @@ test("no snapshot: applyCms and the merges change nothing", () => {
 const files = slot => Object.fromEntries(slot.targets.map((t, i) => [t.key, `/assets/cms/${slot.id}-${i}.webp`]));
 const slotWith = (page, pred) => REG.pages[page].images.find(pred);
 
+test("an uploaded Home hero keeps the original picture breakpoint and scopes the adaptive CSS", () => {
+  const hero = slotWith("home", slot => slot.targets.some(target => target.kind === "source"));
+  const rep = {files: files(hero), altVi: "Ảnh BIO-A", altEn: "BIO-A image", mobileHero: {surface: "#c4bbb1"}};
+  const r = run({images: {[hero.id]: rep}}, `
+    const vi = page("/"), en = page("/en/"), other = page("/about/");
+    cms.applyCms(vi, "/", "vi");
+    cms.applyCms(en, "/en/", "en");
+    cms.applyCms(other, "/about/", "vi");
+    return {
+      viSource: vi(".block-title[data-bioa-adaptive-mobile-hero] picture source").attr("media"),
+      enSource: en(".block-title[data-bioa-adaptive-mobile-hero] picture source").attr("media"),
+      css: vi("#bioa-cms-adaptive-hero").text(),
+      otherStyles: other("#bioa-cms-adaptive-hero").length,
+    };
+  `);
+  assert.ok(r.ok, r.err);
+  assert.equal(r.value.viSource, "(max-width: 768px)");
+  assert.equal(r.value.enSource, "(max-width: 768px)");
+  assert.match(r.value.css, /@media \(max-width: 768px\)/);
+  assert.equal(r.value.otherStyles, 0);
+});
+
 test("registry v2: one slot per position — shared files split, desktop/mobile pairs and <picture> sources explicit", () => {
   const home = REG.pages.home.images;
   const uses = name => home.filter(s => s.targets.some(t => t.url.endsWith("/" + name)));

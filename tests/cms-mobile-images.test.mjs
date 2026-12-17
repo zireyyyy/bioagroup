@@ -12,7 +12,7 @@ test("one source renders both native hero targets using only CDN crops", async t
   const img = {
     asset: {_id: "image-main", url: "https://cdn.example.test/main", mimeType: "image/webp", dim: {width: 1920, height: 1012}}
   };
-  const images = [{slotId: hero.id, img, altVi: "Ảnh BIO-A", altEn: "BIO-A image"}];
+  const images = [{slotId: hero.id, img, altVi: "Ảnh BIO-A", altEn: "BIO-A image", lightSurface: "#c4bbb1"}];
   const downloads = [];
   const body = Buffer.alloc(128);
   body.write("WEBP", 8);
@@ -35,9 +35,10 @@ test("one source renders both native hero targets using only CDN crops", async t
   t.after(() => fs.rm(outDir, {recursive: true, force: true}));
   const snapshot = await liveSnapshot({pid: "example", token: "test", outDir, registry});
   const files = snapshot.images[hero.id].files;
+  assert.deepEqual(snapshot.images[hero.id].mobileHero, {surface: "#c4bbb1"});
   assert.deepEqual(downloads, [
     {rect: "0,0,1920,1012", width: 1920, height: 1012},
-    {rect: "541,0,838,1012", width: 780, height: 943}
+    {rect: "414,0,1093,1012", width: 1093, height: 1012}
   ]);
   for (const file of Object.values(files)){
     assert.deepEqual(await fs.readFile(path.join(outDir, "assets", path.basename(file))), body);

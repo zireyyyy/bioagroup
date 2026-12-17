@@ -40,7 +40,7 @@ async function http(url, init = {}, tries = 3){
 
 const IMG = `{crop, hotspot, "asset": asset->{_id, url, mimeType, "dim": metadata.dimensions}}`;
 const QUERY = `{
-  "images": *[_type == "imageSlot" && defined(image.asset)] | order(_id) {_id, slotId, altVi, altEn, "img": image${IMG}},
+  "images": *[_type == "imageSlot" && defined(image.asset)] | order(_id) {_id, slotId, altVi, altEn, "img": image${IMG}, "lightSurface": image.asset->metadata.palette.lightMuted.background},
   "pages": *[_type match "page_*"] | order(_id),
   "blog": *[_type == "blogPost"] | order(_id) {..., "img": image${IMG}},
   "careers": *[_type == "career"] | order(_id) {..., "img": image${IMG}},
@@ -125,8 +125,21 @@ export async function liveSnapshot({ pid, ds = "production", token, outDir, regi
     // alt (never Vietnamese or invented text on the English page).
     if (!String(d.altEn || "").trim()) snapshot.waitingEn.push("image:" + slot.id);
     const files = {};
-    for (const t of slot.targets) files[t.key] = (await saveImage(d.img, slot.id, targetSize(t))).file;
-    snapshot.images[slot.id] = { files, altVi: d.altVi.trim(), altEn: String(d.altEn || "").trim() };
+    let mobileHero;
+    for (const target of slot.targets){
+      const size = targetSize(target);
+      if (slot.page === "home" && target.kind === "source" && target.key.startsWith("section.block.block-title#0|")){
+        // This is the photo below the mobile hero copy. Render a wider crop than
+        // the old full-height portrait while preserving the original picture media rule.
+        size.ratio = 1.08;
+        size.width = Math.max(size.width, Math.round(target.natural.w * 1.5));
+        const color = /^#[a-f\d]{6}$/i.test(d.lightSurface || "") ? d.lightSurface : "#f2efe3";
+        const [r, g, b] = color.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+        mobileHero = {surface: r * 0.2126 + g * 0.7152 + b * 0.0722 >= 145 ? color : "#f2efe3"};
+      }
+      files[target.key] = (await saveImage(d.img, slot.id, size)).file;
+    }
+    snapshot.images[slot.id] = { files, altVi: d.altVi.trim(), altEn: String(d.altEn || "").trim(), mobileHero };
   }
 
   // ---- Page texts ----

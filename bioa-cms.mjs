@@ -136,6 +136,56 @@ function replaceImages($, root, slots, lang, where){
   }
 }
 
+function layoutMobileHero($, root, slots){
+  const hero = root.find(".block-title").first();
+  const adaptiveHero = slots.find(slot => CMS.images?.[slot.id]?.mobileHero);
+  const surface = adaptiveHero && CMS.images[adaptiveHero.id].mobileHero.surface;
+  if (!hero.length || !/^#[a-f\d]{6}$/i.test(surface || "")) return;
+  hero.attr("data-bioa-adaptive-mobile-hero", "").attr("style", (hero.attr("style") || "") + ";--bioa-hero-surface:" + surface);
+  $("head").append(`<style id="bioa-cms-adaptive-hero">
+@media (max-width: 768px) {
+  .block-title[data-bioa-adaptive-mobile-hero] {
+    --hero-photo-height:clamp(300px,102vw,550px);
+    --hero-copy-gap:12px;
+    --hero-button-tail:clamp(8px,calc(42px - 4vw),25px);
+    --hero-bottom-padding:12px;
+    --hero-button-height:54px;
+    --hero-photo-fade:clamp(16px,calc(48px - 4vw),32px);
+    --hero-photo-mask:linear-gradient(transparent,black var(--hero-photo-fade),black calc(100% - 10px),transparent);
+    height:auto!important;
+  }
+  @supports (height: 1svh) {
+    .block-title[data-bioa-adaptive-mobile-hero] {
+      --hero-photo-height:clamp(300px,max(84vw,min(102vw,68svh)),550px);
+    }
+  }
+  .block-title[data-bioa-adaptive-mobile-hero] .wrapper {
+    height:auto; padding-bottom:var(--hero-bottom-padding);
+  }
+  .block-title[data-bioa-adaptive-mobile-hero] .content { height:auto; }
+  .block-title[data-bioa-adaptive-mobile-hero] .text-large { margin-bottom:0; }
+  .block-title[data-bioa-adaptive-mobile-hero] .content .btn {
+    margin-top:calc(var(--hero-photo-height) + var(--hero-copy-gap) - var(--hero-button-height) + var(--hero-button-tail));
+  }
+  .block-title[data-bioa-adaptive-mobile-hero] .bg {
+    height:auto; inset:0; overflow:hidden;
+    background:linear-gradient(var(--bioa-hero-surface) 60%,#f2efe3);
+  }
+  .block-title[data-bioa-adaptive-mobile-hero] .bg picture {
+    position:absolute;
+    inset:auto 0 calc(var(--hero-bottom-padding) + var(--hero-button-tail));
+    display:block;
+    height:var(--hero-photo-height);
+    -webkit-mask-image:var(--hero-photo-mask);
+    mask-image:var(--hero-photo-mask);
+  }
+  .block-title[data-bioa-adaptive-mobile-hero] .bg__media {
+    display:block; height:100%!important; object-position:center 82%;
+  }
+}
+</style>`);
+}
+
 function replaceTexts($, root, page, lang, where){
   const values = CMS.texts?.[page] || {};
   for (const slot of REGISTRY.pages[page].texts){
@@ -189,6 +239,7 @@ export function applyCms($, route, lang){
     const root = contentRoot($);
     replaceImages($, root, REGISTRY.pages[page].images, lang, route);
     replaceTexts($, root, page, lang, route);
+    if (page === "home") layoutMobileHero($, root, REGISTRY.pages[page].images);
   }
   applySeo($, route, lang);
 }

@@ -32,7 +32,7 @@ Chạy `tools/cms-release.mjs create` rồi `verify` trong một thư mục bi�
 
 Trong Studio, vào **Ảnh website → tên trang → vị trí ảnh**. Tải một tệp vào **Ảnh mới (BIO-A)**. Mỗi vị trí có một ô ảnh. Khi xuất bản, website tạo các tệp từ cùng ảnh theo các khung có sẵn trong danh mục. Ảnh mặc định của website được dùng khi ô còn trống.
 
-Với hero Trang chủ, trình duyệt chọn tệp điện thoại ở 768 px trở xuống theo thẻ ảnh tham chiếu. Tablet và máy tính dùng bản ngang. Trên điện thoại, ảnh phủ liên tục khung 928 px và nút tư vấn nằm trên ảnh. Tệp cho hai khung chỉ được cắt và đổi kích thước từ cùng ảnh tải lên. Muốn giữ được cả chủ thể và vùng nền trong hai khung, ảnh tải lên cần có đủ vùng ảnh quanh chủ thể, nhất là phía trên và dưới.
+Với hero Trang chủ, trình duyệt chọn tệp điện thoại ở 768 px trở xuống theo thẻ ảnh tham chiếu. Tablet và máy tính dùng bản ngang đã duyệt. Khi có ảnh tải lên trong CMS, hero mobile có chiều cao theo nội dung và kích thước màn hình. Phần mô tả kết thúc trước khi ảnh bắt đầu và nút tư vấn nằm sát chân ảnh. Tệp cho hai khung chỉ được cắt và đổi kích thước từ cùng ảnh tải lên. Khung ảnh ở các mục khác tiếp tục dùng quy tắc theo từng mục, chẳng hạn khung Quy Trình tỷ lệ 295:315 và ảnh lộ trình vuông ở mobile.
 
 Nhập mô tả VI/EN, xuất bản trong Studio và kiểm tra trên CMS Preview ở 390 hoặc 402 px, 834 px và 1440 px. Cơ chế tự căn giữ phần giữa hoặc điểm lấy nét sẵn có theo bố cục nguồn. Khi thay ảnh, kiểm tra các chi tiết quan trọng ở gần mép. Dữ liệu ảnh chính hiện có tiếp tục được sử dụng.
 
