@@ -27,6 +27,8 @@ node tools/r29-launch-smoke.mjs outside
 
 Chế độ công khai kiểm tra bản ghim CMS, robots, sitemap và canonical VI/EN, chuyển hướng Blog, tải ảnh chia sẻ, 404 và cấu hình Turnstile. Một lượt gửi thử form và đối chiếu bản ghi D1/Google Sheets thực hiện riêng sau khi chủ dự án cho phép. Khi token Cloudflare không xác thực được, kết nối lại quyền vận hành trước bước xác minh cấu hình Production và mốc quay lui.
 
+[Checklist sitemap và Search Console sau go-live](SEARCH_CONSOLE_AFTER_LAUNCH.md) ghi sẵn property đích, 8 URL mẫu VI/EN và cách đối chiếu lỗi thu thập sau mở.
+
 ## R29-0 — Kiểm tra ngày 17/12/2026
 
 | Hạng mục | Kết quả |
