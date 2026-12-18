@@ -28,6 +28,19 @@ Chạy `tools/cms-release.mjs create` rồi `verify` trong một thư mục bi�
 4. Nếu cần đồng bộ ô nội dung, sao lưu và ghi nhận revision, chạy `node tools/cms-sync-slots.mjs --from <commit-trước-khi-sửa>` ở chế độ mô phỏng, gửi danh sách thay đổi để chủ dự án duyệt rồi thêm `--apply`. Đối chiếu trước/sau và kiểm tra Preview cập nhật. Dữ liệu nhà máy còn thiếu xác nhận giữ nguyên trong giai đoạn chuẩn bị và cần chủ dự án chốt trước khi mở website.
 5. Studio đã được triển khai lại theo yêu cầu sửa ảnh R29-A ngày 17/12/2026, với cách nhập VI/EN thủ công và danh mục D1 hiện hành. 41 vị trí ảnh có thể sửa trong Studio.
 
+### Thứ tự thay 38 ảnh còn lại
+
+Đối chiếu Sanity đã xuất bản ngày 18/12/2026. Chủ dự án đã duyệt ảnh đầu Trang chủ trên mobile ở bản `83ae48b`. Hai vị trí ảnh số 1 của Gia Công Mỹ Phẩm và Dịch Vụ Khác đã có ảnh BIO-A mặc định.
+
+| Đợt | Vị trí trong Studio | Số vị trí |
+|---|---|---:|
+| 1. Ảnh dễ gây hiểu nhầm và ảnh doanh nghiệp | Trang chủ **11** (hũ mỹ phẩm); Về Chúng Tôi **2** (Câu Chuyện Bio-A, đang dùng ảnh đầu trang Merywood cũ), **1** (ảnh đầu trang) và **3** (đội ngũ R&D và sản xuất) | 4 |
+| 2. Danh mục sản xuất và bao bì | Trang chủ **2–4**, **10**, **12–14**; Gia Công Mỹ Phẩm **2–5** | 11 |
+| 3. Quy trình và dịch vụ | Trang chủ **5–9**, **15–19**; Gia Công Mỹ Phẩm **6–9**; Dịch Vụ Khác **2–6** | 19 |
+| 4. Hoạt động và tuyển dụng | Về Chúng Tôi **4–6**; Tuyển Dụng **1** | 4 |
+
+Ảnh mới nên đúng công đoạn, sản phẩm hoặc bao bì đang mô tả. Với ảnh doanh nghiệp, dùng hình của nhà máy, dây chuyền hoặc đội ngũ BIO-A. Số ảnh tính riêng theo từng trang. [Bản đồ khung và kích thước](../r26/MEDIA_REPLACEMENT_MAP.md).
+
 ### Chọn ảnh theo thiết bị
 
 Trong Studio, vào **Ảnh website → tên trang → vị trí ảnh**. Tải một tệp vào **Ảnh mới (BIO-A)**. Mỗi vị trí có một ô ảnh. Khi xuất bản, website tạo các tệp từ cùng ảnh theo các khung có sẵn trong danh mục. Ảnh mặc định của website được dùng khi ô còn trống.
