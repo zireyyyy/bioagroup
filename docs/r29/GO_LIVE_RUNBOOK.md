@@ -49,6 +49,17 @@ Với hero Trang chủ, trình duyệt chọn tệp điện thoại ở 768 px t
 
 Nhập mô tả VI/EN, xuất bản trong Studio và kiểm tra trên CMS Preview ở 390 hoặc 402 px, 834 px và 1440 px. Cơ chế tự căn giữ phần giữa hoặc điểm lấy nét sẵn có theo bố cục nguồn. Khi thay ảnh, kiểm tra các chi tiết quan trọng ở gần mép. Dữ liệu ảnh chính hiện có tiếp tục được sử dụng.
 
+### Kiểm tra phát hành song song với thay ảnh — 18/12/2026
+
+| Hạng mục | Kết quả |
+|---|---|
+| CMS Preview | Commit `83ae48b`, snapshot `8072378a7e6aaac2`, `waitingEn: []`. PR #14 vẫn là bản nháp và hai kiểm tra đều đạt. |
+| Đường dẫn và SEO | 100 URL sitemap trả 200 trên Preview. Có 38 bài Blog mỗi ngôn ngữ. 26 URL cũ trả 301 đúng đích. Canonical và cặp VI/EN đúng trên 12 trang đã kiểm tra. |
+| Bảo trì | Website chính trả 503 + `noindex`, `www` trả 301 giữ path/query. API khách của Preview vẫn trả 503. Bộ test cục bộ cho bảo trì, `www` và Turnstile đạt 17/17. |
+| Mô phỏng bản ghim | Gói cục bộ `r202612180156-9fa5f9fe` khớp snapshot trên, có một ô ảnh CMS và 38 bài Blog. Kiểm tra gói, giải nén khi chặn mạng, build mô phỏng và kiểm tra nội dung đều đạt. Bộ Blog đạt 402/402. Gói mô phỏng được để ngoài repo và ZIP bàn giao. |
+
+Mốc mô phỏng được chụp trong lúc chủ dự án thay ảnh. Khi chốt R29-B, lấy lại snapshot đúng nội dung đã duyệt. Kiểm tra riêng ảnh mới cùng nội dung B1–B8 trước khi ghim. Phiếu nhà máy ưu tiên B1/B2 vì trang Về Chúng Tôi đang nêu GMP/HACCP và còn câu “nội dung nguồn Bio-A”, sau đó là B3 vì Trang chủ đang ghi 10.000.000 sản phẩm/năm. B4–B8 vẫn chờ xác nhận. [Phiếu xác nhận nhà máy](../r28d/OWNER_FACTORY_FACT_CHECK.md)
+
 ## R29-B — Ghim nội dung đã duyệt
 
 Chủ dự án duyệt đúng nội dung đang hiển thị trên CMS Preview. Ghi lại thời điểm, commit, `snapshotSha`, 38 bài Blog và `waitingEn: []`. Kiểm tra riêng các ảnh vừa thay và bản Privacy/Cookie kế thừa từ mã nguồn. Nếu CMS thay đổi sau lần duyệt, đối chiếu và xin duyệt lại nội dung thay đổi trước khi ghim.
