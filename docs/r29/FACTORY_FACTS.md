@@ -11,7 +11,7 @@
 | C1–C5 | Trang chủ dùng chung nội dung Danh Mục Sản Xuất cho các cỡ màn hình. Nhóm Thương Hiệu Mới và Đơn Vị Phân Phối nhận đúng nội dung. Rà bản EN của serum và kiểm soát trong sản xuất. |
 | MOQ, giá và tiến độ | MOQ 1.000 sản phẩm. Giá thương lượng theo chi phí sản xuất và bao bì. Thời gian sản xuất tùy mã sản phẩm. |
 | Đơn hàng quốc tế | Trang Liên Hệ ghi nhận đơn hàng trong nước và quốc tế. Website giữ danh tính khách hàng và danh sách thị trường ở chế độ riêng tư. |
-| E1–E5 | Nút báo giá ở đầu trang giữ “Get a quote”. “Get Started” dùng cho lời mời bắt đầu trao đổi ở cuối trang Về Chúng Tôi. Liên hệ ở khu vực Quy Trình dùng Telegram cho EN, Zalo cho VI. Trang 404 mặc định EN. Các nhãn trợ năng ở VI được dịch. Tầm nhìn là “uy tín trong khu vực”. |
+| E1–E5 | Nút tư vấn tiếng Anh ở đầu trang và trong nội dung dùng “Get Started”. Liên hệ ở khu vực Quy Trình dùng Telegram cho EN, Zalo cho VI. Trang 404 mặc định EN. Các nhãn trợ năng ở VI được dịch. Tầm nhìn là “uy tín trong khu vực”. |
 | ISO | Vị trí đề xuất là An Toàn & Tuân Thủ, bên cạnh GMP và HACCP. Chờ mã tiêu chuẩn, phạm vi và hiệu lực trước khi lên nội dung. |
 
 ## Phương án đồng bộ Sanity
@@ -26,3 +26,5 @@
 | **Tổng** | **28** | **35** |
 
 Mô phỏng với `node tools/cms-sync-slots.mjs --from 83ae48b` báo 0 xung đột. Nội dung từng ô nằm trong `_reports/r29-factory-facts/cms-text-diff.json`. Bản sao năm tài liệu và revision đã lưu trong khu vực riêng. Khi được duyệt, đọc lại revision, sao lưu trước khi ghi, chỉ đồng bộ các trường chữ nằm trong danh sách đã duyệt và kiểm tra lại Preview. Đưa danh mục ô chữ mới vào Studio cùng đợt đồng bộ để biên tập viên thấy đúng các trường. Giữ nguyên 41 ô ảnh, các ảnh người dùng tải lên và chế độ một ảnh mỗi ô.
+
+Chủ dự án đã duyệt đồng bộ. Sau khi so khớp danh sách và sao lưu mới, Sanity áp dụng cả năm tài liệu trong một giao dịch. Kiểm tra sau ghi xác nhận các trường ngoài danh sách giữ nguyên. Studio đã cập nhật bộ trường mới. Nhật ký nằm tại `_reports/r29-cta-blog-images`.

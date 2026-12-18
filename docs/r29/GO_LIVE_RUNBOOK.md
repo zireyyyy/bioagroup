@@ -1,5 +1,11 @@
 # R29 — Quy trình mở website BIO-A
 
+## Trạng thái trước khi mở
+
+R29-A đã có xác nhận B1–B8. Bản VI/EN và các điều khoản đặt hàng đã đồng bộ vào năm tài liệu Sanity. Các nút tư vấn EN dùng “Get Started”. Chủ dự án tiếp tục thay ảnh trong Studio và duyệt nội dung cuối trên Preview, gồm ảnh Blog đã đối chiếu từ nguồn cũ.
+
+Sau khi duyệt Preview, R29-B ghim đúng phiên bản CMS để tạo bản phát hành lặp lại được. R29-C hợp nhất bản đã duyệt, xác minh trên Production trong chế độ bảo trì, rồi chuyển sang công khai khi chủ dự án cho phép. Việc tải ảnh trong Studio cập nhật nội dung Preview.
+
 ## R29-0 — Kiểm tra ngày 17/12/2026
 
 | Hạng mục | Kết quả |

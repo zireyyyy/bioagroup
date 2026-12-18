@@ -1,7 +1,7 @@
 // i18n — VI pages kept some Merywood English strings inside the packaging product cards
 // (Home, Cosmetics): the source lists have more items than the BIO-A copy arrays, so the
 // extra items were never translated. Exact-match text replacement only (no DOM/CSS change);
-// EN pages are untouched.
+// English consultation buttons use one site-wide label.
 const VI = {
   "Capsules": "Viên nang",
   "Tablets": "Viên nén",
@@ -30,8 +30,14 @@ const VI_ARIA = new Map([
   ["Next slide", "Mục tiếp theo"]
 ]);
 
-export function applyViLeftoverTranslations($, lang){
-  if (lang !== "vi") return;
+export function applyLocaleLabels($, lang){
+  if (lang === "en") {
+    $(".btn__text").each((_, el) => {
+      const label = $(el);
+      if (/^get (?:a quote|started)$/i.test(label.text().trim())) label.text("Get Started");
+    });
+    return;
+  }
   // Swiper replaces the static control labels when each carousel initializes.
   const carouselLabels = {
     prevSlideMessage: "Mục trước",

@@ -11,7 +11,7 @@ import { applyContactsRefinement } from "./bioa-contacts-refine.mjs";
 import { renderNotFound } from "./bioa-404.mjs";
 import { legacyRedirectFiles, retiredRedirectFiles } from "./bioa-legacy-redirects.mjs";
 import { applyFormatsToggle } from "./bioa-formats-toggle.mjs";
-import { applyViLeftoverTranslations } from "./bioa-i18n-fixes.mjs";
+import { applyLocaleLabels } from "./bioa-i18n-fixes.mjs";
 import { applyIdentityFixes } from "./bioa-identity-fixes.mjs";
 import { applyLegalPages } from "./bioa-legal-pages.mjs";
 import { applyCareersList, applyCareersDetail, careerRouteDefs, isCareerDetail } from "./bioa-careers.mjs";
@@ -405,7 +405,7 @@ async function buildOne(route,sourceRoute){
       applySharedShell($,route,lang);
     }
     applyFormatsToggle($,lang);
-    applyViLeftoverTranslations($,lang);
+    applyLocaleLabels($,lang);
     applyIdentityFixes($);
     applySourceHygiene($,lang,localPath(route,lang));
     removeUnusedCf7Scripts($,localPath(route,lang));
