@@ -4,6 +4,8 @@
 // static website ONLY. Preview /api and owner-session routes stay private.
 // _routes.json MUST include all paths, including assets and APIs.
 const COOKIE="__Host-bioa_preview",ENTRY="/_bioa-access",TTL=14*24*60*60*1000,enc=new TextEncoder();
+// ISO 3166-1 alpha-2 codes for UN M49 South-eastern Asia.
+const PUBLIC_COUNTRIES = new Set(["BN", "KH", "ID", "LA", "MY", "MM", "PH", "SG", "TH", "TL", "VN"]);
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("");
 const unhex=s=>new Uint8Array(s.match(/.{2}/g).map(x=>parseInt(x,16)));
 // Official source: assets/bioa-full.svg. Inline to keep guest /assets locked.
@@ -95,6 +97,16 @@ export async function onRequest(context){
   // Existing explicit owner publishing switch still applies to Production.
   // With BIOA_SITE_MODE=maintenance (or unset), exact hosts remain private.
   if(String(env.BIOA_SITE_MODE||"").trim().toLowerCase()==="public"){
+    // Cloudflare supplies this country at the edge. A request header is not a country override.
+    if (!PUBLIC_COUNTRIES.has(request.cf?.country)) {
+      const message = /^\/en(?:\/|$)/.test(url.pathname)
+        ? "This website is available only in Southeast Asia."
+        : "Website chỉ phục vụ truy cập tại Đông Nam Á.";
+      return new Response(request.method === "HEAD" ? null : message, {
+        status: 403,
+        headers: { ...privateHeaders, "Content-Type": "text/plain; charset=utf-8" }
+      });
+    }
     const publicTo=["GET","HEAD"].includes(request.method)?await redirectTarget(context,url):null;
     return publicTo?redirect301(publicTo):context.next();
   }

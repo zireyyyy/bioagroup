@@ -6,7 +6,8 @@ const secret="f".repeat(48);
 const env={BIOA_SITE_MODE:"maintenance",BIOA_PREVIEW_SECRET:secret};
 const run=async (url,opts={})=>{
   let forwarded=0;
-  const req=new Request(url,{method:opts.method||"GET",headers:{Accept:opts.accept||"text/html",...(opts.cookie?{Cookie:opts.cookie}:{})}});
+  const req=new Request(url,{method:opts.method||"GET",headers:{Accept:opts.accept||"text/html",...opts.headers,...(opts.cookie?{Cookie:opts.cookie}:{})}});
+  if (opts.country !== undefined) Object.defineProperty(req, "cf", { value: { country: opts.country } });
   const response=await onRequest({request:req,env:opts.env||env,next:async()=>{forwarded++;return new Response("OK",{status:200,headers:{"Content-Type":"text/html"}});}});
   return {response,forwarded,text:await response.text()};
 };
@@ -73,8 +74,33 @@ test("Production owner 14-day cookie sign-in remains host-bound",async()=>{
   assert.equal(api.forwarded,1);
 });
 
-test("Explicit public switch still publishes main domain but not preview API",async()=>{
-  const publicEnv={BIOA_SITE_MODE:"public"};
-  assert.equal((await run("https://bioagroup.vn/",{env:publicEnv})).response.status,200);
-  assert.equal((await run("https://83ab482d.bioagroup.pages.dev/api/lead/config",{env:publicEnv})).response.status,503);
+test("Public Production serves the eleven South-eastern Asia countries while the Preview API stays locked",async()=>{
+  const publicEnv={BIOA_SITE_MODE:"public",BIOA_DEPLOY_ENV:"production"};
+  for (const country of ["BN","KH","ID","LA","MY","MM","PH","SG","TH","TL","VN"]) {
+    const r = await run("https://bioagroup.vn/", { env: publicEnv, country });
+    assert.equal(r.response.status, 200, country);
+    assert.equal(r.forwarded, 1, country);
+  }
+  const preview = { BIOA_SITE_MODE: "public" };
+  assert.equal((await run("https://cms-preview.bioagroup.pages.dev/",{env:preview,country:"US"})).response.status,200);
+  assert.equal((await run("https://cms-preview.bioagroup.pages.dev/api/lead/config",{env:preview,country:"US"})).response.status,503);
+});
+
+test("Out-of-region and unknown countries are blocked across Production pages, assets and APIs",async()=>{
+  const publicEnv={BIOA_SITE_MODE:"public",BIOA_DEPLOY_ENV:"production"};
+  const cases = [
+    ["https://bioagroup.vn/en/", "US", "GET"],
+    ["https://bioagroup.vn/sitemap.xml", "AU", "GET"],
+    ["https://bioagroup.pages.dev/assets/bioa-full.svg", "JP", "HEAD"],
+    ["https://3045c564.bioagroup.pages.dev/api/lead", "XX", "POST"],
+    ["https://bioagroup.vn/", undefined, "GET"]
+  ];
+  for (const [url, country, method] of cases) {
+    const r = await run(url, { env:publicEnv, country, method, headers:{"CF-IPCountry":"VN"} });
+    assert.equal(r.response.status, 403, url);
+    assert.equal(r.forwarded, 0);
+    assert.match(r.response.headers.get("Cache-Control") || "", /no-store/);
+    assert.match(r.response.headers.get("X-Robots-Tag") || "", /noindex/);
+    if (method === "HEAD") assert.equal(r.text, "");
+  }
 });

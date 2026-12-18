@@ -6,6 +6,25 @@ R29-A đã có xác nhận B1–B8. Bản VI/EN và các điều khoản đặt 
 
 Sau khi duyệt Preview, R29-B ghim đúng phiên bản CMS để tạo bản phát hành lặp lại được. R29-C hợp nhất bản đã duyệt, xác minh trên Production trong chế độ bảo trì, rồi chuyển sang công khai khi chủ dự án cho phép. Việc tải ảnh trong Studio cập nhật nội dung Preview.
 
+### Giới hạn khu vực khi mở website
+
+Production ở chế độ công khai phục vụ 11 quốc gia thuộc nhóm Đông Nam Á theo [UN M49](https://unstats.un.org/unsd/methodology/m49/#geo-regions). Cloudflare Pages xác định quốc gia theo IP của yêu cầu tại biên mạng. Yêu cầu ngoài vùng, hoặc IP chưa xác định được quốc gia, trả về 403 cho trang, ảnh và API. Website đang bảo trì vẫn dùng cổng xác thực hiện tại. CMS Preview tiếp tục phục vụ việc xem và duyệt ảnh. [Tài liệu Cloudflare về quốc gia của yêu cầu](https://developers.cloudflare.com/workers/runtime-apis/request/#incomingrequestcfproperties)
+
+Google cho biết IP mặc định của Googlebot thường ở Hoa Kỳ. Giới hạn này cũng áp dụng cho crawler, nên Google có thể gặp HTTP 403 thay vì đọc trang hoặc sitemap. Kiểm tra Search Console khi mở và ghi lại kết quả lập chỉ mục từ cấu hình thực tế. [Google Search Central](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)
+
+### Lệnh kiểm tra trước và sau mở
+
+```powershell
+node tools/r29-launch-smoke.mjs preview
+node tools/r29-launch-smoke.mjs maintenance
+# Từ mạng IP trong Đông Nam Á, sau khi đã mở đúng snapshot được duyệt
+node tools/r29-launch-smoke.mjs public https://bioagroup.vn '<snapshotSha đã duyệt>'
+# Từ mạng IP ngoài Đông Nam Á, sau khi đã mở
+node tools/r29-launch-smoke.mjs outside
+```
+
+Chế độ công khai kiểm tra bản ghim CMS, robots, sitemap và canonical VI/EN, chuyển hướng Blog, tải ảnh chia sẻ, 404 và cấu hình Turnstile. Một lượt gửi thử form và đối chiếu bản ghi D1/Google Sheets thực hiện riêng sau khi chủ dự án cho phép. Khi token Cloudflare không xác thực được, kết nối lại quyền vận hành trước bước xác minh cấu hình Production và mốc quay lui.
+
 ## R29-0 — Kiểm tra ngày 17/12/2026
 
 | Hạng mục | Kết quả |

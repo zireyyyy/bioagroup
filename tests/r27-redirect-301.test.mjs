@@ -12,6 +12,7 @@ const ASSETS = { calls: 0, async fetch(req){ this.calls++; const u = new URL(req
 const run = async (onRequest, url, env, opts = {}) => {
   let forwarded = 0;
   const request = new Request(url, { method: opts.method || "GET", headers: { Accept: "text/html", ...(opts.cookie ? { Cookie: opts.cookie } : {}) } });
+  Object.defineProperty(request, "cf", { value: { country: "VN" } });
   const response = await onRequest({ request, env: { ...env, ASSETS }, next: async () => { forwarded++; return new Response("PAGE", { status: 200 }); } });
   return { response, forwarded };
 };
