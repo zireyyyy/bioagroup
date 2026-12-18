@@ -1,4 +1,5 @@
 import { CAREER_VI_PATHS } from "./bioa-careers.mjs";
+import { BUSINESS, FACTORY_STATS, MINIMUM_ORDER } from "./bioa-business.mjs";
 
 // Baseline literal kept (source contract test); must equal bioa-business.mjs field by field
 // (enforced by tests/business-identity.mjs).
@@ -324,11 +325,14 @@ function setRightChoiceCopy($,lang){
     ['Stand out with formulas, textures and product formats suited to your target market','Rely less on mainstream categories by developing new product lines and segments','Coordinate R&D, packaging and production on one clear roadmap to optimize rollout time'],
     ['Start your brand with a clear product roadmap and a budget allocated stage by stage','Access R&D, packaging and production without building the whole operation yourself','Lighten your rollout workload by coordinating product development with Bio-A Group']
   ];
+  // Source groups follow the labels above: new brands, established businesses, distributors.
+  const [distributors, businesses, newBrands] = copy;
+  const ordered = [newBrands, businesses, distributors];
   $('.block-right-choice').each((_,block)=>{
     const root=$(block);root.find('.title').first().text(vi?'Phù hợp với':'Built for');
     root.find('.client').each((i,client)=>{
       $(client).find('.client__name .h3').first().text(names[i]||names[2]);
-      $(client).find('.client__description li').each((j,li)=>{if(copy[i]?.[j])$(li).text(copy[i][j])});
+      $(client).find('.client__description li').each((j,li)=>{if(ordered[i]?.[j])$(li).text(ordered[i][j])});
     });
   });
 }
@@ -365,7 +369,7 @@ function setFormatsCopy($,lang){
     ['Lip products','Foundation','Powder','Mascara','Eyeliner','Blush']
   ];
   $('.block-product-formats .title').text(vi?'Các dòng sản phẩm Bio-A Group có thể gia công':'Product lines Bio-A Group can manufacture');
-  $('.block-product-formats .formats__lede').text(vi?'Các dòng dưới đây có thể phát triển theo công thức có sẵn hoặc công thức riêng; số lượng tối thiểu được tư vấn theo từng sản phẩm.':'Available as ready-formula or custom-formula projects; minimum quantities vary by product.');
+  $('.block-product-formats .formats__lede').text(vi?'Các dòng dưới đây có thể phát triển theo công thức có sẵn hoặc công thức riêng.':'These product lines are available with ready-to-use or custom formulas.');
   $('.block-product-formats .formats__tab').each((i,e)=>$(e).text(tabs[i]||$(e).text()));
   // R27b: the hidden panel headings (screen readers / crawlers) still named the Merywood panels (Supplements, Sports
   // nutrition, Pet supplements); they follow the visible tab of the same panel.
@@ -378,13 +382,11 @@ function setFormatsCopy($,lang){
 }
 
 function finalizeHomeCopy($,lang){
-  // R27: the packaging MOQ figures were the Merywood source values (2500/5000 units), not BIO-A data; they are
-  // shown as project-based until the owner supplies verified MOQ (docs/r27/OWNER_CONTENT_INPUTS.md).
   const vi=lang==='vi';
   setPackagingCopy($,lang);setFormatsCopy($,lang);setRightChoiceCopy($,lang);
   $('.block-products-desctop .big-labels').each((_,list)=>{
     $(list).find('.big-labels__item-text-1').each((i,e)=>{
-      $(e).text(vi?'Theo dự án':'Per project');
+      $(e).text(MINIMUM_ORDER[lang]);
     });
     $(list).find('.big-labels__item-text-2').each((i,e)=>{
       const p=$(e).find('p').first();
@@ -396,7 +398,7 @@ function finalizeHomeCopy($,lang){
   });
   $('.block-products-mobile .info').each((_,list)=>{
     $(list).find('.info__item-text-1').each((i,e)=>{
-      $(e).text(vi?'Theo dự án':'Per project');
+      $(e).text(MINIMUM_ORDER[lang]);
     });
     $(list).find('.info__item-text-2').each((i,e)=>{
       const p=$(e).find('p').first();
@@ -406,7 +408,7 @@ function finalizeHomeCopy($,lang){
         :(vi?'<b>Công thức độc quyền</b> — số lượng tối thiểu (MOQ)':'<b>Custom formula</b> — minimum order quantity (MOQ)'));
     });
   });
-  $('.block-title h1').first().text(vi?'Nhà Máy Sản Xuất Dược Mỹ Phẩm Bio-A Group':'Bio-A Group Cosmetic & Cosmeceutical Manufacturing Factory');
+  $('.block-title h1').first().text(vi?BUSINESS.tradeNameVi:BUSINESS.tradeNameEn);
   $('.block-title .text-large').first().text(vi?'Bio-A Group đồng hành cùng thương hiệu từ R&D công thức, lựa chọn nguyên liệu, sản xuất OEM/ODM đến bao bì và hoàn thiện sản phẩm theo định hướng riêng.':'Bio-A Group partners with brands from formula R&D and ingredient selection through OEM/ODM manufacturing to packaging and finished products, following each brand’s own direction.');
   $('.whatsapp__title').text(vi?'Trao đổi ý tưởng cùng Bio-A Group':'Discuss your idea with Bio-A Group');
   $('.whatsapp__description').text(vi?'Liên hệ Bio-A Group để trao đổi về công thức, MOQ, bao bì và tiến độ dự kiến cho dự án.':'Contact Bio-A Group on Zalo for formula, quantity and production-timeline advice.');
@@ -419,7 +421,7 @@ function finalizeHomeCopy($,lang){
 }
 
 function resetHomeVI($){
-  const stats=[['2.000+','Mẫu R&D'],['5+','Năm kinh nghiệm'],['10.000.000','Sản phẩm / năm'],['1.000 m²','Quy mô nhà máy'],['OEM/ODM','Gia công trọn gói']];setHomeStats($,stats);
+  setHomeStats($,FACTORY_STATS.vi);
   $('#why-choose-us .title').first().text('Vì sao chọn Bio-A Group');
   const why=[
     ['Giải pháp theo yêu cầu','Bio-A Group phát triển giải pháp theo mục tiêu sản phẩm, nhóm khách hàng và định vị thương hiệu. Từ ý tưởng ban đầu, lựa chọn công thức, nguyên liệu, bao bì đến kế hoạch sản xuất, đội ngũ phối hợp theo từng giai đoạn để dự án có lộ trình rõ ràng, linh hoạt điều chỉnh và thuận tiện mở rộng thêm sản phẩm khi cần.'],
@@ -486,7 +488,7 @@ function resetHomeVI($){
 }
 
 function resetHomeEN($){
-  const stats=[['2,000+','R&D samples'],['5+','Years of experience'],['10,000,000','Products / year'],['1,000 m²','Factory scale'],['OEM/ODM','Full-service manufacturing']];setHomeStats($,stats);
+  setHomeStats($,FACTORY_STATS.en);
   $('#why-choose-us .title').first().text('Why choose Bio-A Group');
   const why=[['Tailored solutions','Bio-A Group builds solutions around your product goals, target customers and brand positioning. From the first idea, formula, ingredients and packaging to the production plan, our team coordinates each stage for a clear roadmap, flexible adjustments and easy expansion with new products when needed.'],['R&D & formulation','Our R&D team supports formula development, ingredient selection, sampling and sensory adjustments to project requirements. Clients can choose a suitable formula base and fine-tune ingredients, texture, fragrance, color and intended benefits before approving the sample for packaging and production.'],['Documentation support','Bio-A Group helps prepare product information, label content and the documentation required for each product category. This runs in parallel with R&D and packaging to reduce waiting time between steps, limit repeated revisions and get the project better prepared before it enters the production plan.'],['Quality control','From sample to finished product, ingredients, sensory profile, texture, fragrance, packing specifications and stability are monitored at each stage, to keep quality consistent, limit deviation between the approved sample and the actual production batch, and ensure the product matches the brand direction.']];
   $('#why-choose-us .grid .item,#why-choose-us .mobile .item').each((i,e)=>{
@@ -660,10 +662,10 @@ function simplifyConsultationModal($,lang){
   dd.find('.dd-label').first().attr('data-placeholder',placeholder).text(placeholder);
 
   const topics=vi?[
-    'Sản Phẩm Trang Điểm','Sản Phẩm Chăm Sóc Tóc','Sản Phẩm Chăm Sóc Body','Sản Phẩm Chăm Sóc Da Mặt','Sản Phẩm Cá Nhân','Sản Phẩm Mẹ & Bé',
+    'Sản Phẩm Trang Điểm','Sản Phẩm Chăm Sóc Tóc','Sản Phẩm Chăm Sóc Body','Sản Phẩm Chăm Sóc Da Mặt','Sản Phẩm Cá Nhân',
     'R&D Công Thức & Làm Mẫu','Sang Chiết & Đóng Gói Mỹ Phẩm','Chai Lọ Mỹ Phẩm','Thiết Kế Bao Bì Mỹ Phẩm','Hồ Sơ & Công Bố Sản Phẩm','Cần Bio-A Group Tư Vấn'
   ]:[
-    'Makeup Products','Hair Care Products','Body Care Products','Facial Skin Care','Personal Care Products','Mother & Baby Products',
+    'Makeup Products','Hair Care Products','Body Care Products','Facial Skin Care','Personal Care Products',
     'Formula R&D & Sampling','Cosmetic Filling & Packing','Cosmetic Bottles & Containers','Cosmetic Packaging Design','Documentation & Product Notification','Need Bio-A Group Advice'
   ];
 

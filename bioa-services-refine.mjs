@@ -22,8 +22,8 @@ const serviceContent={
     range:[
       ["Sản Xuất & Gia Công Dược Mỹ Phẩm","Nhà máy hỗ trợ sản xuất OEM/ODM theo định hướng thương hiệu, từ mẫu đã duyệt đến triển khai thành phẩm và kiểm soát các công đoạn sản xuất."],
       ["Đóng Gói & Sang Chiết Mỹ Phẩm","Hỗ trợ sang chiết, đóng gói và hoàn thiện sản phẩm theo dung tích, quy cách bao bì và kế hoạch triển khai của từng dự án."],
-      ["Đăng Ký Thương Hiệu & Công Bố","Tư vấn lộ trình thông tin thương hiệu, nhãn, hồ sơ công bố và các hạng mục cần chuẩn bị trước khi đưa sản phẩm ra thị trường."],
-      ["Chai Lọ Mỹ Phẩm","Hỗ trợ lựa chọn chai, lọ, hũ, tuýp và dung tích phù hợp với kết cấu sản phẩm, phân khúc và định hướng nhận diện thương hiệu."],
+      ["Đăng Ký Nhãn Hiệu & Công Bố Sản Phẩm","Bio-A Group hỗ trợ chuẩn bị và trực tiếp nộp hồ sơ đăng ký nhãn hiệu. Hồ sơ công bố sản phẩm có thể chuẩn bị song song theo tiến độ dự án."],
+      ["Cung Ứng Bao Bì Mỹ Phẩm","Bio-A Group cung ứng và hỗ trợ tìm nguồn bao bì đa dạng mẫu mã, từ tuýp, chai airless, hũ đến sachet, doypack và chai/lọ."],
       ["Thiết Kế Bao Bì Mỹ Phẩm","Hỗ trợ định hướng nhãn, bố cục thông tin và thiết kế bao bì để sản phẩm đồng bộ với nhận diện thương hiệu và quy cách sản xuất."]
     ]
   },
@@ -50,8 +50,8 @@ const serviceContent={
     range:[
       ["Cosmetic & Cosmeceutical Manufacturing","OEM/ODM manufacturing support from approved samples through finished-product production and controlled manufacturing stages."],
       ["Cosmetic Filling & Packing","Filling, packing and finishing support based on target volume, packaging specifications and each project's rollout plan."],
-      ["Trademark & Product Notification Support","Guidance on brand information, labels, product-notification documentation and preparation before market launch."],
-      ["Cosmetic Bottles & Containers","Support selecting bottles, jars, tubes and capacities that suit product texture, positioning and brand presentation."],
+      ["Trademark Filing & Product Notification","Bio-A Group helps prepare and directly files trademark applications. We can prepare product notification documentation in parallel, depending on the project schedule."],
+      ["Cosmetic Packaging Supply","Bio-A Group supplies and helps source a range of packaging designs, including tubes, airless bottles, jars, sachets, doypacks and bottles."],
       ["Cosmetic Packaging Design","Support label direction, information layout and packaging design aligned with brand identity and production specifications."]
 
     ]

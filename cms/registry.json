@@ -1186,7 +1186,7 @@
      "maxEn": 23
     },
     {
-     "id": "t_9ea07379",
+     "id": "t_26c44f8c",
      "page": "home",
      "tags": [
       "span"
@@ -1195,15 +1195,15 @@
       "Nhà Máy Sản Xuất Dược Mỹ Phẩm Bio-A Group",
       "(Phần không có tiêu đề)"
      ],
-     "vi": "Năm kinh nghiệm",
-     "en": "Years of experience",
+     "vi": "Năm hoạt động",
+     "en": "Years in operation",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 27,
-     "maxEn": 31
+     "maxVi": 25,
+     "maxEn": 30
     },
     {
-     "id": "t_81d5139d",
+     "id": "t_94809169",
      "page": "home",
      "tags": [
       "span"
@@ -1212,12 +1212,12 @@
       "Nhà Máy Sản Xuất Dược Mỹ Phẩm Bio-A Group",
       "(Phần không có tiêu đề)"
      ],
-     "vi": "Sản phẩm / năm",
-     "en": "Products / year",
+     "vi": "Sản lượng (sản phẩm/năm)",
+     "en": "Annual output (units)",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 26,
-     "maxEn": 27
+     "maxVi": 36,
+     "maxEn": 33
     },
     {
      "id": "t_4b398efb",
@@ -1237,7 +1237,7 @@
      "maxEn": 20
     },
     {
-     "id": "t_1b1aaef2",
+     "id": "t_1d4c0bdc",
      "page": "home",
      "tags": [
       "span"
@@ -1247,11 +1247,11 @@
       "(Phần không có tiêu đề)"
      ],
      "vi": "Quy mô nhà máy",
-     "en": "Factory scale",
+     "en": "Factory floor area",
      "occurrences": 2,
      "multiline": false,
      "maxVi": 26,
-     "maxEn": 25
+     "maxEn": 30
     },
     {
      "id": "t_a0264ef9",
@@ -1432,20 +1432,20 @@
      "maxEn": 382
     },
     {
-     "id": "t_f03cf781",
+     "id": "t_4b5d4bb8",
      "page": "home",
      "tags": [
-      "p"
+      "h2"
      ],
      "sections": [
       "Danh Mục Sản Xuất"
      ],
-     "vi": "Dược mỹ phẩm",
-     "en": "Cosmeceuticals",
-     "occurrences": 1,
+     "vi": "Danh Mục Sản Xuất",
+     "en": "We Produce",
+     "occurrences": 2,
      "multiline": false,
-     "maxVi": 24,
-     "maxEn": 26
+     "maxVi": 29,
+     "maxEn": 22
     },
     {
      "id": "t_69160827",
@@ -1455,8 +1455,7 @@
       "div"
      ],
      "sections": [
-      "Danh Mục Sản Xuất",
-      "Danh Mục Gia Công"
+      "Danh Mục Sản Xuất"
      ],
      "vi": "Bio-A Group nhận R&D và sản xuất OEM/ODM các dòng dược mỹ phẩm theo định hướng thương hiệu. Dự án có thể bắt đầu từ công thức nền hoặc phát triển công thức riêng, đồng thời phối hợp nguyên liệu, mẫu thử, bao bì và kế hoạch sản xuất để tạo thành phẩm đồng bộ.",
      "en": "Bio-A Group provides R&D and OEM/ODM manufacturing for cosmeceutical lines based on each brand’s direction. A project can start from a base formula or a custom formula, coordinating ingredients, samples, packaging and production planning into a consistent finished product.",
@@ -1466,22 +1465,6 @@
      "maxEn": 342
     },
     {
-     "id": "t_51538b07",
-     "page": "home",
-     "tags": [
-      "p"
-     ],
-     "sections": [
-      "Danh Mục Sản Xuất"
-     ],
-     "vi": "Mỹ phẩm",
-     "en": "Cosmetics",
-     "occurrences": 1,
-     "multiline": false,
-     "maxVi": 19,
-     "maxEn": 21
-    },
-    {
      "id": "t_c50e8e5d",
      "page": "home",
      "tags": [
@@ -1489,8 +1472,7 @@
       "div"
      ],
      "sections": [
-      "Danh Mục Sản Xuất",
-      "Danh Mục Gia Công"
+      "Danh Mục Sản Xuất"
      ],
      "vi": "Các dòng mỹ phẩm được phát triển theo nhu cầu sử dụng, phân khúc khách hàng và định vị thương hiệu. Bio-A Group hỗ trợ từ công thức, kết cấu, mùi hương, lựa chọn chai lọ đến sang chiết, đóng gói và hoàn thiện sản phẩm trước khi bàn giao.",
      "en": "Cosmetic lines are developed around usage needs, customer segments and brand positioning. Bio-A Group supports everything from formula, texture, fragrance and container selection to filling, packing and finishing before handover.",
@@ -1498,38 +1480,6 @@
      "multiline": false,
      "maxVi": 297,
      "maxEn": 287
-    },
-    {
-     "id": "t_eead0765",
-     "page": "home",
-     "tags": [
-      "h3"
-     ],
-     "sections": [
-      "Danh Mục Gia Công"
-     ],
-     "vi": "Gia Công Dược Mỹ Phẩm",
-     "en": "Cosmeceutical manufacturing",
-     "occurrences": 1,
-     "multiline": false,
-     "maxVi": 33,
-     "maxEn": 39
-    },
-    {
-     "id": "t_9193309c",
-     "page": "home",
-     "tags": [
-      "h3"
-     ],
-     "sections": [
-      "Danh Mục Gia Công"
-     ],
-     "vi": "Bao Bì & Hoàn Thiện",
-     "en": "Packaging & finishing",
-     "occurrences": 1,
-     "multiline": false,
-     "maxVi": 31,
-     "maxEn": 33
     },
     {
      "id": "t_8fcd4f7e",
@@ -1820,7 +1770,7 @@
      "maxEn": 19
     },
     {
-     "id": "t_95e1d71c",
+     "id": "t_bdab81c7",
      "page": "home",
      "tags": [
       "div"
@@ -1829,11 +1779,11 @@
       "Tuýp & Chai Chân Không",
       "Giải Pháp Bao Bì Phù Hợp Sản Phẩm"
      ],
-     "vi": "Theo dự án",
-     "en": "Per project",
+     "vi": "1.000 sản phẩm",
+     "en": "1,000 units",
      "occurrences": 8,
      "multiline": false,
-     "maxVi": 22,
+     "maxVi": 26,
      "maxEn": 23
     },
     {
@@ -2392,7 +2342,7 @@
      "maxEn": 53
     },
     {
-     "id": "t_65611058",
+     "id": "t_7f1b4f9b",
      "page": "home",
      "tags": [
       "p"
@@ -2400,12 +2350,12 @@
      "sections": [
       "Các Dòng Sản Phẩm Bio-A Group Có Thể Gia Công"
      ],
-     "vi": "Các dòng dưới đây có thể phát triển theo công thức có sẵn hoặc công thức riêng; số lượng tối thiểu được tư vấn theo từng sản phẩm.",
-     "en": "Available as ready-formula or custom-formula projects; minimum quantities vary by product.",
+     "vi": "Các dòng dưới đây có thể phát triển theo công thức có sẵn hoặc công thức riêng.",
+     "en": "These product lines are available with ready-to-use or custom formulas.",
      "occurrences": 1,
      "multiline": false,
-     "maxVi": 163,
-     "maxEn": 113
+     "maxVi": 99,
+     "maxEn": 89
     },
     {
      "id": "t_4709d704",
@@ -2872,7 +2822,7 @@
      "maxEn": 22
     },
     {
-     "id": "t_0a004dd6",
+     "id": "t_6eb3199f",
      "page": "home",
      "tags": [
       "li"
@@ -2880,15 +2830,15 @@
      "sections": [
       "Phù Hợp Với"
      ],
-     "vi": "Mở rộng danh mục sản phẩm theo từng phân khúc và nhu cầu của nhóm khách hàng mục tiêu",
-     "en": "Expand your product range by segment and the needs of your target customers",
+     "vi": "Bắt đầu thương hiệu với lộ trình sản phẩm rõ ràng và ngân sách được phân bổ theo từng giai đoạn",
+     "en": "Start your brand with a clear product roadmap and a budget allocated stage by stage",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 107,
-     "maxEn": 94
+     "maxVi": 119,
+     "maxEn": 104
     },
     {
-     "id": "t_6bb9aa2d",
+     "id": "t_b1b7843c",
      "page": "home",
      "tags": [
       "li"
@@ -2896,15 +2846,15 @@
      "sections": [
       "Phù Hợp Với"
      ],
-     "vi": "Bổ sung sản phẩm thương hiệu riêng với mức giá và quy cách phù hợp chiến lược phân phối",
-     "en": "Add private-label products with pricing and formats that fit your distribution strategy",
+     "vi": "Tiếp cận quy trình R&D, bao bì và sản xuất mà không cần tự xây dựng toàn bộ hệ thống vận hành",
+     "en": "Access R&D, packaging and production without building the whole operation yourself",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 109,
-     "maxEn": 109
+     "maxVi": 117,
+     "maxEn": 103
     },
     {
-     "id": "t_5d6d4cea",
+     "id": "t_32dd941d",
      "page": "home",
      "tags": [
       "li"
@@ -2912,12 +2862,12 @@
      "sections": [
       "Phù Hợp Với"
      ],
-     "vi": "Duy trì trải nghiệm đồng nhất để tăng mức độ tin cậy và khả năng mua lại của khách hàng",
-     "en": "Keep a consistent experience that builds customer trust and repeat purchases",
+     "vi": "Giảm tải công việc triển khai bằng cách phối hợp các hạng mục phát triển sản phẩm với Bio-A Group",
+     "en": "Lighten your rollout workload by coordinating product development with Bio-A Group",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 109,
-     "maxEn": 95
+     "maxVi": 122,
+     "maxEn": 103
     },
     {
      "id": "t_71bf686b",
@@ -3000,7 +2950,7 @@
      "maxEn": 24
     },
     {
-     "id": "t_6eb3199f",
+     "id": "t_0a004dd6",
      "page": "home",
      "tags": [
       "li"
@@ -3008,15 +2958,15 @@
      "sections": [
       "Phù Hợp Với"
      ],
-     "vi": "Bắt đầu thương hiệu với lộ trình sản phẩm rõ ràng và ngân sách được phân bổ theo từng giai đoạn",
-     "en": "Start your brand with a clear product roadmap and a budget allocated stage by stage",
+     "vi": "Mở rộng danh mục sản phẩm theo từng phân khúc và nhu cầu của nhóm khách hàng mục tiêu",
+     "en": "Expand your product range by segment and the needs of your target customers",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 119,
-     "maxEn": 104
+     "maxVi": 107,
+     "maxEn": 94
     },
     {
-     "id": "t_b1b7843c",
+     "id": "t_6bb9aa2d",
      "page": "home",
      "tags": [
       "li"
@@ -3024,15 +2974,15 @@
      "sections": [
       "Phù Hợp Với"
      ],
-     "vi": "Tiếp cận quy trình R&D, bao bì và sản xuất mà không cần tự xây dựng toàn bộ hệ thống vận hành",
-     "en": "Access R&D, packaging and production without building the whole operation yourself",
+     "vi": "Bổ sung sản phẩm thương hiệu riêng với mức giá và quy cách phù hợp chiến lược phân phối",
+     "en": "Add private-label products with pricing and formats that fit your distribution strategy",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 117,
-     "maxEn": 103
+     "maxVi": 109,
+     "maxEn": 109
     },
     {
-     "id": "t_32dd941d",
+     "id": "t_5d6d4cea",
      "page": "home",
      "tags": [
       "li"
@@ -3040,12 +2990,12 @@
      "sections": [
       "Phù Hợp Với"
      ],
-     "vi": "Giảm tải công việc triển khai bằng cách phối hợp các hạng mục phát triển sản phẩm với Bio-A Group",
-     "en": "Lighten your rollout workload by coordinating product development with Bio-A Group",
+     "vi": "Duy trì trải nghiệm đồng nhất để tăng mức độ tin cậy và khả năng mua lại của khách hàng",
+     "en": "Keep a consistent experience that builds customer trust and repeat purchases",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 122,
-     "maxEn": 103
+     "maxVi": 109,
+     "maxEn": 95
     },
     {
      "id": "t_d1862f71",
@@ -3446,16 +3396,6 @@
      }
     },
     {
-     "key": "section.block.mwa-produce#0|img|/assets/about-icon-06-me-be.png#0",
-     "kind": "img",
-     "url": "/assets/about-icon-06-me-be.png",
-     "reason": "Biểu tượng nhỏ owner-PASS (khóa)",
-     "natural": {
-      "w": 72,
-      "h": 72
-     }
-    },
-    {
      "key": "section.block.mwa-cta-wrap#0|bg|/assets/bioa-full.svg#0",
      "kind": "bg",
      "url": "/assets/bioa-full.svg",
@@ -3516,7 +3456,7 @@
      "maxEn": 23
     },
     {
-     "id": "t_a1a29b97",
+     "id": "t_b2f6467b",
      "page": "about",
      "tags": [
       "span"
@@ -3524,15 +3464,15 @@
      "sections": [
       "Về Bio-A Group"
      ],
-     "vi": "Năm kinh nghiệm",
-     "en": "Years of experience",
+     "vi": "Năm hoạt động",
+     "en": "Years in operation",
      "occurrences": 1,
      "multiline": false,
-     "maxVi": 27,
-     "maxEn": 31
+     "maxVi": 25,
+     "maxEn": 30
     },
     {
-     "id": "t_056a609f",
+     "id": "t_8dc5c61f",
      "page": "about",
      "tags": [
       "span"
@@ -3540,12 +3480,12 @@
      "sections": [
       "Về Bio-A Group"
      ],
-     "vi": "Sản phẩm / năm",
-     "en": "Products / year",
+     "vi": "Sản lượng (sản phẩm/năm)",
+     "en": "Annual output (units)",
      "occurrences": 1,
      "multiline": false,
-     "maxVi": 26,
-     "maxEn": 27
+     "maxVi": 36,
+     "maxEn": 33
     },
     {
      "id": "t_a37ccd64",
@@ -3564,7 +3504,7 @@
      "maxEn": 20
     },
     {
-     "id": "t_af710e00",
+     "id": "t_913b301f",
      "page": "about",
      "tags": [
       "span"
@@ -3573,11 +3513,11 @@
       "Về Bio-A Group"
      ],
      "vi": "Quy mô nhà máy",
-     "en": "Factory scale",
+     "en": "Factory floor area",
      "occurrences": 1,
      "multiline": false,
      "maxVi": 26,
-     "maxEn": 25
+     "maxEn": 30
     },
     {
      "id": "t_2997a5e1",
@@ -3644,7 +3584,7 @@
      "maxEn": 317
     },
     {
-     "id": "t_5f157868",
+     "id": "t_dd9d5b77",
      "page": "about",
      "tags": [
       "p"
@@ -3652,12 +3592,12 @@
      "sections": [
       "Câu Chuyện Bio-A"
      ],
-     "vi": "Tầm nhìn của Bio-A Group là trở thành nhà sản xuất dược mỹ phẩm OEM/ODM hàng đầu khu vực Đông Nam Á, đồng hành cùng các thương hiệu Việt xây dựng sản phẩm chất lượng và mở rộng thị trường.",
-     "en": "Our vision is to become a leading cosmetic and cosmeceutical OEM/ODM manufacturer in Southeast Asia, helping Vietnamese brands build quality products and expand into new markets.",
+     "vi": "Tầm nhìn của Bio-A Group là trở thành nhà sản xuất dược mỹ phẩm OEM/ODM uy tín trong khu vực, đồng hành cùng các thương hiệu Việt phát triển sản phẩm chất lượng và mở rộng thị trường.",
+     "en": "Our vision is to become a trusted regional OEM/ODM manufacturer of cosmetics and cosmeceuticals, helping Vietnamese brands develop quality products and reach new markets.",
      "occurrences": 1,
      "multiline": false,
-     "maxVi": 235,
-     "maxEn": 223
+     "maxVi": 229,
+     "maxEn": 213
     },
     {
      "id": "t_a22e0862",
@@ -3772,7 +3712,7 @@
      "maxEn": 31
     },
     {
-     "id": "t_b84bbead",
+     "id": "t_a9d752e9",
      "page": "about",
      "tags": [
       "p"
@@ -3780,12 +3720,12 @@
      "sections": [
       "Giá Trị Cốt Lõi"
      ],
-     "vi": "Bio-A Group chú trọng quy trình sản xuất, hồ sơ và các tiêu chuẩn liên quan; nội dung nguồn Bio-A ghi nhận năng lực GMP và HACCP.",
-     "en": "Bio-A Group focuses on manufacturing processes, documentation and relevant standards; the legacy Bio-A source records GMP and HACCP capabilities.",
+     "vi": "Bio-A Group áp dụng GMP và HACCP, đồng thời kiểm soát quy trình sản xuất và hồ sơ theo yêu cầu của từng dự án.",
+     "en": "Bio-A Group applies GMP and HACCP and oversees manufacturing processes and documentation according to each project’s requirements.",
      "occurrences": 1,
      "multiline": false,
-     "maxVi": 162,
-     "maxEn": 182
+     "maxVi": 138,
+     "maxEn": 163
     },
     {
      "id": "t_07c1de33",
@@ -4234,38 +4174,6 @@
      "multiline": false,
      "maxVi": 94,
      "maxEn": 93
-    },
-    {
-     "id": "t_97177302",
-     "page": "about",
-     "tags": [
-      "h3"
-     ],
-     "sections": [
-      "Danh Mục Gia Công"
-     ],
-     "vi": "Sản Phẩm Mẹ & Bé",
-     "en": "Mother & Baby Products",
-     "occurrences": 1,
-     "multiline": false,
-     "maxVi": 28,
-     "maxEn": 34
-    },
-    {
-     "id": "t_90b4402c",
-     "page": "about",
-     "tags": [
-      "p"
-     ],
-     "sections": [
-      "Danh Mục Gia Công"
-     ],
-     "vi": "Nhóm sản phẩm chăm sóc mẹ và bé với định hướng công thức phù hợp từng dự án.",
-     "en": "Mother-and-baby care products with formulation direction tailored to each project.",
-     "occurrences": 1,
-     "multiline": false,
-     "maxVi": 95,
-     "maxEn": 103
     },
     {
      "id": "t_285e6ef6",
@@ -5127,16 +5035,6 @@
      }
     },
     {
-     "key": "section#bioa-cosmetics-categories.bioa-cosmetics-categories.block#0|img|/assets/about-icon-06-me-be.png#0",
-     "kind": "img",
-     "url": "/assets/about-icon-06-me-be.png",
-     "reason": "Biểu tượng nhỏ owner-PASS (khóa)",
-     "natural": {
-      "w": 72,
-      "h": 72
-     }
-    },
-    {
      "key": "section#formats-7d99c061.block.block-product-formats#0|bg|/assets/bioa-monogram.svg#0",
      "kind": "bg",
      "url": "/assets/bioa-monogram.svg",
@@ -5375,7 +5273,7 @@
      "maxEn": 47
     },
     {
-     "id": "t_407e6307",
+     "id": "t_b717f642",
      "page": "cosmetics",
      "tags": [
       "div"
@@ -5384,11 +5282,11 @@
       "Gia Công Mỹ Phẩm Trọn Gói"
      ],
      "vi": "Bio-A Group là nhà máy sản xuất dược mỹ phẩm OEM/ODM tại Việt Nam, đạt chuẩn GMP Bộ Y Tế; đồng hành trọn gói từ ý tưởng, R&D công thức, lựa chọn nguyên liệu đến bao bì và thành phẩm.",
-     "en": "Bio-A Group is a cosmetic and cosmeceutical OEM/ODM manufacturer in Vietnam, supporting brands from product concept and formula R&D through packaging and finished-product production.",
+     "en": "Bio-A Group is an OEM/ODM manufacturer of cosmetics and cosmeceuticals in Vietnam. We meet Vietnam Ministry of Health GMP requirements and support brands from product concept, formula R&D and ingredient selection through packaging and finished production.",
      "occurrences": 2,
      "multiline": false,
      "maxVi": 228,
-     "maxEn": 228
+     "maxEn": 319
     },
     {
      "id": "t_4e87ebe7",
@@ -5519,7 +5417,7 @@
      "maxEn": 37
     },
     {
-     "id": "t_ac369121",
+     "id": "t_929ffc76",
      "page": "cosmetics",
      "tags": [
       "p"
@@ -5527,12 +5425,12 @@
      "sections": [
       "Tại Sao Nên Chọn Bio-A Group?"
      ],
-     "vi": "Có thể phát triển nhiều nhóm sản phẩm từ chăm sóc da, tóc, body, trang điểm đến cá nhân và mẹ & bé.",
-     "en": "Multiple categories can be developed across skin care, hair care, body care, makeup, personal care and mother & baby.",
+     "vi": "Có thể phát triển sản phẩm chăm sóc da mặt, tóc, cơ thể, trang điểm và chăm sóc cá nhân.",
+     "en": "We develop facial skin care, hair care, body care, makeup and personal care products.",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 124,
-     "maxEn": 147
+     "maxVi": 110,
+     "maxEn": 107
     },
     {
      "id": "t_1dbb2868",
@@ -5631,7 +5529,7 @@
      "maxEn": 45
     },
     {
-     "id": "t_ee4def31",
+     "id": "t_25446feb",
      "page": "cosmetics",
      "tags": [
       "p"
@@ -5639,12 +5537,12 @@
      "sections": [
       "Danh Mục Gia Công Mỹ Phẩm"
      ],
-     "vi": "Khám phá 6 nhóm sản phẩm Bio-A Group có thể phát triển và gia công theo định hướng riêng của thương hiệu.",
-     "en": "Explore six product groups Bio-A Group can develop and manufacture around each brand's product direction.",
+     "vi": "Khám phá các nhóm sản phẩm Bio-A Group có thể phát triển và gia công theo định hướng riêng của thương hiệu.",
+     "en": "Explore the product groups Bio-A Group can develop and manufacture to suit your brand.",
      "occurrences": 1,
      "multiline": false,
-     "maxVi": 132,
-     "maxEn": 132
+     "maxVi": 134,
+     "maxEn": 108
     },
     {
      "id": "t_7bea2305",
@@ -5663,7 +5561,7 @@
      "maxEn": 27
     },
     {
-     "id": "t_4e58fa5f",
+     "id": "t_930cb4bb",
      "page": "cosmetics",
      "tags": [
       "p"
@@ -5671,12 +5569,12 @@
      "sections": [
       "Danh Mục Gia Công Mỹ Phẩm"
      ],
-     "vi": "Các dòng trang điểm được phát triển theo màu sắc, kết cấu, định vị và nhu cầu riêng của thương hiệu.",
-     "en": "Makeup products developed around color, texture, positioning and each brand's specific requirements.",
+     "vi": "Bio-A Group phát triển son, kem nền, phấn, mascara, kẻ mắt và má hồng theo màu sắc và kết cấu thương hiệu mong muốn.",
+     "en": "Bio-A Group develops lipstick, foundation, powder, mascara, eyeliner and blush in colors and textures that suit your brand.",
      "occurrences": 1,
      "multiline": false,
-     "maxVi": 125,
-     "maxEn": 125
+     "maxVi": 145,
+     "maxEn": 154
     },
     {
      "id": "t_9f723fb6",
@@ -5807,38 +5705,6 @@
      "multiline": false,
      "maxVi": 108,
      "maxEn": 114
-    },
-    {
-     "id": "t_a4f51690",
-     "page": "cosmetics",
-     "tags": [
-      "h3"
-     ],
-     "sections": [
-      "Danh Mục Gia Công Mỹ Phẩm"
-     ],
-     "vi": "Sản Phẩm Mẹ & Bé",
-     "en": "Mother & Baby Products",
-     "occurrences": 1,
-     "multiline": false,
-     "maxVi": 28,
-     "maxEn": 34
-    },
-    {
-     "id": "t_d2cedee4",
-     "page": "cosmetics",
-     "tags": [
-      "p"
-     ],
-     "sections": [
-      "Danh Mục Gia Công Mỹ Phẩm"
-     ],
-     "vi": "Nhóm sản phẩm chăm sóc mẹ và bé với định hướng công thức phù hợp từng dự án và đối tượng sử dụng.",
-     "en": "Mother-and-baby care products with formulation directions tailored to each project and user group.",
-     "occurrences": 1,
-     "multiline": false,
-     "maxVi": 122,
-     "maxEn": 123
     },
     {
      "id": "t_6b797c24",
@@ -7239,7 +7105,7 @@
      "maxEn": 44
     },
     {
-     "id": "t_27b5292c",
+     "id": "t_0f8278fc",
      "page": "cosmetics",
      "tags": [
       "div"
@@ -7248,11 +7114,11 @@
       "Năng Lực Sản Xuất & Kiểm Soát Chất Lượng"
      ],
      "vi": "Bio-A Group đạt chuẩn GMP Bộ Y Tế, tập trung kiểm soát quy trình sản xuất dược mỹ phẩm theo yêu cầu chất lượng đã xác định.",
-     "en": "Bio-A Group operates to GMP requirements recorded in the legacy Bio-A source, with controlled cosmetic and cosmeceutical manufacturing processes.",
+     "en": "Bio-A Group meets Vietnam Ministry of Health GMP requirements and controls cosmetic and cosmeceutical production against defined quality requirements.",
      "occurrences": 1,
      "multiline": false,
      "maxVi": 154,
-     "maxEn": 182
+     "maxEn": 188
     },
     {
      "id": "t_4389c27c",
@@ -7271,7 +7137,7 @@
      "maxEn": 17
     },
     {
-     "id": "t_273ffd61",
+     "id": "t_9993bc50",
      "page": "cosmetics",
      "tags": [
       "div"
@@ -7280,11 +7146,11 @@
       "Năng Lực Sản Xuất & Kiểm Soát Chất Lượng"
      ],
      "vi": "Hệ thống quản lý an toàn thực phẩm hỗ trợ nhận diện và kiểm soát các điểm cần theo dõi trong quá trình vận hành.",
-     "en": "A food-safety management system that supports identification and control of relevant operational risks.",
+     "en": "A food-safety management system that helps identify and control points requiring monitoring during operations.",
      "occurrences": 1,
      "multiline": false,
      "maxVi": 140,
-     "maxEn": 129
+     "maxEn": 138
     },
     {
      "id": "t_22df6933",
@@ -7351,7 +7217,7 @@
      "maxEn": 35
     },
     {
-     "id": "t_fde974fd",
+     "id": "t_5f09f214",
      "page": "cosmetics",
      "tags": [
       "div"
@@ -7359,12 +7225,12 @@
      "sections": [
       "Hạng Mục Kiểm Tra"
      ],
-     "vi": "Hạng mục kiểm tra được xác định theo nhóm sản phẩm, công thức và yêu cầu hồ sơ của từng dự án để các mốc kiểm soát luôn rõ ràng.",
-     "en": "Testing scope is selected according to product category, formula and documentation requirements so quality-control milestones remain clear.",
+     "vi": "Bio-A Group gửi mẫu đến phòng kiểm nghiệm bên ngoài. Chỉ tiêu kiểm nghiệm được xác định theo nhóm sản phẩm, công thức và hồ sơ của từng dự án.",
+     "en": "Bio-A Group sends samples to external laboratories. The tests depend on the product category, formula and documentation requirements of each project.",
      "occurrences": 1,
      "multiline": false,
-     "maxVi": 160,
-     "maxEn": 174
+     "maxVi": 178,
+     "maxEn": 187
     },
     {
      "id": "t_337867e5",
@@ -7463,7 +7329,7 @@
      "maxEn": 118
     },
     {
-     "id": "t_223f9b0e",
+     "id": "t_1a0ab9ad",
      "page": "cosmetics",
      "tags": [
       "div"
@@ -7471,12 +7337,12 @@
      "sections": [
       "Hạng Mục Kiểm Tra"
      ],
-     "vi": "Kết quả kiểm tra được phối hợp cùng yêu cầu bao bì, mẫu duyệt và quy cách sản xuất để hỗ trợ sản phẩm ổn định khi chuyển sang thành phẩm.",
-     "en": "Testing, packaging, approved samples and manufacturing specifications are coordinated to support stable finished-product quality.",
+     "vi": "Bio-A Group đối chiếu kết quả kiểm nghiệm với mẫu duyệt, bao bì và quy cách sản xuất khi hoàn thiện sản phẩm.",
+     "en": "Bio-A Group reviews test results alongside the approved sample, packaging and production specifications when finalizing the product.",
      "occurrences": 1,
      "multiline": false,
-     "maxVi": 172,
-     "maxEn": 162
+     "maxVi": 137,
+     "maxEn": 165
     },
     {
      "id": "t_326b85c1",
@@ -7543,7 +7409,7 @@
      "maxEn": 30
     },
     {
-     "id": "t_377beddb",
+     "id": "t_3c105858",
      "page": "cosmetics",
      "tags": [
       "div"
@@ -7552,11 +7418,11 @@
       "Hạng Mục Kiểm Tra"
      ],
      "vi": "Các thông số và đặc tính cảm quan được theo dõi trong quá trình sản xuất để hạn chế sai lệch so với mẫu đã duyệt.",
-     "en": "Parameters and sensory characteristics are monitored during production to limit deviation from the approved sample.",
+     "en": "We monitor process parameters and sensory characteristics throughout manufacturing to limit variation from the approved sample.",
      "occurrences": 1,
      "multiline": false,
      "maxVi": 142,
-     "maxEn": 144
+     "maxEn": 159
     },
     {
      "id": "t_fa6ec1b7",
@@ -8383,7 +8249,7 @@
      "maxEn": 150
     },
     {
-     "id": "t_c3701c68",
+     "id": "t_4a2fd1a6",
      "page": "services",
      "tags": [
       "p"
@@ -8391,15 +8257,15 @@
      "sections": [
       "Dịch Vụ Bio-A Group"
      ],
-     "vi": "Đăng Ký Thương Hiệu & Công Bố",
-     "en": "Trademark & Product Notification Support",
+     "vi": "Đăng Ký Nhãn Hiệu & Công Bố Sản Phẩm",
+     "en": "Trademark Filing & Product Notification",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 41,
-     "maxEn": 52
+     "maxVi": 48,
+     "maxEn": 51
     },
     {
-     "id": "t_c8c8c3e3",
+     "id": "t_a29025ff",
      "page": "services",
      "tags": [
       "p"
@@ -8407,15 +8273,15 @@
      "sections": [
       "Dịch Vụ Bio-A Group"
      ],
-     "vi": "Tư vấn lộ trình thông tin thương hiệu, nhãn, hồ sơ công bố và các hạng mục cần chuẩn bị trước khi đưa sản phẩm ra thị trường.",
-     "en": "Guidance on brand information, labels, product-notification documentation and preparation before market launch.",
+     "vi": "Bio-A Group hỗ trợ chuẩn bị và trực tiếp nộp hồ sơ đăng ký nhãn hiệu. Hồ sơ công bố sản phẩm có thể chuẩn bị song song theo tiến độ dự án.",
+     "en": "Bio-A Group helps prepare and directly files trademark applications. We can prepare product notification documentation in parallel, depending on the project schedule.",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 157,
-     "maxEn": 139
+     "maxVi": 173,
+     "maxEn": 208
     },
     {
-     "id": "t_caaffb46",
+     "id": "t_05e08513",
      "page": "services",
      "tags": [
       "p"
@@ -8423,15 +8289,15 @@
      "sections": [
       "Dịch Vụ Bio-A Group"
      ],
-     "vi": "Chai Lọ Mỹ Phẩm",
-     "en": "Cosmetic Bottles & Containers",
+     "vi": "Cung Ứng Bao Bì Mỹ Phẩm",
+     "en": "Cosmetic Packaging Supply",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 27,
-     "maxEn": 41
+     "maxVi": 35,
+     "maxEn": 37
     },
     {
-     "id": "t_70780618",
+     "id": "t_6dfae560",
      "page": "services",
      "tags": [
       "p"
@@ -8439,12 +8305,12 @@
      "sections": [
       "Dịch Vụ Bio-A Group"
      ],
-     "vi": "Hỗ trợ lựa chọn chai, lọ, hũ, tuýp và dung tích phù hợp với kết cấu sản phẩm, phân khúc và định hướng nhận diện thương hiệu.",
-     "en": "Support selecting bottles, jars, tubes and capacities that suit product texture, positioning and brand presentation.",
+     "vi": "Bio-A Group cung ứng và hỗ trợ tìm nguồn bao bì đa dạng mẫu mã, từ tuýp, chai airless, hũ đến sachet, doypack và chai/lọ.",
+     "en": "Bio-A Group supplies and helps source a range of packaging designs, including tubes, airless bottles, jars, sachets, doypacks and bottles.",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 155,
-     "maxEn": 145
+     "maxVi": 152,
+     "maxEn": 173
     },
     {
      "id": "t_05e92824",
@@ -8886,7 +8752,7 @@
    ],
    "texts": [
     {
-     "id": "t_1161d3aa",
+     "id": "t_b2b7779f",
      "page": "contacts",
      "tags": [
       "h1"
@@ -8895,14 +8761,14 @@
       "Liên Hệ Bio-A Group — Nhà Máy Sản Xuất Dược Mỹ Phẩm"
      ],
      "vi": "Liên Hệ Bio-A Group — Nhà Máy Sản Xuất Dược Mỹ Phẩm",
-     "en": "Contact Bio-A Group — Pharmaceutical & Cosmetic Manufacturing",
+     "en": "Bio-A Group Cosmetic & Cosmeceutical Manufacturing Factory",
      "occurrences": 1,
      "multiline": false,
      "maxVi": 64,
-     "maxEn": 77
+     "maxEn": 73
     },
     {
-     "id": "t_6f746a9d",
+     "id": "t_6c78fa45",
      "page": "contacts",
      "tags": [
       "p"
@@ -8910,12 +8776,12 @@
      "sections": [
       "Liên Hệ Bio-A Group — Nhà Máy Sản Xuất Dược Mỹ Phẩm"
      ],
-     "vi": "Trao đổi trực tiếp với Bio-A Group về công thức, mẫu thử, MOQ, bao bì và kế hoạch sản xuất cho thương hiệu của bạn.",
-     "en": "Talk directly with Bio-A Group about formulation, prototypes, MOQ, packaging and a practical production plan for your brand.",
+     "vi": "Trao đổi với Bio-A Group về công thức, mẫu thử, bao bì và kế hoạch sản xuất. Chúng tôi nhận đơn hàng trong nước và quốc tế.",
+     "en": "Talk to Bio-A Group about formulation, samples, packaging and production planning. We accept domestic and international orders.",
      "occurrences": 1,
      "multiline": false,
-     "maxVi": 144,
-     "maxEn": 155
+     "maxVi": 154,
+     "maxEn": 159
     },
     {
      "id": "t_7e26b9f5",
@@ -9110,7 +8976,7 @@
      "maxEn": 38
     },
     {
-     "id": "t_7d1c80d4",
+     "id": "t_00bdfa25",
      "page": "contacts",
      "tags": [
       "div"
@@ -9118,15 +8984,15 @@
      "sections": [
       "Câu Hỏi Thường Gặp"
      ],
-     "vi": "MOQ phụ thuộc vào dạng sản phẩm, công thức, nguyên liệu, bao bì và quy mô dự án. Hãy gửi brief hoặc nhu cầu dự kiến để Bio-A Group xác nhận mức MOQ phù hợp cho từng sản phẩm.",
-     "en": "MOQ depends on product format, formula, materials, packaging and project scale. Share your brief or expected volume and Bio-A Group will confirm the appropriate MOQ for each product.",
+     "vi": "Số lượng đặt tối thiểu (MOQ) là 1.000 sản phẩm. Giá được thương lượng dựa trên chi phí sản xuất và phương án bao bì.",
+     "en": "The minimum order quantity (MOQ) is 1,000 units. Pricing is negotiated based on production costs and packaging choices.",
      "occurrences": 1,
      "multiline": false,
-     "maxVi": 218,
-     "maxEn": 228
+     "maxVi": 145,
+     "maxEn": 149
     },
     {
-     "id": "t_dba3cf92",
+     "id": "t_0282ec05",
      "page": "contacts",
      "tags": [
       "div"
@@ -9134,12 +9000,12 @@
      "sections": [
       "Câu Hỏi Thường Gặp"
      ],
-     "vi": "Tiến độ phụ thuộc vào mức độ hoàn thiện của brief, số vòng mẫu R&D, bao bì, nguyên liệu, hồ sơ và kế hoạch sản xuất. Bio-A Group sẽ xác nhận timeline cụ thể sau khi thống nhất phạm vi dự án.",
-     "en": "Timing depends on brief readiness, R&D prototype rounds, packaging, materials, documentation and production planning. Bio-A Group will confirm a project timeline after the scope is agreed.",
+     "vi": "Thời gian sản xuất tùy mã sản phẩm. Bio-A Group sẽ thống nhất lịch dự kiến sau khi xác nhận công thức, mẫu, bao bì và hồ sơ cần thiết.",
+     "en": "Production time depends on the product SKU. Bio-A Group will agree on a tentative schedule after confirming the formula, samples, packaging and required documentation.",
      "occurrences": 1,
      "multiline": false,
-     "maxVi": 238,
-     "maxEn": 235
+     "maxVi": 168,
+     "maxEn": 209
     },
     {
      "id": "t_e023c795",

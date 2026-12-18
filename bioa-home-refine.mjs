@@ -4059,24 +4059,23 @@ const patchH3MobileContactCss = `
 function refineMobileContactCta($,lang){
   const cta=$('.whatsapp__btn');
   if(!cta.length)return;
-  cta.attr('href',company.zalo)
+  cta.attr('href',lang==='vi'?company.zalo:company.telegram)
     .attr('target','_blank')
     .attr('rel','noopener noreferrer')
-    .attr('aria-label',lang==='vi'?'Liên hệ Bio-A Group qua Zalo':'Contact Bio-A Group via Zalo');
-  // R24OY CTA-ARROW-1 (owner 2026-11-12): no social icon in this CTA; same structure as the owner-PASS
-  // "Nhận tư vấn ↗" CTA: [text] + source arrow icon after the text. Link (Zalo) unchanged.
+    .attr('aria-label',lang==='vi'?'Liên hệ Bio-A Group qua Zalo':'Contact Bio-A Group on Telegram');
+  // Preserve the source CTA arrow and button structure across both channels.
   const arrow='<i class="icon btn__icon arrow"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M13.75 12.25H12.25V8.81055L6.53027 14.5303L5.46973 13.4697L11.1895 7.75H7.75V6.25H13.75V12.25Z"></path></svg></i>';
   cta.each((_,el)=>{
     const a=$(el);
     a.find('.btn__icon').remove();
-    a.find('.btn__text').text(lang==='vi'?'Liên hệ với chúng tôi':'Contact us').after(arrow);
+    a.find('.btn__text').text(lang==='vi'?'Liên hệ với chúng tôi':'Chat on Telegram').after(arrow);
   });
   if(lang==='vi'){
     $('.whatsapp__title').text('Trao Đổi Về Dự Án Của Bạn');
     $('.whatsapp__description').text('Liên hệ Zalo '+company.phone+' để được tư vấn về công thức, số lượng và tiến độ sản xuất.');
   }else{
     $('.whatsapp__title').text('Let’s Discuss Your Project');
-    $('.whatsapp__description').text('Contact Bio-A Group on Zalo for formula, MOQ and production timeline consultation.');
+    $('.whatsapp__description').text('Contact Bio-A Group on Telegram to discuss your formula, order quantity and production timeline.');
   }
 }
 
@@ -4337,7 +4336,7 @@ function syncMobileHeader($,route,lang){
   $('body').append($('<script id="bioa-mobile-nav-js"></script>').html(js));
 }
 
-function replaceMobileProduceSection($,lang){
+function replaceMobileProduceSection($){
   $('.bioa-produce-mobile-clean').remove();
   $('.bioa-produce-mobile-source-safe').removeClass('bioa-produce-mobile-source-safe');
 
@@ -4363,40 +4362,29 @@ function replaceMobileProduceSection($,lang){
   // Safety: never rewrite the source section; just hide it on mobile and add a clean sibling.
   sourceSection.addClass('bioa-produce-mobile-source-safe');
 
-  const vi=lang==='vi';
+  const sourceContent=$('.block-we-produce > .container').first();
   const clean=$('<section class="bioa-produce-mobile-clean"></section>');
   const inner=$('<div class="bioa-produce-mobile-clean__inner"></div>');
   inner.append(
-    $('<h2 class="bioa-produce-mobile-clean__title"></h2>').text(vi?'Danh mục gia công':'We Produce')
+    $('<h2 class="bioa-produce-mobile-clean__title"></h2>').text(sourceContent.find('> .title-wrapper > .title').first().text())
   );
 
-  const cards=[
-    {
-      title:vi?'Gia công dược mỹ phẩm':'Cosmeceutical manufacturing',
-      copy:vi
-        ?'Bio-A Group nhận R&D và sản xuất OEM/ODM các dòng dược mỹ phẩm theo định hướng thương hiệu. Dự án có thể bắt đầu từ công thức nền hoặc phát triển công thức riêng, đồng thời phối hợp nguyên liệu, mẫu thử, bao bì và kế hoạch sản xuất để tạo thành phẩm đồng bộ.'
-        :'Bio-A Group provides R&D and OEM/ODM manufacturing for cosmeceutical lines based on each brand’s direction. A project can start from a base formula or a custom formula, coordinating ingredients, samples, packaging and production planning into a consistent finished product.',
-      src:'https://merywood.com/wp-content/uploads/2026/04/produce-1.webp',
-      alt:vi?'Gia công dược mỹ phẩm':'Cosmeceutical manufacturing'
-    },
-    {
-      title:vi?'Bao bì & hoàn thiện':'Packaging & finishing',
-      copy:vi
-        ?'Các dòng mỹ phẩm được phát triển theo nhu cầu sử dụng, phân khúc khách hàng và định vị thương hiệu. Bio-A Group hỗ trợ từ công thức, kết cấu, mùi hương, lựa chọn chai lọ đến sang chiết, đóng gói và hoàn thiện sản phẩm trước khi bàn giao.'
-        :'Cosmetic lines are developed around usage needs, customer segments and brand positioning. Bio-A Group supports everything from formula, texture, fragrance and container selection to filling, packing and finishing before handover.',
-      src:'https://merywood.com/wp-content/uploads/2026/04/produce-2.webp',
-      alt:vi?'Bao bì và hoàn thiện':'Packaging and finishing'
-    }
+  const images=[
+    'https://merywood.com/wp-content/uploads/2026/04/produce-1.webp',
+    'https://merywood.com/wp-content/uploads/2026/04/produce-2.webp'
   ];
 
-  cards.forEach(c=>{
+  sourceContent.find('> .grid > .item').slice(0,images.length).each((i,el)=>{
+    const source=$(el);
+    const title=source.find('.item__title > p').first().text();
+    const copy=source.find('.item__text > p').first().text();
     const card=$('<article class="bioa-produce-mobile-clean__card"></article>');
     const media=$('<div class="bioa-produce-mobile-clean__media"></div>');
-    media.append($('<img loading="lazy" decoding="async">').attr('src',c.src).attr('alt',c.alt));
+    media.append($('<img loading="lazy" decoding="async">').attr('src',images[i]).attr('alt',title));
     card.append(
       media,
-      $('<h3 class="bioa-produce-mobile-clean__name"></h3>').text(c.title),
-      $('<div class="bioa-produce-mobile-clean__copy"></div>').text(c.copy)
+      $('<h3 class="bioa-produce-mobile-clean__name"></h3>').text(title),
+      $('<div class="bioa-produce-mobile-clean__copy"></div>').text(copy)
     );
     inner.append(card);
   });
@@ -4452,8 +4440,7 @@ function refineFooterNavigation($,lang){
       ['Sản Phẩm Chăm Sóc Tóc','/gia-cong-my-pham-toc/'],
       ['Sản Phẩm Chăm Sóc Body','/gia-cong-my-pham-cham-soc-body/'],
       ['Sản Phẩm Chăm Sóc Da Mặt','/gia-cong-my-cham-soc-da-mat/'],
-      ['Sản Phẩm Cá Nhân','/gia-cong-my-pham-ca-nhan/'],
-      ['Sản Phẩm Mẹ & Bé','/gia-cong-san-pham-me-be/']
+      ['Sản Phẩm Cá Nhân','/gia-cong-my-pham-ca-nhan/']
     ]},
     {title:'Dịch Vụ',items:[
       ['Sản Xuất & Gia Công Dược Mỹ Phẩm','/san-xuat-gia-cong-duoc-my-pham/'],
@@ -4481,8 +4468,7 @@ function refineFooterNavigation($,lang){
       ['Hair Care Products','/en/gia-cong-my-pham-toc/'],
       ['Body Care Products','/en/gia-cong-my-pham-cham-soc-body/'],
       ['Facial Skin Care Products','/en/gia-cong-my-cham-soc-da-mat/'],
-      ['Personal Care Products','/en/gia-cong-my-pham-ca-nhan/'],
-      ['Mother & Baby Products','/en/gia-cong-san-pham-me-be/']
+      ['Personal Care Products','/en/gia-cong-my-pham-ca-nhan/']
     ]},
     {title:'Services',items:[
       ['Cosmetic & Cosmeceutical Manufacturing','/en/san-xuat-gia-cong-duoc-my-pham/'],
@@ -4554,7 +4540,7 @@ function addFooterCompanyInfo($,lang){
   if(!footer.length)return;
 
   const english=lang==='en';
-  const name=english?'Bio-A Group Pharmaceutical & Cosmetic Manufacturing Factory':'Nhà Máy Sản Xuất Dược Mỹ Phẩm Bio-A Group';
+  const name=english?BUSINESS.tradeNameEn:BUSINESS.tradeNameVi;
   const addressLabel=english?'Address:':'Địa chỉ:';
   const taxLabel=english?'Business Tax ID:':'Mã số thuế doanh nghiệp:';
   const markup=(variant)=>`<div class="bioa-footer-company-info bioa-footer-company-info--${variant}" lang="${english?'en':'vi'}">
@@ -5675,7 +5661,7 @@ export function applyHomeRefinement($,route,lang){
   fixLang($,route,lang);
   normalizeHeaderActions($);
   syncMobileHeader($,route,lang);
-  replaceMobileProduceSection($,lang);
+  replaceMobileProduceSection($);
   refineMobileContactCta($,lang);
   refineFooterNavigation($,lang);
   refineFooterMeta($);

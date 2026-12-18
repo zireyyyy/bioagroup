@@ -21,7 +21,8 @@ const VI_DIA = /[ăâđêôơưàảãáạằẳẵắặầẩẫấậèẻ�
 const EN_ALLOW = [/Dương Quảng Hàm/, /Khánh Như/, /Tiếng Việt/];
 const CLAIM_TERMS = {
   GMP: /\bc?gmp\b/i, HACCP: /\bhaccp\b/i, ISO: /\biso\s?\d*\b/i, "2000+": /\b2[.,]000\+/, "5+years": /^5\+$|5\+\s?(năm|years)/i,
-  "10M/year": /10[.,]000[.,]000/, "1000m2": /1[.,]000\s?m²/, leading: /hàng đầu|\bleading\b|lớn nhất|largest|\btop\s?\d/i,
+  "10M/year": /10[.,]000[.,]000/, "5M/year": /5[.,]000[.,]000/, "1000m2": /1[.,]000\s?m²/, leading: /hàng đầu|\bleading\b|lớn nhất|largest|\btop\s?\d/i,
+  "MOQ-1000": /\b1[.,]000\s+(sản phẩm|units)\b/i, internationalOrders: /đơn hàng[^.!?]*quốc tế|international orders/i,
   export: /xuất khẩu|\bexport/i, certified: /đạt chuẩn|\bcertified\b|chứng nhận|certificat/i, "100%": /100\s?%/,
   pharmaceutical: /pharmaceutical|dược phẩm/i, foodSafety: /an toàn thực phẩm|food[- ]safety/i,
 };
@@ -80,7 +81,7 @@ for (const [vi, en] of pairs){
 
 // ---- Baseline (state of 2026-11-23, CMS Preview 6889ec9; IDs = docs/r28d/VI_EN_PARITY_AUDIT.md) ----
 if (PRINT){
-  console.log(JSON.stringify({ note: "R28d content guard baseline (2026-11-23, Preview 6889ec9). Open items: docs/r28d/VI_EN_PARITY_AUDIT.md; update only together with an owner-approved copy change.", claims: found.claims, numbers: [...new Set(found.numbers)].sort() }, null, 1));
+  console.log(JSON.stringify({ note: "R29-A owner-approved facts (2026-12-18). Update only together with an owner-approved copy change.", claims: found.claims, numbers: [...new Set(found.numbers)].sort() }, null, 1));
   process.exit(0);
 }
 const CLAIMS = JSON.parse(fs.readFileSync(new URL("./r28d-content-baseline.json", import.meta.url), "utf8"));

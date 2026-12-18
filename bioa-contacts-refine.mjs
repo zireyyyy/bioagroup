@@ -1,4 +1,4 @@
-import { BUSINESS } from './bioa-business.mjs';
+import { BUSINESS, MINIMUM_ORDER } from './bioa-business.mjs';
 const CONTACTS = {
   companyVi: BUSINESS.tradeNameVi,
   companyEn: BUSINESS.tradeNameEn,
@@ -16,7 +16,7 @@ const CONTACTS = {
 const copy = {
   vi: {
     title: 'Liên Hệ Bio-A Group — Nhà Máy Sản Xuất Dược Mỹ Phẩm',
-    subtitle: 'Trao đổi trực tiếp với Bio-A Group về công thức, mẫu thử, MOQ, bao bì và kế hoạch sản xuất cho thương hiệu của bạn.',
+    subtitle: 'Trao đổi với Bio-A Group về công thức, mẫu thử, bao bì và kế hoạch sản xuất. Chúng tôi nhận đơn hàng trong nước và quốc tế.',
     status: 'Sẵn Sàng Tư Vấn',
     infoTitle: 'Kết Nối Với Bio-A Group',
     infoSub: 'Chọn kênh liên hệ phù hợp, đội ngũ Bio-A Group sẽ tiếp nhận thông tin và phản hồi theo nội dung dự án.',
@@ -30,8 +30,8 @@ const copy = {
     taxLabel: 'Mã Số Thuế Doanh Nghiệp',
     faqTitle: 'Câu Hỏi Thường Gặp',
     faq: [
-      ['MOQ tối thiểu là bao nhiêu?', 'MOQ phụ thuộc vào dạng sản phẩm, công thức, nguyên liệu, bao bì và quy mô dự án. Hãy gửi brief hoặc nhu cầu dự kiến để Bio-A Group xác nhận mức MOQ phù hợp cho từng sản phẩm.'],
-      ['Thời gian phát triển và sản xuất mất bao lâu?', 'Tiến độ phụ thuộc vào mức độ hoàn thiện của brief, số vòng mẫu R&D, bao bì, nguyên liệu, hồ sơ và kế hoạch sản xuất. Bio-A Group sẽ xác nhận timeline cụ thể sau khi thống nhất phạm vi dự án.'],
+      ['Số lượng đặt tối thiểu và giá được tính thế nào?', `Số lượng đặt tối thiểu (MOQ) là ${MINIMUM_ORDER.vi}. Giá được thương lượng dựa trên chi phí sản xuất và phương án bao bì.`],
+      ['Thời gian phát triển và sản xuất mất bao lâu?', 'Thời gian sản xuất tùy mã sản phẩm. Bio-A Group sẽ thống nhất lịch dự kiến sau khi xác nhận công thức, mẫu, bao bì và hồ sơ cần thiết.'],
       ['Bio-A Group có hỗ trợ mẫu thử trước khi sản xuất không?', 'Có. Tùy phạm vi dự án, đội ngũ R&D có thể triển khai mẫu thử để thương hiệu đánh giá texture, màu, mùi và trải nghiệm trước khi chốt công thức sản xuất.'],
       ['Bio-A Group có hỗ trợ bao bì, nhãn và hồ sơ sản phẩm không?', 'Bio-A Group có thể phối hợp các hạng mục liên quan đến lựa chọn bao bì, artwork/nhãn và hồ sơ trong phạm vi dự án. Phạm vi cụ thể sẽ được xác nhận theo từng sản phẩm và yêu cầu thương hiệu.'],
       ['Tôi cần chuẩn bị gì trước khi liên hệ?', 'Bạn nên chuẩn bị nhóm sản phẩm muốn phát triển, đối tượng khách hàng, texture hoặc công dụng mong muốn, mức giá mục tiêu, số lượng dự kiến và thời điểm mong muốn ra mắt. Nếu chưa có brief hoàn chỉnh, Bio-A Group có thể cùng bạn làm rõ từng hạng mục.']
@@ -47,8 +47,8 @@ const copy = {
     seoDescription: 'Liên hệ Bio-A Group tại TP.HCM để trao đổi về gia công dược mỹ phẩm, công thức, mẫu thử, MOQ, bao bì và kế hoạch sản xuất.'
   },
   en: {
-    title: 'Contact Bio-A Group — Pharmaceutical & Cosmetic Manufacturing',
-    subtitle: 'Talk directly with Bio-A Group about formulation, prototypes, MOQ, packaging and a practical production plan for your brand.',
+    title: BUSINESS.tradeNameEn,
+    subtitle: 'Talk to Bio-A Group about formulation, samples, packaging and production planning. We accept domestic and international orders.',
     status: 'Ready to Help',
     infoTitle: 'Contact Bio-A Group',
     infoSub: 'Choose the contact channel that suits you. Our team will review your request and respond according to the project scope.',
@@ -62,8 +62,8 @@ const copy = {
     taxLabel: 'Business Tax ID',
     faqTitle: 'Frequently Asked Questions',
     faq: [
-      ['What is the minimum order quantity?', 'MOQ depends on product format, formula, materials, packaging and project scale. Share your brief or expected volume and Bio-A Group will confirm the appropriate MOQ for each product.'],
-      ['How long do development and production take?', 'Timing depends on brief readiness, R&D prototype rounds, packaging, materials, documentation and production planning. Bio-A Group will confirm a project timeline after the scope is agreed.'],
+      ['What is the minimum order, and how is pricing set?', `The minimum order quantity (MOQ) is ${MINIMUM_ORDER.en}. Pricing is negotiated based on production costs and packaging choices.`],
+      ['How long do development and production take?', 'Production time depends on the product SKU. Bio-A Group will agree on a tentative schedule after confirming the formula, samples, packaging and required documentation.'],
       ['Can I review samples before production?', 'Yes. Depending on project scope, R&D prototypes can be prepared so your team can review texture, colour, fragrance and user experience before the production formula is approved.'],
       ['Can Bio-A Group support packaging, labels and product documentation?', 'Bio-A Group can coordinate packaging selection, artwork/label work and documentation within the agreed project scope. Exact deliverables are confirmed for each product and brand requirement.'],
       ['What should I prepare before contacting Bio-A Group?', 'It helps to have the product category, target customer, desired texture or benefit, target price, expected quantity and intended launch timing. If your brief is not complete yet, our team can help clarify the key decisions.']
@@ -74,7 +74,7 @@ const copy = {
     addressAria: 'Open Bio-A Group factory address in Google Maps',
     mapAria: 'Bio-A Group factory map',
     faqAria: 'Frequently asked questions',
-    mapTitle: 'Bio-A Group Pharmaceutical & Cosmetic Manufacturing Factory location',
+    mapTitle: `${BUSINESS.tradeNameEn} location`,
     seoTitle: 'Contact Bio-A Group | Cosmetic Manufacturing Factory',
     seoDescription: 'Contact Bio-A Group in Ho Chi Minh City about cosmetic manufacturing, formulation, prototypes, MOQ, packaging and production planning.'
   }
@@ -114,7 +114,7 @@ function setCompanyMeta($,lang,c){
   const schema={
     '@context':'https://schema.org',
     '@type':'Organization',
-    name:CONTACTS.companyVi,
+    name:lang==='en'?CONTACTS.companyEn:CONTACTS.companyVi,
     url:BUSINESS.domain+'/',
     email:CONTACTS.email,
     telephone:BUSINESS.phoneIntl,

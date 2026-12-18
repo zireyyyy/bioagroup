@@ -172,17 +172,19 @@ test("26 locale switch: EN page gets EN answers and Telegram, VI page gets VI an
   assert.match(systemPrompt("en"), /Answer in English/);
 });
 
-// R28d-D (owner 2026-11-23): facts still open on OWNER_FACTORY_FACT_CHECK.md never reach the model or the FAQ.
-test("27 pending owner facts (mother & baby, trademark registration) are withheld and handed off", async () => {
-  for (const L of ["vi", "en"]) assert.doesNotMatch(systemPrompt(L), /mẹ|mother|baby|trademark|đăng ký thương hiệu|nhãn hiệu/i);
+test("27 the removed category stays out of the FAQ and approved trademark filing answers are deterministic", async () => {
+  for (const L of ["vi", "en"]) assert.doesNotMatch(systemPrompt(L), /mẹ|mother|baby/i);
   for (const L of ["vi", "en"]) assert.doesNotMatch(route(L === "vi" ? "Bio-A làm dịch vụ gì?" : "What services do you offer?", L).reply, /mẹ|mother|baby|trademark/i);
-  for (const [m, L] of [["Có gia công sản phẩm mẹ và bé không?", "vi"], ["sữa tắm cho em bé", "vi"], ["Do you make baby products?", "en"], ["Bio-A có đăng ký nhãn hiệu giúp không?", "vi"], ["Do you handle trademark registration?", "en"]]){
+  for (const [m, L] of [["Có gia công sản phẩm mẹ và bé không?", "vi"], ["sữa tắm cho em bé", "vi"], ["Do you make baby products?", "en"]]){
     const r = route(m, L);
-    assert.equal(r.kind, "handoff", m); assert.match(r.topic, /^pending:/); assert.equal(r.reply, REPLIES[L].handoff);
+    assert.equal(r.kind, "handoff", m); assert.equal(r.topic, "unlisted-category"); assert.equal(r.reply, REPLIES[L].handoff);
   }
   const env = AIENV();
   const r = await ask("Có gia công sản phẩm mẹ và bé không?", env);
-  assert.equal(r.status, 200); assert.equal(r.body.handoff, true); assert.equal(env.AI.calls.length, 0);
+  assert.equal(r.status, 200); assert.equal(r.body.handoff, true);
+  assert.match((await ask("Bio-A có đăng ký nhãn hiệu giúp không?", env)).body.reply, /trực tiếp nộp/i);
+  assert.match((await ask("Do you handle trademark registration?", env, { locale: "en" })).body.reply, /directly files/i);
+  assert.equal(env.AI.calls.length, 0);
 });
 
 test("28 owner E2E script routes deterministically ($0, no model call) except open product questions", () => {

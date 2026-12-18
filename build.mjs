@@ -19,6 +19,7 @@ import { applySourceHygiene, removeUnusedCf7Scripts } from "./bioa-source-hygien
 import { loadSource, verifyBundle, assertNoCrawlerRefs, runtimeFiles, pinRuntime } from "./tools/source-bundle.mjs";
 import { vendorFiles, pinVendor } from "./tools/vendor-runtime.mjs";
 import { applyCms, CMS, CMS_ASSET_DIR } from "./bioa-cms.mjs";
+import { FACTORY_STATS } from "./bioa-business.mjs";
 
 // P0A: source HTML comes from the verified, pinned bundle (source-manifest.json),
 // never from the live Merywood site.
@@ -354,13 +355,7 @@ function localize($, route){
   });
 
   if(route === "/"){
-    const stats = [
-      ["2.000+", "Mẫu R&D"],
-      ["5+", "Năm kinh nghiệm"],
-      ["10.000.000", "Sản phẩm / năm"],
-      ["1.000 m²", "Quy mô nhà máy"],
-      ["OEM/ODM", "Gia công trọn gói"]
-    ];
+    const stats = FACTORY_STATS.vi;
     $(".info .list").each((_,list)=>{
       $(list).find(".item").each((i,item)=>{
         if(!stats[i]) return;

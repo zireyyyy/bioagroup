@@ -16,6 +16,9 @@
 // Identity comes from bioa-business.mjs. Not invented: registered legal name, retention periods, DPO. Those
 // and the provider list at go-live are owner decisions (docs/LEGAL_POLICY_APPROVAL.md) before Production.
 import { BUSINESS as B } from "./bioa-business.mjs";
+
+// Preserve the separately approved Privacy Policy wording.
+const PRIVACY_COMPANY_NAME_EN = "Bio-A Group Pharmaceutical & Cosmetic Manufacturing Factory";
 import { cmsLegal } from "./bioa-cms.mjs";
 
 const UPDATED = { vi: "12/11/2026", en: "12 November 2026" };
@@ -61,7 +64,7 @@ const T = {
     ]},
     en: { title: "Privacy Policy", lead: `Last updated: ${UPDATED.en}.`, sections: [
       ["1. GENERAL INFORMATION", [
-        `1.1. This policy explains how ${B.brand} (${B.tradeNameEn}, tax code ${B.taxId}, address: ${B.addressEn}) collects and uses personal data when you use ${site}.`,
+        `1.1. This policy explains how ${B.brand} (${PRIVACY_COMPANY_NAME_EN}, tax code ${B.taxId}, address: ${B.addressEn}) collects and uses personal data when you use ${site}.`,
         `1.2. It is based on Vietnam's ${LE}, ${DE} and other applicable regulations.`]],
       ["2. DATA WE COLLECT", [
         "2.1. What you send through the enquiry form: your name, phone number or e-mail address and the products/services you are interested in.",
@@ -83,7 +86,7 @@ const T = {
       ["7. SECURITY", [
         "7.1. We apply appropriate organisational and technical measures to protect your data. No method of transmission or storage is completely secure; if an incident occurs, we will notify it as required by law."]],
       ["8. CONTACT", [
-        `8.1. ${B.tradeNameEn} · ${B.addressEn} · E-mail: ${mail} · Hotline: ${tel}.`,
+        `8.1. ${PRIVACY_COMPANY_NAME_EN} · ${B.addressEn} · E-mail: ${mail} · Hotline: ${tel}.`,
         `8.2. For cookies, see the <a href="/en/cookie-policy/">Cookie Policy</a>. This policy may be updated; the date at the top of the page shows the latest version.`]]
     ]}
   },
