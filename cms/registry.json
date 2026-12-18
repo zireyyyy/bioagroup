@@ -66,12 +66,11 @@
     {
      "id": "home_e87f40eb",
      "page": "home",
-     "label": "Dược mỹ phẩm",
+     "label": "Giải pháp bao bì",
      "sections": [
-      "Danh Mục Sản Xuất",
-      "Danh Mục Gia Công"
+      "Năng Lực & Dịch Vụ"
      ],
-     "pairNote": "cùng vị trí trên máy tính và điện thoại: Dược mỹ phẩm; ảnh <picture> có bản riêng cho điện thoại",
+     "pairNote": "cùng vị trí trên điện thoại, máy tính bảng và máy tính: Giải pháp bao bì; ảnh <picture> có bản riêng cho điện thoại",
      "altVi": "",
      "altEn": "",
      "targets": [
@@ -132,7 +131,7 @@
      "page": "home",
      "label": "Mỹ phẩm",
      "sections": [
-      "Danh Mục Sản Xuất"
+      "Năng Lực & Dịch Vụ"
      ],
      "pairNote": "cùng vị trí trên điện thoại, máy tính bảng và máy tính: Mỹ phẩm",
      "altVi": "",
@@ -1419,37 +1418,71 @@
      "maxEn": 382
     },
     {
-     "id": "t_4b5d4bb8",
+     "id": "t_ccb14573",
      "page": "home",
      "tags": [
       "h2"
      ],
      "sections": [
-      "Danh Mục Sản Xuất"
+      "Năng Lực & Dịch Vụ"
      ],
-     "vi": "Danh Mục Sản Xuất",
-     "en": "We Produce",
+     "vi": "Năng Lực & Dịch Vụ",
+     "en": "Capabilities & Services",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 29,
-     "maxEn": 22
+     "maxVi": 30,
+     "maxEn": 35
     },
     {
-     "id": "t_69160827",
+     "id": "t_6d2a9543",
+     "page": "home",
+     "tags": [
+      "p",
+      "h3"
+     ],
+     "sections": [
+      "Năng Lực & Dịch Vụ"
+     ],
+     "vi": "Giải pháp bao bì",
+     "en": "Packaging Solutions",
+     "occurrences": 2,
+     "multiline": false,
+     "maxVi": 28,
+     "maxEn": 31
+    },
+    {
+     "id": "t_fccfc849",
      "page": "home",
      "tags": [
       "p",
       "div"
      ],
      "sections": [
-      "Danh Mục Sản Xuất"
+      "Năng Lực & Dịch Vụ"
      ],
-     "vi": "Bio-A Group nhận R&D và sản xuất OEM/ODM các dòng dược mỹ phẩm theo định hướng thương hiệu. Dự án có thể bắt đầu từ công thức nền hoặc phát triển công thức riêng, đồng thời phối hợp nguyên liệu, mẫu thử, bao bì và kế hoạch sản xuất để tạo thành phẩm đồng bộ.",
-     "en": "Bio-A Group provides R&D and OEM/ODM manufacturing for cosmeceutical lines based on each brand’s direction. A project can start from a base formula or a custom formula, coordinating ingredients, samples, packaging and production planning into a consistent finished product.",
+     "vi": "Bio-A Group hỗ trợ tìm nguồn và lựa chọn bao bì phù hợp với công thức, cách sử dụng và nhận diện thương hiệu. Mẫu mã đa dạng gồm tuýp, chai airless, hũ, sachet, túi doypack và các loại chai, lọ.",
+     "en": "Bio-A Group helps source and select packaging to suit your formula, how the product is used and your brand identity. Options include tubes, airless bottles, jars, sachets, stand-up pouches and other bottles and containers.",
      "occurrences": 2,
      "multiline": false,
-     "maxVi": 323,
-     "maxEn": 342
+     "maxVi": 243,
+     "maxEn": 278
+    },
+    {
+     "id": "t_51538b07",
+     "page": "home",
+     "tags": [
+      "p",
+      "h3"
+     ],
+     "sections": [
+      "Năng Lực & Dịch Vụ"
+     ],
+     "vi": "Mỹ phẩm",
+     "en": "Cosmetics",
+     "occurrences": 2,
+     "multiline": false,
+     "maxVi": 19,
+     "maxEn": 21
     },
     {
      "id": "t_c50e8e5d",
@@ -1459,7 +1492,7 @@
       "div"
      ],
      "sections": [
-      "Danh Mục Sản Xuất"
+      "Năng Lực & Dịch Vụ"
      ],
      "vi": "Các dòng mỹ phẩm được phát triển theo nhu cầu sử dụng, phân khúc khách hàng và định vị thương hiệu. Bio-A Group hỗ trợ từ công thức, kết cấu, mùi hương, lựa chọn chai lọ đến sang chiết, đóng gói và hoàn thiện sản phẩm trước khi bàn giao.",
      "en": "Cosmetic lines are developed around usage needs, customer segments and brand positioning. Bio-A Group supports everything from formula, texture, fragrance and container selection to filling, packing and finishing before handover.",
@@ -5142,33 +5175,13 @@
      }
     },
     {
-     "key": "section.certifications#0|img|https://merywood.com/wp-content/uploads/2025/07/a82f48d216f6a7d6388e0abf855e90795aeace16.png#0",
+     "key": "section.certifications#0|img|/assets/service-icon-03-documentation.svg#0",
      "kind": "img",
-     "url": "https://merywood.com/wp-content/uploads/2025/07/a82f48d216f6a7d6388e0abf855e90795aeace16.png",
-     "reason": "Đồ họa cỡ biểu tượng (≤ 96 px, ví dụ dấu chứng nhận GMP/HACCP) — owner-PASS, khóa; mở khóa cần OWNER duyệt",
+     "url": "/assets/service-icon-03-documentation.svg",
+     "reason": "Biểu tượng SVG owner-PASS (khóa; không nhận SVG tải lên)",
      "natural": {
-      "w": 512,
-      "h": 468
-     }
-    },
-    {
-     "key": "section.certifications#0|img|https://merywood.com/wp-content/uploads/2025/07/d405a67134a7f63465941fb9658f009da81d9dc7.png#0",
-     "kind": "img",
-     "url": "https://merywood.com/wp-content/uploads/2025/07/d405a67134a7f63465941fb9658f009da81d9dc7.png",
-     "reason": "Đồ họa cỡ biểu tượng (≤ 96 px, ví dụ dấu chứng nhận GMP/HACCP) — owner-PASS, khóa; mở khóa cần OWNER duyệt",
-     "natural": {
-      "w": 414,
-      "h": 466
-     }
-    },
-    {
-     "key": "section.certifications#0|img|https://merywood.com/wp-content/uploads/2025/07/d405a67134a7f63465941fb9658f009da81d9dc7.png#1",
-     "kind": "img",
-     "url": "https://merywood.com/wp-content/uploads/2025/07/d405a67134a7f63465941fb9658f009da81d9dc7.png",
-     "reason": "Đồ họa cỡ biểu tượng (≤ 96 px, ví dụ dấu chứng nhận GMP/HACCP) — owner-PASS, khóa; mở khóa cần OWNER duyệt",
-     "natural": {
-      "w": 414,
-      "h": 466
+      "w": 30,
+      "h": 30
      }
     },
     {

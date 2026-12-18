@@ -340,13 +340,13 @@ function setRightChoiceCopy($,lang){
 function localizeWeProduceSourceText($,lang){
   const vi=lang==='vi';
   const data=vi?[
-    ['Dược mỹ phẩm','Bio-A Group nhận R&D và sản xuất OEM/ODM các dòng dược mỹ phẩm theo định hướng thương hiệu. Dự án có thể bắt đầu từ công thức nền hoặc phát triển công thức riêng, đồng thời phối hợp nguyên liệu, mẫu thử, bao bì và kế hoạch sản xuất để tạo thành phẩm đồng bộ.'],
+    ['Giải pháp bao bì','Bio-A Group hỗ trợ tìm nguồn và lựa chọn bao bì phù hợp với công thức, cách sử dụng và nhận diện thương hiệu. Mẫu mã đa dạng gồm tuýp, chai airless, hũ, sachet, túi doypack và các loại chai, lọ.'],
     ['Mỹ phẩm','Các dòng mỹ phẩm được phát triển theo nhu cầu sử dụng, phân khúc khách hàng và định vị thương hiệu. Bio-A Group hỗ trợ từ công thức, kết cấu, mùi hương, lựa chọn chai lọ đến sang chiết, đóng gói và hoàn thiện sản phẩm trước khi bàn giao.']
   ]:[
-    ['Cosmeceuticals','Bio-A Group provides R&D and OEM/ODM manufacturing for cosmeceutical lines based on each brand’s direction. A project can start from a base formula or a custom formula, coordinating ingredients, samples, packaging and production planning into a consistent finished product.'],
+    ['Packaging Solutions','Bio-A Group helps source and select packaging to suit your formula, how the product is used and your brand identity. Options include tubes, airless bottles, jars, sachets, stand-up pouches and other bottles and containers.'],
     ['Cosmetics','Cosmetic lines are developed around usage needs, customer segments and brand positioning. Bio-A Group supports everything from formula, texture, fragrance and container selection to filling, packing and finishing before handover.']
   ];
-  $('.block-we-produce > .container > .title-wrapper > .title').first().text(vi?'Danh mục sản xuất':'We Produce');
+  $('.block-we-produce > .container > .title-wrapper > .title').first().text(vi?'Năng Lực & Dịch Vụ':'Capabilities & Services');
   $('.block-we-produce > .container > .grid > .item').each((i,e)=>{
     const d=data[i%2],root=$(e);
     root.find('.item__title > p').first().text(d[0]);

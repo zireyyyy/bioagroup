@@ -422,11 +422,34 @@ function applyCertification($,lang){
   const d=cosmeticsDeepContent[lang].certification;
   const root=$(".certifications").first();
   if(!root.length)return;
+  // Use BIO-A display labels in place of the template’s third-party certification seals.
+  const icons=[
+    '<span class="cert-card-icon bioa-cert-card-mark" aria-hidden="true">GMP</span>',
+    '<span class="cert-card-icon bioa-cert-card-mark" aria-hidden="true">HACCP</span>',
+    '<span class="cert-card-icon bioa-cert-card-mark" aria-hidden="true"><img src="/assets/service-icon-03-documentation.svg" width="24" height="24" alt=""></span>'
+  ];
+  $("head").append(`<style id="bioa-cert-card-marks">
+    .certifications .cert-card .bioa-cert-card-mark {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: #116f47;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .certifications .bioa-cert-card-mark img { width: 24px; height: 24px; }
+  </style>`);
   root.find(".certifications-title").text(d.title);
   root.find(".cert-card").each((i,el)=>{
     const card=d.cards[i];
     if(!card)return;
     const node=$(el);
+    node.find(".cert-card-icon").replaceWith(icons[i]);
     node.find(".cert-card-title").text(card[0]);
     node.find(".cert-card-description").text(card[1]);
   });

@@ -31,6 +31,12 @@ const SKIP = "script,style,noscript,svg,template,iframe";
 function items(html){
   const $ = cheerio.load(html);
   $(SKIP).remove();
+  // A decorative badge can repeat its card title without introducing a second claim.
+  $('.bioa-cert-card-mark[aria-hidden="true"]').each((_, el) => {
+    const mark = $(el).text().trim();
+    const title = $(el).siblings(".cert-card-title").text().trim();
+    if (/^(GMP|HACCP)$/.test(mark) && title.split(/\s+/, 1)[0] === mark) $(el).remove();
+  });
   const out = [];
   const walk = el => {
     for (const n of el.children || []){

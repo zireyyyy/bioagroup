@@ -4199,7 +4199,7 @@ function viTitleCaseText(value){
 function normalizeViTitleCase($,lang){
   if(lang!=='vi')return;
   const selectors=[
-    'h1','h2','h3',
+    'h1','h2','h3:not(.bioa-produce-mobile-clean__name)',
     '.title-wrapper .title',
     '.item__title',
     '.step__title',

@@ -117,6 +117,62 @@ test("one Cosmetics upload reaches the desktop picture and the visible mobile ca
   })));
 });
 
+test("Home capabilities has one bilingual section heading and consistent card names across layouts", () => {
+  const packaging = slotWith("home", s => s.id === "home_e87f40eb");
+  const cosmetics = slotWith("home", s => s.id === "home_d3fee30c");
+  assert.deepEqual([packaging.label, cosmetics.label], ["Giải pháp bao bì", "Mỹ phẩm"]);
+  const heading = REG.pages.home.texts.find(t => t.vi === "Năng Lực & Dịch Vụ");
+  assert.equal(heading.occurrences, 2);
+  const r = run(null, `
+    return ["/", "/en/"].map(route => {
+      const $ = page(route);
+      const read = selector => $(selector).map((_, node) => $(node).text().trim()).get();
+      return {
+        headings: read(".block-we-produce .title-wrapper .title, .bioa-produce-mobile-clean__title"),
+        desktop: read(".block-we-produce .grid .item__title p"),
+        mobile: read(".bioa-produce-mobile-clean__name"),
+        packagingCopyMatches: $(".block-we-produce .grid .item__text p").first().text().trim()
+          === $(".bioa-produce-mobile-clean__copy").first().text().trim()
+      };
+    });
+  `);
+  assert.ok(r.ok, r.err);
+  const expected = (title, names) => ({
+    headings: [title, title], desktop: names, mobile: names, packagingCopyMatches: true
+  });
+  assert.deepEqual(r.value, [
+    expected("Năng Lực & Dịch Vụ", ["Giải pháp bao bì", "Mỹ phẩm"]),
+    expected("Capabilities & Services", ["Packaging Solutions", "Cosmetics"])
+  ]);
+});
+
+test("Cosmetic Manufacturing pairs its quality cards with local display marks in both languages", () => {
+  const routes = ["/contract-manufacturing-cosmetics/", "/en/contract-manufacturing-cosmetics/"];
+  const r = run(null, `return ${JSON.stringify(routes)}.map(route => {
+    const $ = page(route);
+    return $(".certifications .cert-card").map((_, node) => {
+      const card = $(node), icon = card.find(".cert-card-icon");
+      return {
+        title: card.find(".cert-card-title").text(),
+        mark: icon.text(),
+        icon: icon.find("img").attr("src") || null,
+        hidden: icon.attr("aria-hidden"),
+        externalArt: card.find("img[src^='http']").length
+      };
+    }).get();
+  });`);
+  assert.ok(r.ok, r.err);
+  const expected = (gmp, quality) => [
+    {title: gmp, mark: "GMP", icon: null, hidden: "true", externalArt: 0},
+    {title: "HACCP", mark: "HACCP", icon: null, hidden: "true", externalArt: 0},
+    {title: quality, mark: "", icon: "/assets/service-icon-03-documentation.svg", hidden: "true", externalArt: 0}
+  ];
+  assert.deepEqual(r.value, [
+    expected("GMP Bộ Y Tế Việt Nam", "Kiểm Soát Chất Lượng"),
+    expected("GMP — Vietnam Ministry of Health", "Quality Control")
+  ]);
+});
+
 test("image slot: every target replaced (img, <picture> source, background) on its page only", () => {
   const hero = slotWith("home", s => s.targets.some(t => t.kind === "source" && t.url.endsWith("title_mobile.webp")));
   const tube = slotWith("home", s => /^Tuýp/i.test(s.label) && s.targets.length === 2);

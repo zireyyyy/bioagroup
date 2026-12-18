@@ -64,7 +64,7 @@ Chạy `tools/cms-release.mjs create` rồi `verify` trong một thư mục bi�
 | Đợt | Vị trí trong Studio | Số vị trí |
 |---|---|---:|
 | 1. Ảnh dễ gây hiểu nhầm và ảnh doanh nghiệp | Trang chủ **11** (hũ mỹ phẩm); Về Chúng Tôi **2** (Câu Chuyện Bio-A, đang dùng ảnh đầu trang Merywood cũ), **1** (ảnh đầu trang) và **3** (đội ngũ R&D và sản xuất) | 4 |
-| 2. Danh mục sản xuất và bao bì | Trang chủ **2–3**, **10**, **12–14**; Gia Công Mỹ Phẩm **2–5** | 10 |
+| 2. Năng Lực & Dịch Vụ và danh mục bao bì | Trang chủ **2–3**, **10**, **12–14**; Gia Công Mỹ Phẩm **2–5** | 10 |
 | 3. Quy trình và dịch vụ | Trang chủ **5–9**, **15–19**; Gia Công Mỹ Phẩm **6–9**; Dịch Vụ Khác **2–6** | 19 |
 | 4. Hoạt động và tuyển dụng | Về Chúng Tôi **4–6**; Tuyển Dụng **1** | 4 |
 
