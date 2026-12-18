@@ -1,4 +1,5 @@
 import { localPath } from "./bioa-transform.mjs";
+import { FACTORY_STATS } from "./bioa-business.mjs";
 
 /*
  * ABOUT-A1 — Bio-A Group About page content owner.
@@ -30,19 +31,7 @@ function setAboutHero($,lang){
     :"Bio-A Group is a cosmetic and cosmeceutical OEM/ODM manufacturer in Vietnam, supporting brands from formula research and ingredient selection through production, packaging and finished products.");
   text(hero,".btn__text",vi?"Nhận Tư Vấn":"Get a Quote");
 
-  const stats=vi?[
-    ["2.000+","Mẫu R&D"],
-    ["5+","Năm kinh nghiệm"],
-    ["10.000.000","Sản phẩm / năm"],
-    ["1.000 m²","Quy mô nhà máy"],
-    ["OEM/ODM","Gia công trọn gói"]
-  ]:[
-    ["2,000+","R&D samples"],
-    ["5+","Years of experience"],
-    ["10,000,000","Products / year"],
-    ["1,000 m²","Factory scale"],
-    ["OEM/ODM","Full-service manufacturing"]
-  ];
+  const stats=FACTORY_STATS[lang];
 
   hero.find(".mwa-stat").each((i,el)=>{
     const d=stats[i];
@@ -51,7 +40,7 @@ function setAboutHero($,lang){
     card.find(".mwa-stat__n").first().text(d[0]);
     card.find(".mwa-stat__l").first().text(d[1]);
   });
-  hero.find("img").first().attr("alt",vi?"Nhà máy và năng lực Bio-A Group":"Bio-A Group manufacturing capabilities");
+  hero.find("img").first().attr("alt",vi?"Ảnh minh họa sản xuất mỹ phẩm":"Illustrative image of cosmetic manufacturing"); // R27: temporary image (MEDIA_REPLACEMENT_MAP), not a photo of the BIO-A factory
 }
 
 function setAboutStory($,lang){
@@ -64,11 +53,11 @@ function setAboutStory($,lang){
 
   const paragraphs=vi?[
     "Bio-A Group phát triển với định hướng trở thành đối tác sản xuất dược mỹ phẩm OEM/ODM đồng hành lâu dài cùng các thương hiệu. Quy trình tập trung vào R&D công thức, lựa chọn nguyên liệu, kiểm soát sản xuất và khả năng triển khai thực tế của từng dự án.",
-    "Tầm nhìn của Bio-A Group là trở thành nhà sản xuất dược mỹ phẩm OEM/ODM hàng đầu khu vực Đông Nam Á, đồng hành cùng các thương hiệu Việt xây dựng sản phẩm chất lượng và mở rộng thị trường.",
+    "Tầm nhìn của Bio-A Group là trở thành nhà sản xuất dược mỹ phẩm OEM/ODM uy tín trong khu vực, đồng hành cùng các thương hiệu Việt phát triển sản phẩm chất lượng và mở rộng thị trường.",
     "Sứ mệnh của chúng tôi là nâng tầm thương hiệu Việt bằng các sản phẩm dược mỹ phẩm chất lượng, phương án sản xuất phù hợp và sự hỗ trợ xuyên suốt từ ý tưởng đến thành phẩm."
   ]:[
     "Bio-A Group is built around long-term OEM/ODM partnerships with cosmetic and cosmeceutical brands. Our process connects formulation R&D, ingredient selection, production control and the practical requirements of bringing each project into manufacturing.",
-    "Our vision is to become a leading cosmetic and cosmeceutical OEM/ODM manufacturer in Southeast Asia, helping Vietnamese brands build quality products and expand into new markets.",
+    "Our vision is to become a trusted regional OEM/ODM manufacturer of cosmetics and cosmeceuticals, helping Vietnamese brands develop quality products and reach new markets.",
     "Our mission is to strengthen Vietnamese brands through quality products, practical manufacturing solutions and end-to-end support from the first idea to the finished product."
   ];
 
@@ -90,14 +79,14 @@ function setAboutValues($,lang){
 
   const values=vi?[
     ["Chất Lượng Là Nền Tảng","Mỗi dự án được theo dõi từ mẫu thử đến thành phẩm với mục tiêu duy trì chất lượng ổn định và phù hợp định hướng thương hiệu."],
-    ["An Toàn & Tuân Thủ","Bio-A Group chú trọng quy trình sản xuất, hồ sơ và các tiêu chuẩn liên quan; nội dung nguồn Bio-A ghi nhận năng lực GMP và HACCP."],
+    ["An Toàn & Tuân Thủ","Bio-A Group áp dụng GMP và HACCP, đồng thời kiểm soát quy trình sản xuất và hồ sơ theo yêu cầu của từng dự án."],
     ["Minh Bạch & Đồng Hành","Thông tin dự án, tiến độ và các bước cần hoàn thiện được trao đổi rõ ràng để khách hàng chủ động trong suốt quá trình triển khai."],
     ["Linh Hoạt Theo Dự Án","Giải pháp được điều chỉnh theo nhóm sản phẩm, định vị thương hiệu, quy mô và yêu cầu phát triển riêng của từng khách hàng."],
     ["Am Hiểu Thị Trường","Đội ngũ phối hợp giữa R&D, sản xuất và tư vấn để cân bằng ý tưởng sản phẩm với tính khả thi khi đưa vào sản xuất thực tế."],
     ["Đổi Mới & R&D","Bio-A Group liên tục phát triển công thức, thử nghiệm mẫu và cập nhật giải pháp nhằm hỗ trợ thương hiệu tạo sản phẩm khác biệt."]
   ]:[
     ["Quality First","Each project is followed from samples to finished goods with the goal of maintaining consistent quality and alignment with the brand direction."],
-    ["Safety & Compliance","Bio-A Group focuses on manufacturing processes, documentation and relevant standards; the legacy Bio-A source records GMP and HACCP capabilities."],
+    ["Safety & Compliance","Bio-A Group applies GMP and HACCP and oversees manufacturing processes and documentation according to each project’s requirements."],
     ["Transparency & Partnership","Project information, timelines and required steps are communicated clearly so clients stay informed throughout development."],
     ["Project Flexibility","Solutions are adapted to product category, brand positioning, scale and the specific development requirements of each client."],
     ["Market Understanding","R&D, manufacturing and consulting teams work together to balance product ideas with practical production feasibility."],
@@ -136,7 +125,7 @@ function setAboutTeam($,lang){
     btn.attr("href",localPath("/careers/",lang));
     btn.find(".btn__text").text(vi?"Xem Cơ Hội Nghề Nghiệp":"Explore Careers");
   }
-  sec.find(".mwa-team__media img").attr("alt",vi?"Đội ngũ Bio-A Group":"Bio-A Group team");
+  sec.find(".mwa-team__media img").attr("alt",vi?"Ảnh minh họa làm việc nhóm":"Illustrative image of teamwork"); // R27: temporary image, not the BIO-A team
 }
 
 function setAboutActivity($,lang){
@@ -161,8 +150,7 @@ const aboutProductIcons = [
   "/assets/about-icon-02-cham-soc-toc.png",
   "/assets/about-icon-03-cham-soc-body.png",
   "/assets/about-icon-04-cham-soc-da-mat.png",
-  "/assets/about-icon-05-ca-nhan.png",
-  "/assets/about-icon-06-me-be.png"
+  "/assets/about-icon-05-ca-nhan.png"
 ];
 
 
@@ -186,21 +174,22 @@ function setAboutProducts($,lang){
     ["Sản Phẩm Chăm Sóc Tóc","Dầu gội, dầu xả, tinh chất và các giải pháp chăm sóc tóc theo yêu cầu.",[["Xem Dòng Chăm Sóc Tóc","/gia-cong-my-pham-toc/"]]],
     ["Sản Phẩm Chăm Sóc Body","Sữa tắm, lotion, tẩy tế bào chết và các dòng chăm sóc cơ thể.",[["Xem Dòng Chăm Sóc Body","/gia-cong-my-pham-cham-soc-body/"]]],
     ["Sản Phẩm Chăm Sóc Da Mặt","Kem, serum, gel, mặt nạ và các dòng chăm sóc da theo định hướng thương hiệu.",[["Xem Dòng Chăm Sóc Da","/gia-cong-my-cham-soc-da-mat/"]]],
-    ["Sản Phẩm Cá Nhân","Các dòng chăm sóc cá nhân được phát triển theo nhu cầu sử dụng và kênh bán.",[["Xem Dòng Cá Nhân","/gia-cong-my-pham-ca-nhan/"]]],
-    ["Sản Phẩm Mẹ & Bé","Nhóm sản phẩm chăm sóc mẹ và bé với định hướng công thức phù hợp từng dự án.",[["Xem Dòng Mẹ & Bé","/gia-cong-san-pham-me-be/"]]]
+    ["Sản Phẩm Cá Nhân","Các dòng chăm sóc cá nhân được phát triển theo nhu cầu sử dụng và kênh bán.",[["Xem Dòng Cá Nhân","/gia-cong-my-pham-ca-nhan/"]]]
   ]:[
     ["Makeup Products","Makeup lines developed around color, texture and brand positioning.",[["Explore Makeup","/gia-cong-my-pham-trang-diem/"]]],
-    ["Hair Care Products","Shampoo, conditioner, treatments and hair-care solutions developed to your brief.",[["Explore Hair Care","/gia-cong-my-pham-toc/"]]],
+    ["Hair Care Products","Shampoo, conditioner, hair serums and hair-care solutions developed to your brief.",[["Explore Hair Care","/gia-cong-my-pham-toc/"]]],
     ["Body Care Products","Body wash, lotions, scrubs and other body-care formats.",[["Explore Body Care","/gia-cong-my-pham-cham-soc-body/"]]],
     ["Facial Skin Care","Creams, serums, gels, masks and facial-care lines aligned with your brand direction.",[["Explore Skin Care","/gia-cong-my-cham-soc-da-mat/"]]],
-    ["Personal Care Products","Personal-care lines developed for specific usage needs and sales channels.",[["Explore Personal Care","/gia-cong-my-pham-ca-nhan/"]]],
-    ["Mother & Baby Products","Mother-and-baby care products with formulation direction tailored to each project.",[["Explore Mother & Baby","/gia-cong-san-pham-me-be/"]]]
+    ["Personal Care Products","Personal-care lines developed for specific usage needs and sales channels.",[["Explore Personal Care","/gia-cong-my-pham-ca-nhan/"]]]
   ];
 
   sec.find(".mwa-pcard").each((i,el)=>{
     const d=products[i];
-    if(!d)return;
     const card=$(el);
+    if(!d){
+      card.remove();
+      return;
+    }
     const icon=aboutProductIcons[i];
     if(icon){
       const iconNo=String(i+1).padStart(2,"0");

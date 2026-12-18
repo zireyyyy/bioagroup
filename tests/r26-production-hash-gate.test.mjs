@@ -10,6 +10,7 @@ const preview = { BIOA_SOURCE_URL: "x" }; // the real Preview environment has no
 const run = async (url, env, opts = {}) => {
   let forwarded = 0;
   const req = new Request(url, { method: opts.method || "GET", headers: { Accept: "text/html", ...(opts.cookie ? { Cookie: opts.cookie } : {}) } });
+  if (opts.country) Object.defineProperty(req, "cf", { value: { country: opts.country } });
   const response = await onRequest({ request: req, env, next: async () => { forwarded++; return new Response("OK", { status: 200, headers: { "Content-Type": "text/html" } }); } });
   return { response, forwarded, text: await response.text() };
 };
@@ -52,5 +53,5 @@ test("preview deployments and branch aliases stay public static previews; their 
 test("production exact hosts unchanged; public mode opens hash URLs only when the owner switches the site public", async () => {
   assert.equal((await run("https://bioagroup.vn/", prod)).response.status, 503);
   const pub = { ...prod, BIOA_SITE_MODE: "public" };
-  assert.equal((await run("https://3045c564.bioagroup.pages.dev/", pub)).response.status, 200);
+  assert.equal((await run("https://3045c564.bioagroup.pages.dev/", pub, { country: "VN" })).response.status, 200);
 });

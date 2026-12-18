@@ -38,6 +38,16 @@ const ASSET_OK = p => fs.existsSync(path.join(DIST, decodeURI(p.split(/[?#]/)[0]
 for (const [route, html] of pages){
   const $ = load(html, { decodeEntities: true });
   const lang = route.startsWith("/en/") || route === "/en/" ? "en" : "vi";
+  if (lang === "en") {
+    const headerCta = $(".header__btn .btn__text").text().trim();
+    if (headerCta !== "Get Started") fail(route, "header consultation CTA must say Get Started");
+    $(".btn__text").each((_, el) => {
+      const label = $(el).text().trim();
+      if (/^get (?:a quote|started)$/i.test(label) && label !== "Get Started") {
+        fail(route, `inconsistent consultation CTA "${label}"`);
+      }
+    });
+  }
   const canon = $('link[rel="canonical"]').attr("href");
   if (canon !== SITE + route) fail(route, `canonical ${canon} != ${SITE + route}`);
   const ogUrl = $('meta[property="og:url"]').attr("content");

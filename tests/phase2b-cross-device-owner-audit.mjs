@@ -57,7 +57,7 @@ try{
    assert.equal(state.oldGrid,0,"no retired mobile owner "+route);
    assert.equal(state.homeStyle,path==="/"?1:0,"Home styles only on Home "+route);
    assert.equal(state.sharedStyle,path==="/"?0:1,"shared shell styles on inner pages "+route);
-   if(path==="/contract-manufacturing-cosmetics/")assert.equal(state.categories,6,"six category cards "+route);
+   if(path==="/contract-manufacturing-cosmetics/")assert.equal(state.categories,5,"five category cards "+route);
    records.push({route,width,...state});
    console.log("BIOA_PHASE2B_CROSS_DEVICE "+JSON.stringify({route,width,docWidth:state.docWidth,mobileFooterDisplay:state.mobileFooterDisplay}));
   }catch(err){failures.push({route,width,error:String(err)});console.error("BIOA_PHASE2B_CROSS_DEVICE_FAIL",route,width,String(err).slice(0,500))}

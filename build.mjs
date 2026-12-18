@@ -6,12 +6,12 @@ import { applyHomeRefinement, applySharedShell } from "./bioa-home-refine.mjs";
 import { applyAboutRefinement } from "./bioa-about-refine.mjs";
 import { applyCosmeticsHubRefinement } from "./bioa-cosmetics-refine.mjs";
 import { applyOtherServicesRefinement } from "./bioa-services-refine.mjs";
-import { applyBlogRefinement, blogRouteDefs } from "./bioa-blog-refine.mjs";
+import { applyBlogRefinement, blogRouteDefs, blogRetiredIndexRedirects, blogSlugRedirects } from "./bioa-blog-refine.mjs";
 import { applyContactsRefinement } from "./bioa-contacts-refine.mjs";
 import { renderNotFound } from "./bioa-404.mjs";
-import { legacyRedirectFiles } from "./bioa-legacy-redirects.mjs";
+import { legacyRedirectFiles, retiredRedirectFiles } from "./bioa-legacy-redirects.mjs";
 import { applyFormatsToggle } from "./bioa-formats-toggle.mjs";
-import { applyViLeftoverTranslations } from "./bioa-i18n-fixes.mjs";
+import { applyLocaleLabels } from "./bioa-i18n-fixes.mjs";
 import { applyIdentityFixes } from "./bioa-identity-fixes.mjs";
 import { applyLegalPages } from "./bioa-legal-pages.mjs";
 import { applyCareersList, applyCareersDetail, careerRouteDefs, isCareerDetail } from "./bioa-careers.mjs";
@@ -19,6 +19,7 @@ import { applySourceHygiene, removeUnusedCf7Scripts } from "./bioa-source-hygien
 import { loadSource, verifyBundle, assertNoCrawlerRefs, runtimeFiles, pinRuntime } from "./tools/source-bundle.mjs";
 import { vendorFiles, pinVendor } from "./tools/vendor-runtime.mjs";
 import { applyCms, CMS, CMS_ASSET_DIR } from "./bioa-cms.mjs";
+import { FACTORY_STATS } from "./bioa-business.mjs";
 
 // P0A: source HTML comes from the verified, pinned bundle (source-manifest.json),
 // never from the live Merywood site.
@@ -354,13 +355,7 @@ function localize($, route){
   });
 
   if(route === "/"){
-    const stats = [
-      ["2.000+", "Mẫu R&D"],
-      ["5+", "Năm kinh nghiệm"],
-      ["10.000.000", "Sản phẩm / năm"],
-      ["1.000 m²", "Quy mô nhà máy"],
-      ["OEM/ODM", "Gia công trọn gói"]
-    ];
+    const stats = FACTORY_STATS.vi;
     $(".info .list").each((_,list)=>{
       $(list).find(".item").each((i,item)=>{
         if(!stats[i]) return;
@@ -410,7 +405,7 @@ async function buildOne(route,sourceRoute){
       applySharedShell($,route,lang);
     }
     applyFormatsToggle($,lang);
-    applyViLeftoverTranslations($,lang);
+    applyLocaleLabels($,lang);
     applyIdentityFixes($);
     applySourceHygiene($,lang,localPath(route,lang));
     removeUnusedCf7Scripts($,localPath(route,lang));
@@ -462,10 +457,26 @@ async function build(){
   await fs.writeFile(path.join(OUT,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+"\n</urlset>\n");
   await fs.writeFile(path.join(OUT,"robots.txt"),"User-agent: *\nAllow: /\nSitemap: https://bioagroup.vn/sitemap.xml\n");
   // D11: redirect pages for legacy Footer/About slugs (not in sitemap; see bioa-legacy-redirects.mjs).
-  for(const f of legacyRedirectFiles(builtRoutes)){
+  // R27: retired Blog index pages (fewer listed posts after the content audit) redirect to the Blog home.
+  const redirectFiles=[...legacyRedirectFiles(builtRoutes),...retiredRedirectFiles([...blogRetiredIndexRedirects,...blogSlugRedirects],builtRoutes)];
+  for(const f of redirectFiles){
     await fs.mkdir(path.dirname(path.join(OUT,f.out)),{recursive:true});
     await fs.writeFile(path.join(OUT,f.out),f.body);
   }
+  // R27b REDIRECT-301: the same redirects as data for the Pages middleware, which answers them with a real HTTP 301.
+  const redirectMap=Object.fromEntries(redirectFiles.map(f=>[f.route,f.target]).sort(([a],[b])=>a.localeCompare(b)));
+  await fs.writeFile(path.join(OUT,"_bioa-redirects.json"),JSON.stringify(redirectMap,null,1)+"\n");
+  // R28 CMS-STAMP: which published Sanity content this build carries, so a stale CMS Preview is detectable
+  // (tools/cms-preview-status.mjs compares it with the latest Publish). No snapshot (CMS off) = constant {"mode":"off"}.
+  let releaseId = "";
+  if (CMS) {
+    releaseId = (await fs.readFile(".cms/release-id.txt", "utf8").catch(error => {
+      if (error.code === "ENOENT") return "";
+      throw error;
+    })).trim();
+  }
+  const cmsStamp=CMS?{mode:releaseId?"release":"live",...(releaseId?{releaseId}:{}),snapshotSha:CMS.sha,fetchedAt:CMS.fetchedAt,blogPosts:CMS.blog.length,waitingEn:CMS.waitingEn||[],commit:(process.env.CF_PAGES_COMMIT_SHA||"").slice(0,12)||null}:{mode:"off"};
+  await fs.writeFile(path.join(OUT,"_bioa-cms.json"),JSON.stringify(cmsStamp,null,1)+"\n");
   // Auth middleware must intercept assets and APIs, not only HTML.
   await fs.writeFile(path.join(OUT,"_routes.json"),JSON.stringify({version:1,include:["/*"],exclude:[]},null,2)+"\n");
   console.log("build complete in",Date.now()-started,"ms");

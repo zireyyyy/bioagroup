@@ -3,7 +3,12 @@
 // Public design previews: <deployment-or-branch>.bioagroup.pages.dev, GET/HEAD
 // static website ONLY. Preview /api and owner-session routes stay private.
 // _routes.json MUST include all paths, including assets and APIs.
+import { isGoogleSearchCrawler } from "../lib/google-search-crawler.js";
+
 const COOKIE="__Host-bioa_preview",ENTRY="/_bioa-access",TTL=14*24*60*60*1000,enc=new TextEncoder();
+// ISO 3166-1 alpha-2 codes for UN M49 South-eastern Asia.
+const PUBLIC_COUNTRIES = new Set(["BN", "KH", "ID", "LA", "MY", "MM", "PH", "SG", "TH", "TL", "VN"]);
+const CRAWL_PATH = /^\/(?:[a-z0-9][a-z0-9_.-]*(?:\/[a-z0-9][a-z0-9_.-]*)*\/?)?$/i;
 const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("");
 const unhex=s=>new Uint8Array(s.match(/.{2}/g).map(x=>parseInt(x,16)));
 // Official source: assets/bioa-full.svg. Inline to keep guest /assets locked.
@@ -50,6 +55,50 @@ function locked(request,url){
   const html=(request.method==="GET"||request.method==="HEAD")&&((request.headers.get("Accept")||"").includes("text/html")||url.pathname==="/"||url.pathname.endsWith("/"));
   return new Response(request.method==="HEAD"?null:(html?maintenancePage():"Service temporarily unavailable"),{status:503,headers:{...privateHeaders,"Retry-After":"3600","Content-Type":html?"text/html; charset=utf-8":"text/plain; charset=utf-8"}});
 }
+// R27b REDIRECT-301: Cloudflare Pages does not apply a _redirects file to requests served by Functions, and this
+// middleware serves every path. The build writes /_bioa-redirects.json (path -> target of every static redirect page:
+// D11 legacy slugs, Careers slugs, retired Blog index pages); the redirect is answered here as a real HTTP 301. The
+// static meta-refresh pages stay in the build as a fallback. No ASSETS binding (unit tests) = no redirect map.
+let redirectMap=null;
+async function redirectTarget(context,url){
+  const assets=context.env&&context.env.ASSETS;
+  if(!assets||typeof assets.fetch!=="function")return null;
+  if(!redirectMap)redirectMap=assets.fetch(new Request(new URL("/_bioa-redirects.json",url).toString())).then(r=>r.ok?r.json():{}).catch(()=>({}));
+  const map=await redirectMap;
+  const path=url.pathname.endsWith("/")?url.pathname:url.pathname+"/";
+  const to=Object.prototype.hasOwnProperty.call(map,path)?map[path]:null;
+  return typeof to==="string"&&to.startsWith("/")&&!to.startsWith("//")?to+url.search:null;
+}
+const redirect301=(to,extra={})=>new Response(null,{status:301,headers:{"Location":to,"Cache-Control":"public, max-age=3600",...extra}});
+
+// Language defaults apply only to a visitor opening the home URL in a browser.
+// Both language URLs stay crawlable and links within the site keep their destination.
+async function homeLanguageRedirect(request, url, extra = {}) {
+  const { headers } = request;
+  if (url.pathname !== "/" || request.method !== "GET"
+    || headers.get("Sec-Fetch-Mode") !== "navigate"
+    || headers.get("Sec-Fetch-Dest") !== "document"
+    || headers.get("Sec-Fetch-User") !== "?1"
+    || headers.get("Sec-Fetch-Site") === "same-origin"
+    || /prefetch/i.test((headers.get("Sec-Purpose") || "") + " " + (headers.get("Purpose") || ""))) {
+    return null;
+  }
+  const country = request.cf?.country;
+  const preferred = (headers.get("Cookie") || "").match(/(?:^|;\s*)__Host-bioa_lang=(vi|en)(?=;|$)/)?.[1];
+  const english = preferred ? preferred === "en" : country !== "VN" && PUBLIC_COUNTRIES.has(country);
+  if (!english || await isGoogleSearchCrawler(request)) return null;
+  return new Response(null, {
+    status: 302,
+    headers: { Location: "/en/" + url.search, "Cache-Control": "private, no-store", ...extra }
+  });
+}
+
+function privateNoStore(response) {
+  const out = new Response(response.body, response);
+  out.headers.set("Cache-Control", "private, no-store");
+  return out;
+}
+
 export async function onRequest(context){
   const {request,env}=context,url=new URL(request.url);
   const host=url.hostname.toLowerCase();
@@ -71,12 +120,45 @@ export async function onRequest(context){
     if(url.pathname==="/robots.txt")return locked(request,url);
     if(isPreviewPrivatePath(url.pathname) || !["GET","HEAD"].includes(request.method))
       return locked(request,url);
+    const previewTo=await redirectTarget(context,url);
+    if(previewTo)return redirect301(previewTo,{"X-Robots-Tag":"noindex, nofollow, noarchive"});
+    if (url.pathname === "/") {
+      const language = await homeLanguageRedirect(request, url, { "X-Robots-Tag": "noindex, nofollow, noarchive" });
+      return language || privateNoStore(await previewStaticResponse(context));
+    }
     return previewStaticResponse(context);
   }
 
   // Existing explicit owner publishing switch still applies to Production.
   // With BIOA_SITE_MODE=maintenance (or unset), exact hosts remain private.
-  if(String(env.BIOA_SITE_MODE||"").trim().toLowerCase()==="public")return context.next();
+  if(String(env.BIOA_SITE_MODE||"").trim().toLowerCase()==="public"){
+    // Cloudflare supplies this country at the edge. A request header is not a country override.
+    const outside = !PUBLIC_COUNTRIES.has(request.cf?.country);
+    const readOnly = request.method === "GET" || request.method === "HEAD";
+    const crawlerAllowed = outside && host === "bioagroup.vn" && readOnly
+      && CRAWL_PATH.test(url.pathname) && !/^\/api(?:\/|$)/i.test(url.pathname)
+      && await isGoogleSearchCrawler(request);
+    if (outside && !crawlerAllowed) {
+      const message = /^\/en(?:\/|$)/.test(url.pathname)
+        ? "This website is available only in Southeast Asia."
+        : "Website chỉ phục vụ truy cập tại Đông Nam Á.";
+      return new Response(request.method === "HEAD" ? null : message, {
+        status: 403,
+        headers: { ...privateHeaders, "Content-Type": "text/plain; charset=utf-8" }
+      });
+    }
+    const publicTo = readOnly ? await redirectTarget(context,url) : null;
+    if (publicTo) {
+      const response = redirect301(publicTo);
+      return crawlerAllowed ? privateNoStore(response) : response;
+    }
+    if (!crawlerAllowed && url.pathname === "/") {
+      const language = await homeLanguageRedirect(request, url);
+      if (language) return language;
+    }
+    const response = await context.next();
+    return crawlerAllowed || url.pathname === "/" ? privateNoStore(response) : response;
+  }
   const secret=secretOf(env);
   if(url.pathname===ENTRY+"/exit")return new Response(null,{status:303,headers:{...privateHeaders,"Location":"/","Set-Cookie":COOKIE+"=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"}});
   if(url.pathname===ENTRY){
@@ -84,6 +166,8 @@ export async function onRequest(context){
     return new Response(null,{status:303,headers:{...privateHeaders,"Location":"/","Set-Cookie":await makeCookie(secret,host)}});
   }
   if(!secret||!await isOwner(request,secret,host))return locked(request,url);
+  const ownerTo=["GET","HEAD"].includes(request.method)?await redirectTarget(context,url):null;
+  if(ownerTo)return redirect301(ownerTo,{...privateHeaders});
   const response=await context.next(),out=new Response(response.body,response);
   out.headers.set("Cache-Control","private, no-store, max-age=0");
   out.headers.set("X-Robots-Tag","noindex, nofollow, noarchive");

@@ -23,7 +23,7 @@ for(const route of routes){
  assert.equal(left.children().not(".footer-top__logo,.footer__logo,.bioa-footer-company-info--desktop").length,0,
    "logo/company-info are the only children in left footer: "+filename);
  if(route.startsWith("en/")){
-   assert.match(content,/Bio-A Group Pharmaceutical & Cosmetic Manufacturing Factory/,"EN company title: "+filename);
+   assert.match(content,/Bio-A Group Cosmetic & Cosmeceutical Manufacturing Factory/,"EN company title: "+filename);
    assert.match(content,/Business Tax ID:/,"EN tax label: "+filename);
    assert.doesNotMatch(content,/Nhà Máy Sản Xuất|Mã số thuế doanh nghiệp/,"EN has no VI footer labels: "+filename);
  }else{

@@ -1,5 +1,7 @@
 # BIO-A GROUP — START HERE
 
+> **2026-12-17:** project handed to Codex. Read `CODEX_HANDOFF.md` first: current state, owner PASS list and the exact next phase (R29 GO-LIVE).
+
 **Stable entry point for project continuation.** Do not place patch logs, version-specific candidates or current UI measurements in this file. For the current state, read the **single CURRENT RUNTIME SNAPSHOT at the top of `FULL_HANDOFF.md`** and verify its commit/branch against live GitHub.
 
 ## Authoritative repository and project

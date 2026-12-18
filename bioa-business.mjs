@@ -7,7 +7,7 @@ export const BUSINESS = Object.freeze({
   brand: 'Bio-A Group',
   domain: 'https://bioagroup.vn',
   tradeNameVi: 'Nhà Máy Sản Xuất Dược Mỹ Phẩm Bio-A Group',
-  tradeNameEn: 'Bio-A Group Pharmaceutical & Cosmetic Manufacturing Factory',
+  tradeNameEn: 'Bio-A Group Cosmetic & Cosmeceutical Manufacturing Factory',
   email: 'contact@bioagroup.vn',
   phone: '0779 399 379',
   phoneRaw: '0779399379',
@@ -25,6 +25,16 @@ export const BUSINESS = Object.freeze({
   facebook: 'https://www.facebook.com/nhamaysanxuatduocmypham.BioA',
   telegram: 'https://t.me/bioagroup'
 });
+
+export const FACTORY_STATS = {
+  vi: [['2.000+', 'Mẫu R&D'], ['5+', 'Năm hoạt động'], ['5.000.000', 'Sản lượng (sản phẩm/năm)'], ['1.000 m²', 'Quy mô nhà máy'], ['OEM/ODM', 'Gia công trọn gói']],
+  en: [['2,000+', 'R&D samples'], ['5+', 'Years in operation'], ['5,000,000', 'Annual output (units)'], ['1,000 m²', 'Factory floor area'], ['OEM/ODM', 'Full-service manufacturing']]
+};
+
+export const MINIMUM_ORDER = {
+  vi: '1.000 sản phẩm',
+  en: '1,000 units'
+};
 
 // Not present in any approved source: owner must supply before the legal pages can be published.
 export const OWNER_DECISIONS = Object.freeze([

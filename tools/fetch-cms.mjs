@@ -40,6 +40,7 @@ async function main(){
     const pin = JSON.parse(fs.readFileSync(PIN, "utf8"));
     if (!/^[0-9a-f]{64}$/.test(pin.sha256 || "") || !/^cms\/release\/[a-z0-9-]+\.json\.gz$/.test(pin.archive || "")) throw new CmsError("invalid pin " + PIN);
     const s = extractRelease(pin.archive, pin.sha256, OUT);
+    fs.writeFileSync(path.join(OUT, "release-id.txt"), path.basename(pin.archive, ".json.gz") + "\n");
     console.log(`CMS release ${pin.releaseId} (approved by ${pin.approvedBy}, ${pin.createdAt}) sha256 ${pin.sha256.slice(0, 16)}: ${summary(s)}`);
     return;
   }
