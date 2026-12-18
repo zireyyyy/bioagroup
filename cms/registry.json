@@ -134,7 +134,7 @@
      "sections": [
       "Danh Mục Sản Xuất"
      ],
-     "pairNote": "ảnh <picture> có bản riêng cho điện thoại",
+     "pairNote": "cùng vị trí trên điện thoại, máy tính bảng và máy tính: Mỹ phẩm",
      "altVi": "",
      "altEn": "",
      "targets": [
@@ -162,29 +162,6 @@
        }
       },
       {
-       "key": "section.bioa-produce-mobile-source-safe.block.block-we-produce#0|source|https://merywood.com/wp-content/uploads/2025/06/produce-2_mobile.webp#0",
-       "kind": "source",
-       "url": "https://merywood.com/wp-content/uploads/2025/06/produce-2_mobile.webp",
-       "natural": {
-        "w": 692,
-        "h": 680
-       },
-       "frames": {}
-      }
-     ]
-    },
-    {
-     "id": "home_a60226ea",
-     "page": "home",
-     "label": "Bao Bì & Hoàn Thiện",
-     "sections": [
-      "Danh Mục Gia Công"
-     ],
-     "pairNote": "",
-     "altVi": "Bao bì và hoàn thiện",
-     "altEn": "Packaging and finishing",
-     "targets": [
-      {
        "key": "section.bioa-produce-mobile-clean#0|img|https://merywood.com/wp-content/uploads/2026/04/produce-2.webp#0",
        "kind": "img",
        "url": "https://merywood.com/wp-content/uploads/2026/04/produce-2.webp",
@@ -200,6 +177,16 @@
          "bgSize": null
         }
        }
+      },
+      {
+       "key": "section.bioa-produce-mobile-source-safe.block.block-we-produce#0|source|https://merywood.com/wp-content/uploads/2025/06/produce-2_mobile.webp#0",
+       "kind": "source",
+       "url": "https://merywood.com/wp-content/uploads/2025/06/produce-2_mobile.webp",
+       "natural": {
+        "w": 692,
+        "h": 680
+       },
+       "frames": {}
       }
      ]
     },

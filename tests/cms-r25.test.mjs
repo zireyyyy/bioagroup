@@ -71,10 +71,12 @@ test("registry v2: one slot per position — shared files split, desktop/mobile 
   assert.equal(uses("image-1_mobile.webp")[0].targets.length, 2);
   assert.match(uses("image-1_mobile.webp")[0].label, /^Tuýp/i);
   assert.equal(uses("image-3_mobile.webp").length, 0, "the blister image (food supplements) is no longer a position");
-  // produce-1 = one position on desktop and mobile (+ the desktop <picture> mobile source); produce-2 differs on mobile.
+  // Both product cards each own the desktop picture and the visible mobile image.
   assert.equal(uses("produce-1.webp").length, 1);
   assert.equal(uses("produce-1.webp")[0].targets.length, 3);
-  assert.equal(uses("produce-2.webp").length, 2);
+  assert.equal(uses("produce-2.webp").length, 1);
+  assert.equal(uses("produce-2.webp")[0].id, "home_d3fee30c");
+  assert.equal(uses("produce-2.webp")[0].targets.length, 3);
   // Hero: <img> + <picture> mobile source in one slot.
   const hero = home.find(s => s.targets.some(t => t.url.endsWith("/title-1.webp")));
   assert.deepEqual(hero.targets.map(t => t.kind).sort(), ["img", "source"]);
@@ -85,6 +87,34 @@ test("registry v2: one slot per position — shared files split, desktop/mobile 
   }
   // Every target key is unique across slots of a page.
   for (const p of Object.values(REG.pages)){ const k = p.images.flatMap(s => s.targets.map(t => t.key)); assert.equal(new Set(k).size, k.length); }
+});
+
+test("one Cosmetics upload reaches the desktop picture and the visible mobile card in VI and EN", () => {
+  const cosmetics = slotWith("home", s => s.id === "home_d3fee30c");
+  const images = { [cosmetics.id]: { files: files(cosmetics), altVi: "Ảnh mỹ phẩm", altEn: "Cosmetics image" } };
+  const r = run({ images }, `
+    return ["/", "/en/"].map(route => {
+      const $ = page(route);
+      const other = $(".bioa-produce-mobile-clean__card").first().find("img").attr("src");
+      cms.applyCms($, route, route === "/" ? "vi" : "en");
+      const desktop = $(".block-we-produce .grid .item").eq(1);
+      const mobile = $(".bioa-produce-mobile-clean__card").eq(1);
+      const targets = [
+        desktop.find("picture img").attr("src"),
+        desktop.find("picture source").attr("srcset"),
+        mobile.find("img").attr("src")
+      ];
+      return {
+        targets: targets.every(src => src?.startsWith("/assets/cms/home_d3fee30c-")),
+        desktopAlt: desktop.find("picture img").attr("alt"),
+        mobileAlt: mobile.find("img").attr("alt"),
+        otherUnaffected: $(".bioa-produce-mobile-clean__card").first().find("img").attr("src") === other
+      };
+    });`);
+  assert.ok(r.ok, r.err);
+  assert.deepEqual(r.value, ["Ảnh mỹ phẩm", "Cosmetics image"].map(alt => ({
+    targets: true, desktopAlt: alt, mobileAlt: alt, otherUnaffected: true
+  })));
 });
 
 test("image slot: every target replaced (img, <picture> source, background) on its page only", () => {

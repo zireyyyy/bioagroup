@@ -120,7 +120,7 @@ export function lockReason(t){
 }
 
 // Desktop/mobile variants of ONE position are merged only through the reviewed mapping in cms/slot-groups.json.
-function buildSlots(pageKey, targets, groups){
+export function buildSlots(pageKey, targets, groups){
   const locked = [], free = [];
   for (const t of targets){
     const r = lockReason(t);
@@ -144,15 +144,20 @@ function buildSlots(pageKey, targets, groups){
     g.note = (g.note ? g.note + "; " : "") + "ảnh <picture> có bản riêng cho điện thoại";
     owner.set(img.key, g); owner.set(t.key, g);
   }
-  const slots = [], done = new Set();
+  const slots = [], done = new Set(), ids = new Set();
   for (const t of free){
     if (done.has(t.key)) continue;
     const g = owner.get(t.key);
     const members = (g ? g.targets : [t.key]).map(k => byKey.get(k));
     members.forEach(m => done.add(m.key));
     const lead = members.find(m => m.kind === "img") || members[0];
+    // A merged group can keep its existing Studio document and its uploaded image.
+    const id = g?.id ?? pageKey + "_" + hash(members.map(m => m.key).sort().join("\n"));
+    if (!id.startsWith(pageKey + "_") || !/^[a-z]+_[0-9a-f]{8}$/.test(id) || ids.has(id))
+      throw new Error(`slot-groups: invalid or duplicate slot id ${id} on ${pageKey}`);
+    ids.add(id);
     slots.push({
-      id: pageKey + "_" + hash(members.map(m => m.key).sort().join("\n")), page: pageKey,
+      id, page: pageKey,
       label: lead.card || "", sections: [...new Set(members.map(m => m.section))], pairNote: g?.note || "",
       altVi: lead.alt || "", altEn: lead.altEn || "",
       targets: members.map(m => ({ key: m.key, kind: m.kind, url: m.url, natural: m.natural || null, frames: m.frames || {} }))
