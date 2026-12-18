@@ -2,7 +2,7 @@
 
 Continue the BIO-A Group website project from repository **`zireyyyy/bioagroup`**. This file is a stable bootstrap and MUST NOT contain per-version status or an outdated owner acceptance claim.
 
-**First read `CODEX_HANDOFF.md`** (current state + next phase R29 GO-LIVE). Item 9 below: automatic VI→EN translation is DEFERRED by the owner; VI and EN are edited by hand.
+**First read the current snapshot in `FULL_HANDOFF.md` and `docs/r29/GO_LIVE_RUNBOOK.md`.** The latest owner acceptance is recorded with its scope. Preserve approved language behavior while the owner finishes the photo review. A production snapshot requires the owner's approval of the final Preview. Edit VI and EN by hand per the owner's decision to defer automatic translation.
 
 Before doing any work:
 1. Read `START_HERE.md` and `AGENTS.md` on the *verified authoritative branch*.

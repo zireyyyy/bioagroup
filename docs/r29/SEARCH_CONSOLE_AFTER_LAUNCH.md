@@ -17,7 +17,7 @@ Sitemap phát hành là `https://bioagroup.vn/sitemap.xml`. Dùng property Domai
 
    Xác nhận bản ghim đúng, sitemap trả XML trên tên miền chính, robots.txt dẫn đến sitemap, các URL trong sitemap trả 200 và canonical/hreflang VI/EN khớp. Chạy `node tools/r29-launch-smoke.mjs outside` từ mạng ngoài khu vực để kiểm tra việc chặn khách ngoài vùng.
 
-2. Trong URL Inspection, chạy **Test live URL** cho sitemap và 8 URL mẫu dưới đây. Ghi lại **Page fetch**, trạng thái cho phép lập chỉ mục và kết quả hiển thị ảnh nếu có. Ở tab **Google Index**, đối chiếu canonical do Google chọn khi dữ liệu đã có. Kết quả live dùng để xác nhận Google truy cập được phiên bản đang phục vụ. [Hướng dẫn URL Inspection](https://support.google.com/webmasters/answer/9012289)
+2. Trong URL Inspection, chạy **Test live URL** cho sitemap để xác nhận **Page fetch** thành công. Chạy cùng kiểm tra cho 8 URL trang mẫu dưới đây và ghi thêm trạng thái cho phép lập chỉ mục. Ở tab **Google Index** của các trang có dữ liệu, đối chiếu canonical do Google chọn. [Hướng dẫn URL Inspection](https://support.google.com/webmasters/answer/9012289)
 
 3. Khi Google lấy được sitemap, mở **Sitemaps** của property chính và gửi đúng `https://bioagroup.vn/sitemap.xml` nếu chưa có. Với sitemap đã được gửi, xem **Last read**, **Status** và **Discovered pages**; gửi lại nếu cần sau khi xử lý lỗi. Trạng thái **Success** xác nhận Google đã đọc sitemap. Theo dõi số URL đã lập chỉ mục ở báo cáo **Page indexing**, lọc theo sitemap này. [Hướng dẫn báo cáo Sitemaps](https://support.google.com/webmasters/answer/7451001)
 

@@ -2,9 +2,16 @@
 
 ## Trạng thái trước khi mở
 
-R29-A đã có xác nhận B1–B8. Bản VI/EN và các điều khoản đặt hàng đã đồng bộ vào năm tài liệu Sanity. Các nút tư vấn EN dùng “Get Started”. Chủ dự án tiếp tục thay ảnh trong Studio và duyệt nội dung cuối trên Preview, gồm ảnh Blog đã đối chiếu từ nguồn cũ.
+**Rà ngày 18/12/2026.** Chủ dự án đã duyệt luồng VI/EN trên Preview từ Việt Nam với bản `27f6f4e`. Thử nghiệm đủ 11 quốc gia dùng dữ liệu vị trí mô phỏng. B1–B8 và các điều khoản đặt hàng đã đồng bộ vào năm tài liệu Sanity. Nút tư vấn EN dùng “Get Started”.
 
-Sau khi duyệt Preview, R29-B ghim đúng phiên bản CMS để tạo bản phát hành lặp lại được. R29-C hợp nhất bản đã duyệt, xác minh trên Production trong chế độ bảo trì, rồi chuyển sang công khai khi chủ dự án cho phép. Việc tải ảnh trong Studio cập nhật nội dung Preview.
+| Việc | Trạng thái |
+| --- | --- |
+| Ảnh trước phát hành | 40 vị trí đang hoạt động. 1 vị trí có ảnh đã xuất bản từ Sanity, 2 vị trí dùng ảnh BIO-A mặc định và 37 vị trí dùng ảnh minh họa cũ. Blog có 31 bài thiếu ảnh riêng đã đối chiếu, trong đó chưa có ảnh mới xuất bản từ Sanity. Chủ dự án đang thay ảnh và sẽ duyệt phần còn lại trên Preview. |
+| Quyền vận hành | PR #14 ở chế độ nháp, hai kiểm tra đều đạt. Cloudflare CLI trả lỗi xác thực khi đọc cấu hình Pages. Cần khôi phục quyền vận hành để xác nhận cấu hình Production và chọn mốc quay lui. Quyền truy cập property Search Console cũng cần xác nhận trước khi sử dụng. |
+| Kiểm tra sẵn sàng | Preview đã đồng bộ snapshot `d19a9c91bb5f2fbe`. Gói mô phỏng trùng snapshot và build offline thành công. Preview đạt 138 kiểm tra HTTP. Website chính vẫn trả 503 bảo trì. |
+| Chính sách và ISO | Preview đang dùng bốn trang Privacy/Cookie VI/EN từ bản nội dung đã duyệt trong mã nguồn. Giữ nội dung đó khi phát hành. Mọi sửa đổi tên pháp lý EN hoặc nội dung ISO cần duyệt riêng nếu được đưa vào bản phát hành. |
+
+Sau khi ảnh được Publish và chủ dự án duyệt Preview cuối, R29-B ghim đúng snapshot đã duyệt. R29-C triển khai bản đã duyệt khi site còn bảo trì, kiểm tra trước mở rồi chuyển sang công khai khi chủ dự án cho phép. Sau mở sẽ kiểm tra truy cập theo vùng thực tế, sitemap, Search Console và luồng liên hệ.
 
 ### Giới hạn khu vực khi mở website
 
@@ -58,7 +65,7 @@ Chạy `tools/cms-release.mjs create` rồi `verify` trong một thư mục bi�
 ## R29-A — Chốt nội dung với chủ dự án
 
 1. Chủ dự án đăng ảnh thay thế trong Studio, đợi Preview cập nhật, rồi kiểm tra đúng vị trí và tỷ lệ trên máy tính, máy tính bảng và điện thoại, ở cả VI và EN.
-2. Chủ dự án trả lời [phiếu xác nhận nhà máy](../r28d/OWNER_FACTORY_FACT_CHECK.md). Ưu tiên B1–B8 và phần C còn lại sau D1, đặc biệt là GMP, HACCP, số liệu, phạm vi sản xuất, kiểm nghiệm và câu kỹ thuật đang hiện công khai trên Preview. Xử lý E1–E5 theo lựa chọn của chủ dự án. Giữ phần EN đã duyệt ở D1 làm mốc đối chiếu.
+2. Dùng [nội dung nhà máy đã chốt](FACTORY_FACTS.md) làm mốc đối chiếu B1–B8, phần C và E1–E5 trên Preview cuối.
 3. Với các mục được duyệt, sửa VI trước rồi cập nhật EN theo VI đã chốt. Chạy `npm run test:content`, tái tạo registry bằng `node tools/cms-registry.mjs dist --measure` và kiểm tra khung chữ bằng `tests/r28d-d1-layout-qa.mjs` và `tests/r28d-d1-layout-compare.mjs`.
 4. Nếu cần đồng bộ ô nội dung, sao lưu và ghi nhận revision, chạy `node tools/cms-sync-slots.mjs --from <commit-trước-khi-sửa>` ở chế độ mô phỏng, gửi danh sách thay đổi để chủ dự án duyệt rồi thêm `--apply`. Đối chiếu trước/sau và kiểm tra Preview cập nhật. Dữ liệu nhà máy còn thiếu xác nhận giữ nguyên trong giai đoạn chuẩn bị và cần chủ dự án chốt trước khi mở website.
 5. Studio dùng cách nhập VI/EN thủ công. Sau khi gộp Ảnh 3 và 4 ở Trang chủ, có 40 vị trí ảnh có thể sửa, trong đó Trang chủ có 18 vị trí. Dùng **Ảnh 3 — Mỹ phẩm** cho cả điện thoại, máy tính bảng và máy tính.
@@ -93,7 +100,7 @@ Nhập mô tả VI/EN, xuất bản trong Studio và kiểm tra trên CMS Previe
 | Bảo trì | Website chính trả 503 + `noindex`, `www` trả 301 giữ path/query. API khách của Preview vẫn trả 503. Bộ test cục bộ cho bảo trì, `www` và Turnstile đạt 17/17. |
 | Mô phỏng bản ghim | Gói cục bộ `r202612180156-9fa5f9fe` khớp snapshot trên, có một ô ảnh CMS và 38 bài Blog. Kiểm tra gói, giải nén khi chặn mạng, build mô phỏng và kiểm tra nội dung đều đạt. Bộ Blog đạt 402/402. Gói mô phỏng được để ngoài repo và ZIP bàn giao. |
 
-Mốc mô phỏng được chụp trong lúc chủ dự án thay ảnh. Khi chốt R29-B, lấy lại snapshot đúng nội dung đã duyệt. Kiểm tra riêng ảnh mới cùng nội dung B1–B8 trước khi ghim. Phiếu nhà máy ưu tiên B1/B2 vì trang Về Chúng Tôi đang nêu GMP/HACCP và còn câu “nội dung nguồn Bio-A”, sau đó là B3 vì Trang chủ đang ghi 10.000.000 sản phẩm/năm. B4–B8 vẫn chờ xác nhận. [Phiếu xác nhận nhà máy](../r28d/OWNER_FACTORY_FACT_CHECK.md)
+Đây là mốc kiểm thử trước các cập nhật tiếp theo về nội dung nhà máy. Khi chốt R29-B, lấy lại snapshot đúng nội dung đã duyệt và kiểm tra riêng các ảnh mới trước khi ghim.
 
 ## R29-B — Ghim nội dung đã duyệt
 
