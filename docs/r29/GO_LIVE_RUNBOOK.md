@@ -14,6 +14,12 @@ Khi Production đã mở, website cho phép Googlebot và công cụ kiểm tra 
 
 Google khuyến nghị xử lý crawler theo cùng quy tắc quốc gia với khách truy cập. Ngoại lệ mở đường thu thập dữ liệu cho Googlebot đã xác minh, còn quyết định lập chỉ mục thuộc Google. Sau khi mở, xác minh trong Search Console bằng URL Inspection, kiểm tra sitemap và theo dõi kết quả lập chỉ mục. [Google Search Central](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)
 
+### Ngôn ngữ mặc định khi vào trang chủ
+
+Khi khách mở trang chủ từ thanh địa chỉ hoặc từ bên ngoài website, trình duyệt được nhận diện bằng tín hiệu điều hướng. Theo quốc gia IP do Cloudflare xác định, Việt Nam mở bản VI, còn 10 nước Đông Nam Á khác chuyển tạm thời đến `/en/`. Website lưu lựa chọn VI/EN mà khách bấm trong phiên trình duyệt. Link đã chỉ rõ bản ngôn ngữ, trang con và điều hướng nội bộ giữ trang đích tương ứng. Preview dùng cùng quy tắc mặc định và vẫn mở cho người duyệt ngoài khu vực.
+
+Chỉ trang chủ `/` trong lượt điều hướng của người dùng mới có thể trả 302. Các URL nội dung, canonical, hreflang, sitemap và đường dẫn cho Googlebot đã xác minh giữ nguyên. Lượt tải trang chủ và phản hồi 302 sử dụng `private, no-store`. Khi mở website, kiểm tra cả hai URL trang chủ bằng URL Inspection và thử đổi VI/EN từ mạng tại Việt Nam và từ một nước Đông Nam Á khác. [Hướng dẫn website đa ngôn ngữ của Google](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
+
 ### Lệnh kiểm tra trước và sau mở
 
 ```powershell

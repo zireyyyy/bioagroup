@@ -71,6 +71,34 @@ async function redirectTarget(context,url){
 }
 const redirect301=(to,extra={})=>new Response(null,{status:301,headers:{"Location":to,"Cache-Control":"public, max-age=3600",...extra}});
 
+// Language defaults apply only to a visitor opening the home URL in a browser.
+// Both language URLs stay crawlable and links within the site keep their destination.
+async function homeLanguageRedirect(request, url, extra = {}) {
+  const { headers } = request;
+  if (url.pathname !== "/" || request.method !== "GET"
+    || headers.get("Sec-Fetch-Mode") !== "navigate"
+    || headers.get("Sec-Fetch-Dest") !== "document"
+    || headers.get("Sec-Fetch-User") !== "?1"
+    || headers.get("Sec-Fetch-Site") === "same-origin"
+    || /prefetch/i.test((headers.get("Sec-Purpose") || "") + " " + (headers.get("Purpose") || ""))) {
+    return null;
+  }
+  const country = request.cf?.country;
+  const preferred = (headers.get("Cookie") || "").match(/(?:^|;\s*)__Host-bioa_lang=(vi|en)(?=;|$)/)?.[1];
+  const english = preferred ? preferred === "en" : country !== "VN" && PUBLIC_COUNTRIES.has(country);
+  if (!english || await isGoogleSearchCrawler(request)) return null;
+  return new Response(null, {
+    status: 302,
+    headers: { Location: "/en/" + url.search, "Cache-Control": "private, no-store", ...extra }
+  });
+}
+
+function privateNoStore(response) {
+  const out = new Response(response.body, response);
+  out.headers.set("Cache-Control", "private, no-store");
+  return out;
+}
+
 export async function onRequest(context){
   const {request,env}=context,url=new URL(request.url);
   const host=url.hostname.toLowerCase();
@@ -94,6 +122,10 @@ export async function onRequest(context){
       return locked(request,url);
     const previewTo=await redirectTarget(context,url);
     if(previewTo)return redirect301(previewTo,{"X-Robots-Tag":"noindex, nofollow, noarchive"});
+    if (url.pathname === "/") {
+      const language = await homeLanguageRedirect(request, url, { "X-Robots-Tag": "noindex, nofollow, noarchive" });
+      return language || privateNoStore(await previewStaticResponse(context));
+    }
     return previewStaticResponse(context);
   }
 
@@ -116,11 +148,16 @@ export async function onRequest(context){
       });
     }
     const publicTo = readOnly ? await redirectTarget(context,url) : null;
-    const response = publicTo ? redirect301(publicTo) : await context.next();
-    if (!crawlerAllowed) return response;
-    const crawlerResponse = new Response(response.body, response);
-    crawlerResponse.headers.set("Cache-Control", "private, no-store");
-    return crawlerResponse;
+    if (publicTo) {
+      const response = redirect301(publicTo);
+      return crawlerAllowed ? privateNoStore(response) : response;
+    }
+    if (!crawlerAllowed && url.pathname === "/") {
+      const language = await homeLanguageRedirect(request, url);
+      if (language) return language;
+    }
+    const response = await context.next();
+    return crawlerAllowed || url.pathname === "/" ? privateNoStore(response) : response;
   }
   const secret=secretOf(env);
   if(url.pathname===ENTRY+"/exit")return new Response(null,{status:303,headers:{...privateHeaders,"Location":"/","Set-Cookie":COOKIE+"=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"}});

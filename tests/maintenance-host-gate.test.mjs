@@ -4,6 +4,9 @@ import {onRequest} from "../functions/_middleware.js";
 
 const secret="f".repeat(48);
 const env={BIOA_SITE_MODE:"maintenance",BIOA_PREVIEW_SECRET:secret};
+const navigation = {
+  "Sec-Fetch-Mode":"navigate", "Sec-Fetch-Dest":"document", "Sec-Fetch-User":"?1", "Sec-Fetch-Site":"none"
+};
 const run=async (url,opts={})=>{
   let forwarded=0;
   const req=new Request(url,{method:opts.method||"GET",headers:{Accept:opts.accept||"text/html",...opts.headers,...(opts.cookie?{Cookie:opts.cookie}:{})}});
@@ -105,6 +108,61 @@ test("Out-of-region and unknown countries are blocked across Production pages, a
   }
 });
 
+test("New browser home visits default to VI in Vietnam and EN in the other ten Southeast Asian countries", async () => {
+  const targets = [
+    { host: "cms-preview.bioagroup.pages.dev", env: {}, preview: true },
+    { host: "bioagroup.vn", env: { BIOA_SITE_MODE:"public", BIOA_DEPLOY_ENV:"production" }, preview: false }
+  ];
+  for (const { host, env, preview } of targets) {
+    for (const country of ["VN", "BN", "KH", "ID", "LA", "MY", "MM", "PH", "SG", "TH", "TL"]) {
+      const { response, forwarded } = await run("https://" + host + "/?utm_source=qa", { env, country, headers: navigation });
+      const vi = country === "VN";
+      assert.equal(response.status, vi ? 200 : 302, country);
+      assert.equal(forwarded, vi ? 1 : 0, country);
+      assert.equal(response.headers.get("Location"), vi ? null : "/en/?utm_source=qa");
+      assert.match(response.headers.get("Cache-Control"), /private, no-store/);
+      assert.equal(Boolean(response.headers.get("X-Robots-Tag")), preview);
+      assert.equal(response.headers.get("Set-Cookie"), null, "the default does not set a preference");
+    }
+  }
+});
+
+test("Manual language preferences, explicit links, prefetch and crawls do not get overridden by location", async () => {
+  const host = "https://cms-preview.bioagroup.pages.dev";
+  const via = { env: {}, country: "SG", headers: navigation };
+  const vi = await run(host + "/", { ...via, cookie: "consent=x; __Host-bioa_lang=vi" });
+  assert.equal(vi.response.status, 200);
+  const en = await run(host + "/", { ...via, country: "VN", cookie: "__Host-bioa_lang=en; consent=x" });
+  assert.equal(en.response.status, 302);
+  assert.equal(en.response.headers.get("location"), "/en/");
+  const cases = [
+    ["/en/", { country: "VN", cookie: "__Host-bioa_lang=vi" }],
+    ["/about/", { cookie: "__Host-bioa_lang=en" }],
+    ["/en/about/", {}],
+    ["/sitemap.xml", {}],
+    ["/", { headers: { ...navigation, "Sec-Fetch-Site":"same-origin" } }],
+    ["/", { headers: { ...navigation, "Sec-Purpose":"prefetch" } }],
+    ["/", { headers: { ...navigation, "Sec-Fetch-Dest":"iframe" } }],
+    ["/", { headers: { "Accept-Language":"en-US", "User-Agent":"Googlebot/2.1" } }],
+    ["/", { method: "HEAD" }],
+    ["/", { country: "US", headers: { ...navigation, "CF-IPCountry":"SG" } }],
+    ["/", { country: undefined }]
+  ];
+  for (const [path, opts] of cases) {
+    const { response } = await run(host + path, { ...via, ...opts });
+    assert.equal(response.status, 200, path + JSON.stringify(opts));
+    assert.equal(response.headers.get("Location"), null);
+  }
+  const maintenance = await run("https://bioagroup.vn/", { country: "SG", headers: navigation, cookie: "__Host-bioa_lang=en" });
+  assert.equal(maintenance.response.status, 503);
+  assert.equal(maintenance.response.headers.get("Location"), null);
+  const outside = await run("https://bioagroup.vn/", {
+    ...via, env: { BIOA_SITE_MODE:"public", BIOA_DEPLOY_ENV:"production" }, country: "JP", cookie: "__Host-bioa_lang=en"
+  });
+  assert.equal(outside.response.status, 403);
+  assert.equal(outside.response.headers.get("Location"), null);
+});
+
 test("Verified Google Search crawlers can read canonical public pages from outside the region", async t => {
   const env = { BIOA_SITE_MODE:"public", BIOA_DEPLOY_ENV:"production" };
   const mock = t.mock.method(globalThis, "fetch", async (url, options) => {
@@ -136,6 +194,14 @@ test("Verified Google Search crawlers can read canonical public pages from outsi
     ...params, headers:{ ...bot("240.0.0.1"), "CF-Connecting-IPv6":"2001:4860:4801:10::4" }
   });
   assert.equal(pseudo.response.status, 200);
+  const crawlerNavigation = { ...navigation, ...params.headers };
+  for (const country of ["SG", "US"]) for (const path of ["/", "/en/"]) {
+    const result = await run("https://bioagroup.vn" + path, { ...params, country, headers: crawlerNavigation });
+    assert.equal(result.response.status, 200, country + path);
+    assert.equal(result.response.headers.get("Location"), null);
+    assert.equal(result.response.headers.get("X-Robots-Tag"), null);
+    assert.equal(result.text, "OK");
+  }
 
   const blocked = [
     ["https://bioagroup.vn/", { headers:bot("66.249.66.32") }],

@@ -4159,9 +4159,12 @@ function replaceBrandWatermarks($){
 function fixLang($,route,lang){
   const vi=route==='/'?'/':(CAREER_VI_PATHS[route]||route); // R24FD CAREERS-1: VI Careers slugs
   const en=route==='/'?'/en/':'/en'+route;
-  const links=$('.bioa-lang a');
-  links.eq(0).attr('href',vi).attr('hreflang','vi').toggleClass('is-active',lang==='vi');
-  links.eq(1).attr('href',en).attr('hreflang','en').toggleClass('is-active',lang==='en');
+  $('.bioa-lang').each((_, el) => {
+    const links = $(el).find('a');
+    links.eq(0).attr('href',vi).attr('hreflang','vi').toggleClass('is-active',lang==='vi');
+    links.eq(1).attr('href',en).attr('hreflang','en').toggleClass('is-active',lang==='en');
+  });
+  $('body').append('<script defer src="/assets/js/bioa-language.js"></script>');
 }
 
 
@@ -4322,8 +4325,8 @@ function syncMobileHeader($,route,lang){
 
   const langSwitch=$('<div class="bioa-mobile-menu-lang"></div>');
   langSwitch.append(
-    $('<a>VI</a>').attr('href',mobileLocalPath(route,'vi')).toggleClass('is-active',lang==='vi'),
-    $('<a>EN</a>').attr('href',mobileLocalPath(route,'en')).toggleClass('is-active',lang==='en')
+    $('<a hreflang="vi">VI</a>').attr('href',mobileLocalPath(route,'vi')).toggleClass('is-active',lang==='vi'),
+    $('<a hreflang="en">EN</a>').attr('href',mobileLocalPath(route,'en')).toggleClass('is-active',lang==='en')
   );
   row.append(langSwitch);
   meta.append(row);
