@@ -10,7 +10,9 @@ Sau khi duyệt Preview, R29-B ghim đúng phiên bản CMS để tạo bản ph
 
 Production ở chế độ công khai phục vụ 11 quốc gia thuộc nhóm Đông Nam Á theo [UN M49](https://unstats.un.org/unsd/methodology/m49/#geo-regions). Cloudflare Pages xác định quốc gia theo IP của yêu cầu tại biên mạng. Yêu cầu ngoài vùng, hoặc IP chưa xác định được quốc gia, trả về 403 cho trang, ảnh và API. Website đang bảo trì vẫn dùng cổng xác thực hiện tại. CMS Preview tiếp tục phục vụ việc xem và duyệt ảnh. [Tài liệu Cloudflare về quốc gia của yêu cầu](https://developers.cloudflare.com/workers/runtime-apis/request/#incomingrequestcfproperties)
 
-Google cho biết IP mặc định của Googlebot thường ở Hoa Kỳ. Giới hạn này cũng áp dụng cho crawler, nên Google có thể gặp HTTP 403 thay vì đọc trang hoặc sitemap. Kiểm tra Search Console khi mở và ghi lại kết quả lập chỉ mục từ cấu hình thực tế. [Google Search Central](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)
+Khi Production đã mở, website cho phép Googlebot và công cụ kiểm tra URL của Google đọc trang, ảnh, robots.txt và sitemap công khai trên tên miền chính nếu IP khớp dải common crawlers do Google công bố. Ứng dụng đọc và làm mới danh sách từ endpoint HTTPS chính thức của Google. Ngoại lệ chỉ dùng cho GET/HEAD và không áp dụng vào API hoặc đường dẫn nội bộ. Khi bảo trì, Google vẫn nhận robots chặn thu thập và HTTP 503 cho trang. [Hướng dẫn xác minh crawler của Google](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests)
+
+Google khuyến nghị xử lý crawler theo cùng quy tắc quốc gia với khách truy cập. Ngoại lệ mở đường thu thập dữ liệu cho Googlebot đã xác minh, còn quyết định lập chỉ mục thuộc Google. Sau khi mở, xác minh trong Search Console bằng URL Inspection, kiểm tra sitemap và theo dõi kết quả lập chỉ mục. [Google Search Central](https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages)
 
 ### Lệnh kiểm tra trước và sau mở
 

@@ -104,3 +104,68 @@ test("Out-of-region and unknown countries are blocked across Production pages, a
     if (method === "HEAD") assert.equal(r.text, "");
   }
 });
+
+test("Verified Google Search crawlers can read canonical public pages from outside the region", async t => {
+  const env = { BIOA_SITE_MODE:"public", BIOA_DEPLOY_ENV:"production" };
+  const mock = t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, "https://developers.google.com/crawling/ipranges/common-crawlers.json");
+    assert.equal(options.redirect, "error");
+    return Response.json({ prefixes: [
+      { ipv4Prefix:"66.249.66.0/27" },
+      { ipv6Prefix:"2001:4860:4801:10::/64" }
+    ] });
+  });
+  const bot = (ip, userAgent = "Googlebot/2.1") => ({ "CF-Connecting-IP":ip, "User-Agent":userAgent });
+  const params = { env, country:"US", headers:bot("66.249.66.1") };
+  const closed = await run("https://bioagroup.vn/robots.txt", { ...params, env:{ ...env, BIOA_SITE_MODE:"maintenance" } });
+  assert.match(closed.text, /Disallow: \//);
+  assert.equal(mock.mock.callCount(), 0);
+
+  for (const path of ["/", "/en/", "/robots.txt", "/sitemap.xml", "/assets/cms/example_image.webp"]) {
+    const result = await run("https://bioagroup.vn" + path, params);
+    assert.equal(result.response.status, 200, path);
+    assert.equal(result.text, "OK", "same public route handler");
+    assert.equal(result.response.headers.get("X-Robots-Tag"), null);
+    assert.match(result.response.headers.get("Cache-Control"), /no-store/);
+  }
+  const v6 = await run("https://bioagroup.vn/en/", {
+    ...params, method:"HEAD", headers:bot("2001:4860:4801:0010::4", "Mozilla/5.0 (compatible; Google-InspectionTool/1.0)")
+  });
+  assert.equal(v6.response.status, 200);
+  const pseudo = await run("https://bioagroup.vn/en/", {
+    ...params, headers:{ ...bot("240.0.0.1"), "CF-Connecting-IPv6":"2001:4860:4801:10::4" }
+  });
+  assert.equal(pseudo.response.status, 200);
+
+  const blocked = [
+    ["https://bioagroup.vn/", { headers:bot("66.249.66.32") }],
+    ["https://bioagroup.vn/", { headers:bot("66.249.66.1", "Ordinary browser") }],
+    ["https://bioagroup.vn/", { headers:bot("2001:4860:4801:11::4") }],
+    ["https://bioagroup.vn/", { headers:{ ...bot("192.0.2.1"), "X-Forwarded-For":"66.249.66.1", "CF-Connecting-IPv6":"2001:4860:4801:10::4" } }],
+    ["https://bioagroup.vn/", { headers:{ ...bot("66.249.66.1"), "CF-Worker":"another.example" } }],
+    ["https://bioagroup.vn/", { method:"POST" }],
+    ["https://bioagroup.vn/api/lead/config", {}],
+    ["https://bioagroup.vn/%61pi/lead/config", {}],
+    ["https://bioagroup.vn/_bioa-access", {}],
+    ["https://3045c564.bioagroup.pages.dev/", {}]
+  ];
+  for (const [url, extra] of blocked) {
+    const result = await run(url, { ...params, ...extra });
+    assert.equal(result.response.status, 403, url);
+    assert.equal(result.forwarded, 0, url);
+  }
+  assert.equal(mock.mock.callCount(), 1, "the verified list is reused");
+});
+
+test("Malformed or unavailable Google range data grants no access", async t => {
+  const request = new Request("https://bioagroup.vn/", {
+    headers: { "User-Agent":"Googlebot/2.1", "CF-Connecting-IP":"66.249.66.1" }
+  });
+  Object.defineProperty(request, "cf", { value:{ country:"US" } });
+  const mock = t.mock.method(globalThis, "fetch", async () => Response.json({ prefixes:[{ ipv4Prefix:"0.0.0.0/0" }] }));
+  const malformed = await import("../lib/google-search-crawler.js?malformed");
+  assert.equal(await malformed.isGoogleSearchCrawler(request), false);
+  mock.mock.mockImplementation(async () => new Response(null, { status:503 }));
+  const unavailable = await import("../lib/google-search-crawler.js?unavailable");
+  assert.equal(await unavailable.isGoogleSearchCrawler(request), false);
+});
