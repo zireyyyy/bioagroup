@@ -1,5 +1,13 @@
 # R29 — Quy trình mở website BIO-A
 
+## Cập nhật ngày 27/12/2026 (Claude Code tiếp quản từ Codex)
+
+- **Giới hạn khu vực: chủ dự án xác nhận giữ nguyên** 11 nước Đông Nam Á khi mở website. Hệ quả đã báo: công cụ xem trước link của Facebook và Telegram, và Bing, truy cập từ ngoài khu vực nên nhận 403.
+- **Ảnh:** chủ dự án đang thay lại toàn bộ ảnh sai nội dung.
+- **Cổng kiểm thử:** các commit R29 đã được soát và ghi vào `tests/p0a-module-isolation.test.mjs`; sáu bài kiểm thử cũ được ghim theo đúng nội dung đã soát. `tests/phase-diff-scope.mjs` có phạm vi `R29`.
+- **GitHub:** đẩy mã bằng tài khoản `zireyyyy` (chủ kho mã). Hai tài khoản khác trên máy chỉ có quyền đọc.
+- **Cloudflare:** dự án nằm ở tài khoản có ID bắt đầu `b6e49b2d`. Đăng nhập bằng hồ sơ riêng `bioagroup` của wrangler để không đụng tài khoản khác trên máy.
+
 ## Trạng thái trước khi mở
 
 **Rà ngày 18/12/2026.** Chủ dự án đã duyệt luồng VI/EN trên Preview từ Việt Nam với bản `27f6f4e`. Thử nghiệm đủ 11 quốc gia dùng dữ liệu vị trí mô phỏng. B1–B8 và các điều khoản đặt hàng đã đồng bộ vào năm tài liệu Sanity. Nút tư vấn EN dùng “Get Started”.
