@@ -19,6 +19,6 @@ for(const locale of ["","en/"]){
  assert.equal($(".footer-top .bioa-footer-company-info--desktop").length,1,"Approved desktop business info remains");
  assert.equal($(".footer-top .bioa-footer-mobile-head").length,0,"Retired Footer v1 should not render");
  const title=$(".footer-top .bioa-footer-company-info--desktop .bioa-footer-company-info__title").first().text();
- assert.match(title,locale?/Bio-A Group Pharmaceutical & Cosmetic Manufacturing Factory/:/Nhà Máy Sản Xuất Dược Mỹ Phẩm Bio-A Group/);
+ assert.match(title,locale?/Bio-A Group Cosmetic & Cosmeceutical Manufacturing Factory/:/Nhà Máy Sản Xuất Dược Mỹ Phẩm Bio-A Group/);
  console.log("BIOA_PHASE2B_FOOTER_OWNER "+(locale||"vi")+" PASS");
 }

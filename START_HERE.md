@@ -1,5 +1,7 @@
 # BIO-A GROUP — START HERE
 
+> **R29 go-live:** read the current snapshot in `FULL_HANDOFF.md` and the [release checklist](docs/r29/GO_LIVE_RUNBOOK.md). `CODEX_HANDOFF.md` records the original handoff.
+
 **Stable entry point for project continuation.** Do not place patch logs, version-specific candidates or current UI measurements in this file. For the current state, read the **single CURRENT RUNTIME SNAPSHOT at the top of `FULL_HANDOFF.md`** and verify its commit/branch against live GitHub.
 
 ## Authoritative repository and project

@@ -38,16 +38,45 @@ test("no snapshot: applyCms and the merges change nothing", () => {
 const files = slot => Object.fromEntries(slot.targets.map((t, i) => [t.key, `/assets/cms/${slot.id}-${i}.webp`]));
 const slotWith = (page, pred) => REG.pages[page].images.find(pred);
 
+test("an uploaded Home hero keeps the original picture breakpoint and scopes the adaptive CSS", () => {
+  const hero = slotWith("home", slot => slot.targets.some(target => target.kind === "source"));
+  const rep = {files: files(hero), altVi: "Ảnh BIO-A", altEn: "BIO-A image", mobileHero: {surface: "#c4bbb1", ground: .25}};
+  const r = run({images: {[hero.id]: rep}}, `
+    const vi = page("/"), en = page("/en/"), other = page("/about/");
+    cms.applyCms(vi, "/", "vi");
+    cms.applyCms(en, "/en/", "en");
+    cms.applyCms(other, "/about/", "vi");
+    return {
+      viSource: vi(".block-title[data-bioa-adaptive-mobile-hero] picture source").attr("media"),
+      enSource: en(".block-title[data-bioa-adaptive-mobile-hero] picture source").attr("media"),
+      ground: vi(".block-title").attr("data-bioa-cta-ground"),
+      css: vi("#bioa-cms-adaptive-hero").text(),
+      otherStyles: other("#bioa-cms-adaptive-hero").length,
+    };
+  `);
+  assert.ok(r.ok, r.err);
+  assert.equal(r.value.viSource, "(max-width: 768px)");
+  assert.equal(r.value.enSource, "(max-width: 768px)");
+  assert.equal(r.value.ground, "0.25");
+  assert.match(r.value.css, /@media \(max-width: 768px\)/);
+  assert.equal(r.value.otherStyles, 0);
+});
+
 test("registry v2: one slot per position — shared files split, desktop/mobile pairs and <picture> sources explicit", () => {
   const home = REG.pages.home.images;
   const uses = name => home.filter(s => s.targets.some(t => t.url.endsWith("/" + name)));
-  // image-1_mobile.webp is used by two DIFFERENT products (desktop "Tuýp & chai chân không", mobile "Gói Sachet").
-  assert.equal(uses("image-1_mobile.webp").length, 2);
-  assert.deepEqual(uses("image-1_mobile.webp").map(s => s.label).sort(), ["Gói Sachet", "Tuýp & chai chân không"]);
-  // produce-1 = one position on desktop and mobile (+ the desktop <picture> mobile source); produce-2 differs on mobile.
+  // R27b: image-1_mobile.webp shows the tube & airless product on desktop AND mobile (the R25b pairing followed shifted
+  // mobile titles). It is one position with two targets; the sachet and doypack mobile images are their own positions.
+  assert.equal(uses("image-1_mobile.webp").length, 1);
+  assert.equal(uses("image-1_mobile.webp")[0].targets.length, 2);
+  assert.match(uses("image-1_mobile.webp")[0].label, /^Tuýp/i);
+  assert.equal(uses("image-3_mobile.webp").length, 0, "the blister image (food supplements) is no longer a position");
+  // Both product cards each own the desktop picture and the visible mobile image.
   assert.equal(uses("produce-1.webp").length, 1);
   assert.equal(uses("produce-1.webp")[0].targets.length, 3);
-  assert.equal(uses("produce-2.webp").length, 2);
+  assert.equal(uses("produce-2.webp").length, 1);
+  assert.equal(uses("produce-2.webp")[0].id, "home_d3fee30c");
+  assert.equal(uses("produce-2.webp")[0].targets.length, 3);
   // Hero: <img> + <picture> mobile source in one slot.
   const hero = home.find(s => s.targets.some(t => t.url.endsWith("/title-1.webp")));
   assert.deepEqual(hero.targets.map(t => t.kind).sort(), ["img", "source"]);
@@ -60,9 +89,93 @@ test("registry v2: one slot per position — shared files split, desktop/mobile 
   for (const p of Object.values(REG.pages)){ const k = p.images.flatMap(s => s.targets.map(t => t.key)); assert.equal(new Set(k).size, k.length); }
 });
 
+test("one Cosmetics upload reaches the desktop picture and the visible mobile card in VI and EN", () => {
+  const cosmetics = slotWith("home", s => s.id === "home_d3fee30c");
+  const images = { [cosmetics.id]: { files: files(cosmetics), altVi: "Ảnh mỹ phẩm", altEn: "Cosmetics image" } };
+  const r = run({ images }, `
+    return ["/", "/en/"].map(route => {
+      const $ = page(route);
+      const other = $(".bioa-produce-mobile-clean__card").first().find("img").attr("src");
+      cms.applyCms($, route, route === "/" ? "vi" : "en");
+      const desktop = $(".block-we-produce .grid .item").eq(1);
+      const mobile = $(".bioa-produce-mobile-clean__card").eq(1);
+      const targets = [
+        desktop.find("picture img").attr("src"),
+        desktop.find("picture source").attr("srcset"),
+        mobile.find("img").attr("src")
+      ];
+      return {
+        targets: targets.every(src => src?.startsWith("/assets/cms/home_d3fee30c-")),
+        desktopAlt: desktop.find("picture img").attr("alt"),
+        mobileAlt: mobile.find("img").attr("alt"),
+        otherUnaffected: $(".bioa-produce-mobile-clean__card").first().find("img").attr("src") === other
+      };
+    });`);
+  assert.ok(r.ok, r.err);
+  assert.deepEqual(r.value, ["Ảnh mỹ phẩm", "Cosmetics image"].map(alt => ({
+    targets: true, desktopAlt: alt, mobileAlt: alt, otherUnaffected: true
+  })));
+});
+
+test("Home capabilities has one bilingual section heading and consistent card names across layouts", () => {
+  const packaging = slotWith("home", s => s.id === "home_e87f40eb");
+  const cosmetics = slotWith("home", s => s.id === "home_d3fee30c");
+  assert.deepEqual([packaging.label, cosmetics.label], ["Giải pháp bao bì", "Mỹ phẩm"]);
+  const heading = REG.pages.home.texts.find(t => t.vi === "Năng Lực & Dịch Vụ");
+  assert.equal(heading.occurrences, 2);
+  const r = run(null, `
+    return ["/", "/en/"].map(route => {
+      const $ = page(route);
+      const read = selector => $(selector).map((_, node) => $(node).text().trim()).get();
+      return {
+        headings: read(".block-we-produce .title-wrapper .title, .bioa-produce-mobile-clean__title"),
+        desktop: read(".block-we-produce .grid .item__title p"),
+        mobile: read(".bioa-produce-mobile-clean__name"),
+        packagingCopyMatches: $(".block-we-produce .grid .item__text p").first().text().trim()
+          === $(".bioa-produce-mobile-clean__copy").first().text().trim()
+      };
+    });
+  `);
+  assert.ok(r.ok, r.err);
+  const expected = (title, names) => ({
+    headings: [title, title], desktop: names, mobile: names, packagingCopyMatches: true
+  });
+  assert.deepEqual(r.value, [
+    expected("Năng Lực & Dịch Vụ", ["Giải pháp bao bì", "Mỹ phẩm"]),
+    expected("Capabilities & Services", ["Packaging Solutions", "Cosmetics"])
+  ]);
+});
+
+test("Cosmetic Manufacturing pairs its quality cards with local display marks in both languages", () => {
+  const routes = ["/contract-manufacturing-cosmetics/", "/en/contract-manufacturing-cosmetics/"];
+  const r = run(null, `return ${JSON.stringify(routes)}.map(route => {
+    const $ = page(route);
+    return $(".certifications .cert-card").map((_, node) => {
+      const card = $(node), icon = card.find(".cert-card-icon");
+      return {
+        title: card.find(".cert-card-title").text(),
+        mark: icon.text(),
+        icon: icon.find("img").attr("src") || null,
+        hidden: icon.attr("aria-hidden"),
+        externalArt: card.find("img[src^='http']").length
+      };
+    }).get();
+  });`);
+  assert.ok(r.ok, r.err);
+  const expected = (gmp, quality) => [
+    {title: gmp, mark: "GMP", icon: null, hidden: "true", externalArt: 0},
+    {title: "HACCP", mark: "HACCP", icon: null, hidden: "true", externalArt: 0},
+    {title: quality, mark: "", icon: "/assets/service-icon-03-documentation.svg", hidden: "true", externalArt: 0}
+  ];
+  assert.deepEqual(r.value, [
+    expected("GMP Bộ Y Tế Việt Nam", "Kiểm Soát Chất Lượng"),
+    expected("GMP — Vietnam Ministry of Health", "Quality Control")
+  ]);
+});
+
 test("image slot: every target replaced (img, <picture> source, background) on its page only", () => {
   const hero = slotWith("home", s => s.targets.some(t => t.kind === "source" && t.url.endsWith("title_mobile.webp")));
-  const tube = slotWith("home", s => s.label === "Tuýp & chai chân không");
+  const tube = slotWith("home", s => /^Tuýp/i.test(s.label) && s.targets.length === 2);
   const bg = slotWith("about", s => s.targets.some(t => t.kind === "bg"));
   const snap = { images: { [hero.id]: { files: files(hero), altVi: "Hero vi", altEn: "Hero en" }, [tube.id]: { files: files(tube), altVi: "Tuýp", altEn: "Tube" }, [bg.id]: { files: files(bg), altVi: "x", altEn: "x" } } };
   const r = run(snap, `
@@ -71,9 +184,9 @@ test("image slot: every target replaced (img, <picture> source, background) on i
     const about = page("/about/"); cms.applyCms(about, "/about/", "vi");
     const cos = page("/contract-manufacturing-cosmetics/"); const cosBefore = cos.html(); cms.applyCms(cos, "/contract-manufacturing-cosmetics/", "vi");
     const src = home("main picture source").filter((_, e) => (home(e).attr("srcset") || "").startsWith("/assets/cms/${hero.id}")).length;
-    const sachet = home(".block-products-mobile .swiper-slide").first().find("img").attr("src");
+    const sachet = home(".block-products-mobile .swiper-slide").eq(2).find("img").attr("src");
     return { heroImg: home("main img[src^='/assets/cms/${hero.id}']").attr("alt"), heroSource: src,
-      tube: home("main img[src^='/assets/cms/${tube.id}']").length, sachetUnchanged: /image-1_mobile\\.webp$/.test(sachet),
+      tube: home("main img[src^='/assets/cms/${tube.id}']").length, sachetUnchanged: /image-4_mobile\\.webp$/.test(sachet),
       enAlt: en("main img[src^='/assets/cms/${hero.id}']").attr("alt"), about: about("[style*='/assets/cms/${bg.id}']").length, cosmeticsUnchanged: cosBefore === cos.html() };`);
   assert.ok(r.ok, r.err);
   assert.equal(r.value.heroImg, "Hero vi");

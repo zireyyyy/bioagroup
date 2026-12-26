@@ -1,6 +1,8 @@
 import {ImageIcon} from '@sanity/icons/Image'
 import {defineField, defineType} from 'sanity'
 import {CurrentImage} from '../components/CurrentImage'
+const imageOptions = {hotspot: true, accept: 'image/jpeg,image/png,image/webp'}
+const isSvg = (assetRef?: string) => assetRef?.endsWith('-svg')
 
 const altRule = (lang: 'VI' | 'EN') => (Rule: any) =>
   Rule.max(160).custom((value: string | undefined, ctx: any) => {
@@ -21,24 +23,26 @@ export const imageSlot = defineType({
     defineField({name: 'pageLabel', title: 'Trang', type: 'string', readOnly: true}),
     defineField({name: 'section', title: 'Mục trên trang', type: 'string', readOnly: true}),
     defineField({
+      name: 'image',
+      type: 'image',
+      title: 'Ảnh mới (BIO-A)',
+      description:
+        'Chọn một ảnh JPEG, PNG hoặc WebP. Website tự căn ảnh cho các khung điện thoại, máy tính bảng và máy tính. Để trống để sử dụng ảnh mặc định.',
+      options: imageOptions,
+      validation: Rule => Rule.custom(value => !isSvg(value?.asset?._ref) || 'Chỉ nhận ảnh JPEG, PNG hoặc WebP'),
+    }),
+    defineField({name: 'altVi', title: 'Mô tả ảnh (tiếng Việt)', description: 'Đọc bởi trình đọc màn hình và Google. Ví dụ: "Dây chuyền chiết rót kem tại nhà máy Bio-A".', type: 'string', validation: altRule('VI')}),
+    defineField({name: 'altEn', title: 'Mô tả ảnh (tiếng Anh)', type: 'string', validation: altRule('EN')}),
+    defineField({
       name: 'currentUrl',
-      title: 'Ảnh đang hiển thị trên website',
+      title: 'Ảnh tham chiếu và kích thước khung',
       type: 'string',
       readOnly: true,
       components: {input: CurrentImage},
     }),
-    defineField({
-      name: 'image',
-      title: 'Ảnh mới (BIO-A)',
-      description:
-        'Chỉ JPEG, PNG hoặc WebP. Tải ảnh lên, rồi bấm biểu tượng bút để chọn vùng cắt và điểm lấy nét. Website tự cắt một bản cho từng khung (máy tính, điện thoại) theo đúng tỷ lệ hiện tại; bố cục không thay đổi. Để trống = giữ ảnh hiện tại.',
-      type: 'image',
-      options: {hotspot: true, accept: 'image/jpeg,image/png,image/webp'},
-      validation: (Rule: any) => Rule.custom((v: any) => (v?.asset?._ref && /-svg$/.test(v.asset._ref) ? 'Không nhận ảnh SVG (chỉ JPEG, PNG, WebP)' : true)),
-    }),
-    defineField({name: 'altVi', title: 'Mô tả ảnh (tiếng Việt)', description: 'Đọc bởi trình đọc màn hình và Google. Ví dụ: "Dây chuyền chiết rót kem tại nhà máy Bio-A".', type: 'string', validation: altRule('VI')}),
-    defineField({name: 'altEn', title: 'Mô tả ảnh (tiếng Anh)', type: 'string', validation: altRule('EN')}),
     defineField({name: 'frameInfo', title: 'Khung ảnh', type: 'string', readOnly: true, hidden: true}),
+    // Keep existing documents valid while removing this field from every editor form.
+    defineField({name: 'mobileImage', type: 'image', readOnly: true, hidden: true}),
     defineField({name: 'page', type: 'string', readOnly: true, hidden: true}),
     defineField({name: 'slotId', type: 'string', readOnly: true, hidden: true}),
     defineField({name: 'order', type: 'number', readOnly: true, hidden: true}),

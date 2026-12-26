@@ -127,11 +127,71 @@ function replaceImages($, root, slots, lang, where){
       if (t.kind === "img"){
         node.attr("src", file).removeAttr("srcset").removeAttr("sizes");
         const alt = lang === "en" ? rep.altEn : rep.altVi;
-        if (alt) node.attr("alt", alt);
+        // R28 VI-FIRST: a replaced image whose EN alt is not translated yet gets an empty alt on the EN page, never the
+        // old image's description.
+        if (alt) node.attr("alt", alt); else if (lang === "en" && rep.altEn === "") node.attr("alt", "");
       } else if (t.kind === "source") node.attr("srcset", file);
       else node.attr("style", (node.attr("style") || "").split(t.url).join(file));
     }
   }
+}
+
+function layoutMobileHero($, root, slots){
+  const hero = root.find(".block-title").first();
+  const adaptiveHero = slots.find(slot => CMS.images?.[slot.id]?.mobileHero);
+  const art = adaptiveHero && CMS.images[adaptiveHero.id].mobileHero;
+  const surface = art?.surface;
+  if (!hero.length || !/^#[a-f\d]{6}$/i.test(surface || "")) return;
+  hero.attr("data-bioa-adaptive-mobile-hero", "").attr("style", (hero.attr("style") || "") + ";--bioa-hero-surface:" + surface);
+  if (typeof art.ground === "number" && art.ground >= .25 && art.ground <= .45){
+    hero.attr("data-bioa-cta-ground", String(art.ground));
+  }
+  $("head").append(`<style id="bioa-cms-adaptive-hero">
+@media (max-width: 768px) {
+  .block-title[data-bioa-adaptive-mobile-hero] {
+    --hero-photo-height:clamp(300px,102vw,550px);
+    --hero-copy-gap:12px;
+    --hero-bottom-padding:clamp(6px,2vw,16px);
+    --hero-button-height:54px;
+    --hero-cta-reserve:calc(var(--hero-button-height) + var(--hero-bottom-padding) + 12px);
+    --hero-photo-fade:clamp(16px,calc(48px - 4vw),32px);
+    --hero-photo-mask:linear-gradient(transparent,black var(--hero-photo-fade));
+    height:auto!important;
+  }
+  .block-title[data-bioa-cta-ground] { --hero-cta-reserve:0px; }
+  @supports (height: 1svh) {
+    .block-title[data-bioa-adaptive-mobile-hero] {
+      --hero-photo-height:clamp(300px,max(84vw,min(102vw,68svh)),550px);
+    }
+  }
+  .block-title[data-bioa-adaptive-mobile-hero] .wrapper {
+    height:auto; padding-bottom:var(--hero-bottom-padding);
+  }
+  .block-title[data-bioa-adaptive-mobile-hero] .content { height:auto; }
+  .block-title[data-bioa-adaptive-mobile-hero] .text-large { margin-bottom:0; }
+  .block-title[data-bioa-adaptive-mobile-hero] .content .btn {
+    margin-top:calc(var(--hero-photo-height) + var(--hero-copy-gap) + var(--hero-cta-reserve) - var(--hero-button-height) - var(--hero-bottom-padding));
+  }
+  .block-title[data-bioa-adaptive-mobile-hero] .bg {
+    height:auto; inset:0; overflow:hidden;
+    background:linear-gradient(var(--bioa-hero-surface) 60%,#f2efe3);
+  }
+  .block-title[data-bioa-adaptive-mobile-hero] .bg picture {
+    position:absolute;
+    inset:auto 0 var(--hero-cta-reserve);
+    display:block;
+    height:var(--hero-photo-height);
+    -webkit-mask-image:var(--hero-photo-mask);
+    mask-image:var(--hero-photo-mask);
+  }
+  .block-title[data-bioa-adaptive-mobile-hero] .bg__media {
+    display:block; height:100%!important; object-position:center 82%;
+  }
+  .block-title[data-bioa-adaptive-mobile-hero]:not([data-bioa-cta-ground]) .bg__media {
+    object-fit:contain; object-position:center;
+  }
+}
+</style>`);
 }
 
 function replaceTexts($, root, page, lang, where){
@@ -187,19 +247,22 @@ export function applyCms($, route, lang){
     const root = contentRoot($);
     replaceImages($, root, REGISTRY.pages[page].images, lang, route);
     replaceTexts($, root, page, lang, route);
+    if (page === "home") layoutMobileHero($, root, REGISTRY.pages[page].images);
   }
   applySeo($, route, lang);
 }
 
 // ---- Data merges for the code-owned renderers (Blog, Careers, Legal) ----
 
-export function mergeCmsBlogPosts(repoPosts){
+export function mergeCmsBlogPosts(repoPosts, renames = {}){
   if (!CMS?.blog?.length) return repoPosts;
-  const cms = new Map(CMS.blog.map(p => [p.slug, p]));
+  // R28c: a Sanity post still carrying a renamed (old) slug is matched under its new slug, never listed twice.
+  const cmsBlog = CMS.blog.map(p => renames[p.slug] ? { ...p, slug: renames[p.slug] } : p);
+  const cms = new Map(cmsBlog.map(p => [p.slug, p]));
   const repoSlugs = new Set(repoPosts.map(p => p.slug));
   const merged = repoPosts.map(p => cms.get(p.slug) || p);
   const iso = d => String(d).split(".").reverse().join("-");
-  for (const post of CMS.blog.filter(p => !repoSlugs.has(p.slug)).sort((a, b) => iso(b.date).localeCompare(iso(a.date)))){
+  for (const post of cmsBlog.filter(p => !repoSlugs.has(p.slug)).sort((a, b) => iso(b.date).localeCompare(iso(a.date)))){
     const at = merged.findIndex(p => iso(p.date) <= iso(post.date));
     merged.splice(at < 0 ? merged.length : at, 0, post);
   }

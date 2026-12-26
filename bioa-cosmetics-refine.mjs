@@ -38,15 +38,16 @@ const content={
       ["Năng Lực OEM/ODM Trọn Gói","Năng lực nhà máy hỗ trợ sản xuất, sang chiết, đóng gói và hoàn thiện thành phẩm theo định hướng riêng của từng thương hiệu."],
       ["Hỗ Trợ Toàn Diện","Bio-A Group phối hợp xuyên suốt từ tư vấn ý tưởng, lựa chọn hướng triển khai đến R&D, bao bì, hồ sơ và kế hoạch sản xuất."],
       ["R&D Công Thức & Làm Mẫu","Đội ngũ R&D phát triển nền công thức, lựa chọn nguyên liệu, thực hiện mẫu thử và tinh chỉnh cảm quan theo phản hồi dự án."],
-      ["Danh Mục Sản Phẩm Đa Dạng","Có thể phát triển nhiều nhóm sản phẩm từ chăm sóc da, tóc, body, trang điểm đến cá nhân và mẹ & bé."],
+      ["Danh Mục Sản Phẩm Đa Dạng","Có thể phát triển sản phẩm chăm sóc da mặt, tóc, cơ thể, trang điểm và chăm sóc cá nhân."],
       ["Bao Bì & Hoàn Thiện Đồng Bộ","Phối hợp lựa chọn chai lọ, quy cách đóng gói, nhãn và các hạng mục hoàn thiện phù hợp đặc tính sản phẩm và nhận diện thương hiệu."],
       ["Linh Hoạt Theo Dự Án","Giải pháp được điều chỉnh theo định hướng công thức, quy mô, số lượng dự kiến và tiến độ của từng dự án thay vì áp dụng một lộ trình cố định."],
       ["Hồ Sơ Trọn Gói & Minh Bạch","Thông tin sản phẩm, nhãn, hồ sơ cần thiết và các mốc duyệt được phối hợp rõ ràng để thương hiệu dễ theo dõi xuyên suốt dự án."]
     ],
     scenarios:[
-      ["Thương hiệu skincare mới cần phát triển một dòng sản phẩm nhỏ từ công thức, mẫu thử đến bao bì. Bio-A Group phối hợp từng giai đoạn để dự án có lộ trình rõ và dễ kiểm soát tiến độ.","Tình Huống 01","Thương hiệu skincare • Nội dung mẫu"],
-      ["Thương hiệu đang có sản phẩm bán tốt muốn mở rộng thêm nhóm chăm sóc tóc. Quy trình tập trung vào R&D mẫu, đồng bộ bao bì và chuẩn bị kế hoạch sản xuất cho SKU mới.","Tình Huống 02","Thương hiệu hair care • Nội dung mẫu"],
-      ["Dự án cần công thức riêng và nhiều vòng tinh chỉnh cảm quan trước khi chốt. Bio-A Group hỗ trợ ghi nhận thay đổi, hoàn thiện mẫu và chuyển tiếp sang sản xuất theo từng mốc.","Tình Huống 03","Phát triển công thức riêng • Nội dung mẫu"]
+      // R27b: service paths described as services Bio-A Group offers, not as client cases.
+      ["Dành cho thương hiệu ra mắt dòng sản phẩm đầu tiên: Bio-A Group hỗ trợ làm rõ brief, R&D công thức, làm mẫu thử, chọn bao bì và lập kế hoạch sản xuất theo từng mốc.","Phát Triển Dòng Sản Phẩm Mới","R&D • Mẫu thử • Bao bì • Sản xuất"],
+      ["Dành cho thương hiệu mở rộng sang nhóm sản phẩm mới như chăm sóc tóc hoặc body: R&D mẫu cho nhóm sản phẩm mới, đồng bộ bao bì với dòng hiện có và lập kế hoạch sản xuất cho SKU mới.","Mở Rộng Danh Mục Sản Phẩm","R&D • Bao bì • Kế hoạch SKU"],
+      ["Dành cho dự án cần công thức riêng: R&D phát triển công thức theo yêu cầu, tinh chỉnh kết cấu, màu và mùi qua các vòng mẫu, ghi nhận thay đổi và chuyển sang sản xuất khi mẫu được duyệt.","Phát Triển Công Thức Riêng","R&D • Tinh chỉnh mẫu • Duyệt mẫu"]
     ],
     roadmapTitle:"Đồng Hành Trọn Chu Kỳ",
     roadmap:[
@@ -59,21 +60,21 @@ const content={
   },
   en:{
     heroTitle:"Full-Service Cosmetic Manufacturing",
-    heroLead:"Bio-A Group is a cosmetic and cosmeceutical OEM/ODM manufacturer in Vietnam, supporting brands from product concept and formula R&D through packaging and finished-product production.",
+    heroLead:"Bio-A Group is an OEM/ODM manufacturer of cosmetics and cosmeceuticals in Vietnam. We meet Vietnam Ministry of Health GMP requirements and support brands from product concept, formula R&D and ingredient selection through packaging and finished production.",
     categoryTitle:"Why Choose Bio-A Group?",
     categories:[
       ["Full-Service OEM/ODM Manufacturing","Factory capability covers manufacturing, filling, packing and finished-product completion around each brand direction."],
       ["Comprehensive Project Support","Bio-A Group coordinates the project from consultation and direction-setting through R&D, packaging, documentation and production planning."],
       ["Formula R&D & Sampling","The R&D team develops formula bases, selects ingredients, prepares samples and refines sensory details through project feedback."],
-      ["Diverse Product Portfolio","Multiple categories can be developed across skin care, hair care, body care, makeup, personal care and mother & baby."],
+      ["Diverse Product Portfolio","We develop facial skin care, hair care, body care, makeup and personal care products."],
       ["Packaging & Finishing Support","Containers, packing specifications, labels and finishing details are coordinated around product characteristics and brand identity."],
       ["Flexible Project Solutions","Formula direction, project scale, expected quantity and timing can be adjusted instead of forcing every project into one fixed route."],
       ["Complete & Transparent Documentation","Product information, labels, required documentation and approval milestones are coordinated clearly so the brand can follow project progress."]
     ],
     scenarios:[
-      ["A new skincare brand needs a focused first line covering formula, sampling and packaging. Bio-A Group coordinates each stage so the project has a clear, manageable development path.","Scenario 01","Skincare brand • Sample scenario"],
-      ["An established brand wants to add a hair-care category. The project focuses on sample R&D, packaging alignment and a production plan for the new SKU range.","Scenario 02","Hair-care brand • Sample scenario"],
-      ["A custom-formula project needs several sensory-refinement rounds before approval. Bio-A Group tracks revisions, finalizes samples and moves the project into production by agreed milestones.","Scenario 03","Custom formula • Sample scenario"]
+      ["For brands launching a first product line: Bio-A Group helps clarify the brief, develops the formula, prepares samples, selects packaging and plans production by milestone.","New Product Line Development","R&D • Samples • Packaging • Production"],
+      ["For brands adding a new category such as hair or body care: sample R&D for the new category, packaging aligned with the existing range and a production plan for the new SKUs.","Product Range Expansion","R&D • Packaging • SKU planning"],
+      ["For projects that need a custom formula: R&D develops the formula to brief, refines texture, colour and fragrance through sample rounds, records changes and moves to production once the sample is approved.","Custom Formula Projects","R&D • Sample refinement • Approval"]
     ],
     roadmapTitle:"Full-Cycle Support",
     roadmap:[
@@ -178,35 +179,32 @@ const categoryIconAssets=[
   "/assets/about-icon-02-cham-soc-toc.png",
   "/assets/about-icon-03-cham-soc-body.png",
   "/assets/about-icon-04-cham-soc-da-mat.png",
-  "/assets/about-icon-05-ca-nhan.png",
-  "/assets/about-icon-06-me-be.png"
+  "/assets/about-icon-05-ca-nhan.png"
 ];
 
 const cosmeticsManufacturingCategories={
   vi:{
     eyebrow:"GIA CÔNG MỸ PHẨM",
     title:"Danh Mục Gia Công Mỹ Phẩm",
-    intro:"Khám phá 6 nhóm sản phẩm Bio-A Group có thể phát triển và gia công theo định hướng riêng của thương hiệu.",
+    intro:"Khám phá các nhóm sản phẩm Bio-A Group có thể phát triển và gia công theo định hướng riêng của thương hiệu.",
     items:[
-      ["Sản Phẩm Trang Điểm","Các dòng trang điểm được phát triển theo màu sắc, kết cấu, định vị và nhu cầu riêng của thương hiệu."],
+      ["Sản Phẩm Trang Điểm","Bio-A Group phát triển son, kem nền, phấn, mascara, kẻ mắt và má hồng theo màu sắc và kết cấu thương hiệu mong muốn."],
       ["Sản Phẩm Chăm Sóc Tóc","Dầu gội, dầu xả, tinh chất và các giải pháp chăm sóc tóc được phát triển theo yêu cầu dự án."],
       ["Sản Phẩm Chăm Sóc Body","Sữa tắm, lotion, tẩy tế bào chết và các dòng chăm sóc cơ thể theo định hướng thương hiệu."],
       ["Sản Phẩm Chăm Sóc Da Mặt","Kem, serum, gel, mặt nạ và các dòng chăm sóc da mặt với nhiều hướng công thức và kết cấu."],
-      ["Sản Phẩm Cá Nhân","Các dòng chăm sóc cá nhân được phát triển theo nhu cầu sử dụng, phân khúc và kênh bán."],
-      ["Sản Phẩm Mẹ & Bé","Nhóm sản phẩm chăm sóc mẹ và bé với định hướng công thức phù hợp từng dự án và đối tượng sử dụng."]
+      ["Sản Phẩm Cá Nhân","Các dòng chăm sóc cá nhân được phát triển theo nhu cầu sử dụng, phân khúc và kênh bán."]
     ]
   },
   en:{
     eyebrow:"COSMETIC MANUFACTURING",
     title:"Cosmetic Manufacturing Categories",
-    intro:"Explore six product groups Bio-A Group can develop and manufacture around each brand's product direction.",
+    intro:"Explore the product groups Bio-A Group can develop and manufacture to suit your brand.",
     items:[
-      ["Makeup Products","Makeup products developed around color, texture, positioning and each brand's specific requirements."],
-      ["Hair Care Products","Shampoo, conditioner, treatments and hair-care solutions developed to the project brief."],
+      ["Makeup Products","Bio-A Group develops lipstick, foundation, powder, mascara, eyeliner and blush in colors and textures that suit your brand."],
+      ["Hair Care Products","Shampoo, conditioner, hair serums and hair-care solutions developed to the project brief."],
       ["Body Care Products","Body wash, lotions, scrubs and other body-care formats aligned with the brand direction."],
       ["Facial Skin Care","Creams, serums, gels, masks and facial-care products across multiple formula and texture directions."],
-      ["Personal Care Products","Personal-care lines developed for specific usage needs, market segments and sales channels."],
-      ["Mother & Baby Products","Mother-and-baby care products with formulation directions tailored to each project and user group."]
+      ["Personal Care Products","Personal-care lines developed for specific usage needs, market segments and sales channels."]
     ]
   }
 };
@@ -315,11 +313,11 @@ const cosmeticsDeepContent={
     },
     quality:{
       pretitle:"Kiểm Nghiệm Chất Lượng Sản Phẩm",
-      subtitle:"Hạng mục kiểm tra được xác định theo nhóm sản phẩm, công thức và yêu cầu hồ sơ của từng dự án để các mốc kiểm soát luôn rõ ràng.",
+      subtitle:"Bio-A Group gửi mẫu đến phòng kiểm nghiệm bên ngoài. Chỉ tiêu kiểm nghiệm được xác định theo nhóm sản phẩm, công thức và hồ sơ của từng dự án.",
       title:"Hạng Mục Kiểm Tra",
       checks:["Kiểm Tra Kim Loại Nặng","Độ Ổn Định & Cảm Quan","Chỉ Tiêu An Toàn Theo Sản Phẩm","Kiểm Tra Vi Sinh"],
       description:"Các chỉ tiêu được lựa chọn theo đặc tính công thức và định hướng sử dụng của sản phẩm.",
-      highlight:"Kết quả kiểm tra được phối hợp cùng yêu cầu bao bì, mẫu duyệt và quy cách sản xuất để hỗ trợ sản phẩm ổn định khi chuyển sang thành phẩm.",
+      highlight:"Bio-A Group đối chiếu kết quả kiểm nghiệm với mẫu duyệt, bao bì và quy cách sản xuất khi hoàn thiện sản phẩm.",
       qcTitle:"Kiểm Soát Theo Từng Giai Đoạn",
       qc:[
         ["Kiểm Tra Nguyên Liệu","Nguyên liệu đầu vào được rà soát theo tiêu chí phù hợp trước khi đưa vào quy trình sản xuất."],
@@ -344,8 +342,8 @@ const cosmeticsDeepContent={
         {title:"Custom Formula Development",subtitle:"For brands that want a differentiated product developed from R&D samples through finished production.",steps:[["Clarify Product Direction","Define benefits, target users, texture, fragrance, color and ingredient direction."],["R&D & Sampling","Develop formulas, select ingredients and refine samples through feedback rounds."],["Sample Approval & Evaluation","Refine sensory details, stability and production feasibility before approval."],["Finalize Production Process","Transfer the approved formula into manufacturing while coordinating packaging, documentation and delivery planning."]]}
       ]
     },
-    certification:{title:"Manufacturing Capability & Quality Control",cards:[["GMP — Vietnam Ministry of Health","Bio-A Group operates to GMP requirements recorded in the legacy Bio-A source, with controlled cosmetic and cosmeceutical manufacturing processes."],["HACCP","A food-safety management system that supports identification and control of relevant operational risks."],["Quality Control","Materials, approved samples, production, packaging and finished goods are followed through project stages."]],footer:"Bio-A Group supports brands from the initial idea through finished products with practical manufacturing solutions, quality focus and clear project milestones."},
-    quality:{pretitle:"Product Quality Testing",subtitle:"Testing scope is selected according to product category, formula and documentation requirements so quality-control milestones remain clear.",title:"Testing Scope",checks:["Heavy-Metal Testing","Stability & Sensory Review","Product-Specific Safety Parameters","Microbiological Testing"],description:"Testing parameters are selected according to formula characteristics and intended product use.",highlight:"Testing, packaging, approved samples and manufacturing specifications are coordinated to support stable finished-product quality.",qcTitle:"Stage-by-Stage Quality Control",qc:[["Incoming Material Review","Incoming materials are reviewed against relevant criteria before production."],["In-Process Control","Product parameters and sensory characteristics are monitored during manufacturing."],["Finished-Goods Inspection","Finished goods are checked for sensory quality, packaging specifications and required project criteria before delivery."]]}
+    certification:{title:"Manufacturing Capability & Quality Control",cards:[["GMP — Vietnam Ministry of Health","Bio-A Group meets Vietnam Ministry of Health GMP requirements and controls cosmetic and cosmeceutical production against defined quality requirements."],["HACCP","A food-safety management system that helps identify and control points requiring monitoring during operations."],["Quality Control","Materials, approved samples, production, packaging and finished goods are followed through project stages."]],footer:"Bio-A Group supports brands from the initial idea through finished products with practical manufacturing solutions, quality focus and clear project milestones."},
+    quality:{pretitle:"Product Quality Testing",subtitle:"Bio-A Group sends samples to external laboratories. The tests depend on the product category, formula and documentation requirements of each project.",title:"Testing Scope",checks:["Heavy-Metal Testing","Stability & Sensory Review","Product-Specific Safety Parameters","Microbiological Testing"],description:"Testing parameters are selected according to formula characteristics and intended product use.",highlight:"Bio-A Group reviews test results alongside the approved sample, packaging and production specifications when finalizing the product.",qcTitle:"Stage-by-Stage Quality Control",qc:[["Incoming Material Review","Incoming materials are reviewed against relevant criteria before production."],["In-Process Control","We monitor process parameters and sensory characteristics throughout manufacturing to limit variation from the approved sample."],["Finished-Goods Inspection","Finished goods are checked for sensory quality, packaging specifications and required project criteria before delivery."]]}
   }
 };
 
@@ -424,11 +422,34 @@ function applyCertification($,lang){
   const d=cosmeticsDeepContent[lang].certification;
   const root=$(".certifications").first();
   if(!root.length)return;
+  // Use BIO-A display labels in place of the template’s third-party certification seals.
+  const icons=[
+    '<span class="cert-card-icon bioa-cert-card-mark" aria-hidden="true">GMP</span>',
+    '<span class="cert-card-icon bioa-cert-card-mark" aria-hidden="true">HACCP</span>',
+    '<span class="cert-card-icon bioa-cert-card-mark" aria-hidden="true"><img src="/assets/service-icon-03-documentation.svg" width="24" height="24" alt=""></span>'
+  ];
+  $("head").append(`<style id="bioa-cert-card-marks">
+    .certifications .cert-card .bioa-cert-card-mark {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: #116f47;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .certifications .bioa-cert-card-mark img { width: 24px; height: 24px; }
+  </style>`);
   root.find(".certifications-title").text(d.title);
   root.find(".cert-card").each((i,el)=>{
     const card=d.cards[i];
     if(!card)return;
     const node=$(el);
+    node.find(".cert-card-icon").replaceWith(icons[i]);
     node.find(".cert-card-title").text(card[0]);
     node.find(".cert-card-description").text(card[1]);
   });
@@ -465,13 +486,14 @@ function applyHeroAndCtas($,lang){
 
 function applyScenarios($,lang){
   const data=content[lang];
-  $(".block-reviews .title").each((_,el)=>$(el).text(lang==="vi"?"Kịch Bản Hợp Tác Tiêu Biểu":"Typical Collaboration Scenarios"));
+  $(".block-reviews .title").each((_,el)=>$(el).text(lang==="vi"?"Lộ Trình Hợp Tác Theo Nhu Cầu":"Collaboration Paths by Project Need")); // R27b: service paths, not client scenarios
   $(".block-reviews .review").each((i,el)=>{
     const d=data.scenarios[i%data.scenarios.length];
     const root=$(el);
     root.find(".review__text").first().text(d[0]);
     root.find(".review__author-name").first().text(d[1]);
     root.find(".review__author-info").first().text(d[2]);
+    root.find(".review__author-quotes").remove(); // R27b: no testimonial quote mark on a service description (same as Dịch Vụ Khác)
   });
 }
 
@@ -495,6 +517,8 @@ export function applyCosmeticsHubRefinement($,route,lang){
   const root=$(".page-main").first();
   if(!root.length)return;
   const key=lang==="en"?"en":"vi";
+  // R27 SEO: this page had the shared default description of Home; it now describes its own content.
+  {const d=key==="en"?"Turnkey OEM/ODM cosmetic manufacturing at Bio-A Group: formula R&D, samples, production, packaging and documentation for skin, hair, body, makeup and personal care.":"Gia công mỹ phẩm trọn gói OEM/ODM tại Bio-A Group: R&D công thức, mẫu thử, sản xuất, bao bì và hồ sơ cho các dòng chăm sóc da, tóc, cơ thể, trang điểm và chăm sóc cá nhân.";$('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').attr("content",d);}
   const data=content[key];
 
   root.attr("data-bioa-page","cosmetics-hub");

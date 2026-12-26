@@ -36,31 +36,33 @@
    ]
   },
   {
-   "note": "cùng vị trí trên máy tính và điện thoại: Tuýp & chai chân không",
+   "note": "cùng vị trí trên máy tính và điện thoại: Tuýp & chai chân không (R27b: ghép theo nội dung ảnh)",
    "targets": [
     "section.block.block-products-desctop#0|img|https://merywood.com/wp-content/uploads/2026/04/image-1_mobile.webp#0",
-    "section.block.block-products-mobile#0|img|https://merywood.com/wp-content/uploads/2026/04/image-3_mobile.webp#0"
+    "section.block.block-products-mobile#0|img|https://merywood.com/wp-content/uploads/2026/04/image-1_mobile.webp#0"
    ]
   },
   {
-   "note": "cùng vị trí trên máy tính và điện thoại: Hũ mỹ phẩm",
+   "note": "cùng vị trí trên máy tính và điện thoại: Hũ mỹ phẩm (R27b: ghép theo nội dung ảnh)",
    "targets": [
     "section.block.block-products-desctop#0|img|https://merywood.com/wp-content/uploads/2026/04/image-2-8.webp#0",
-    "section.block.block-products-mobile#0|img|https://merywood.com/wp-content/uploads/2026/04/image-4_mobile.webp#0"
+    "section.block.block-products-mobile#0|img|https://merywood.com/wp-content/uploads/2026/04/image-2_mobile.webp#0"
    ]
   },
   {
-   "note": "cùng vị trí trên máy tính và điện thoại: Vỉ định hình",
-   "targets": [
-    "section.block.block-products-desctop#0|img|https://merywood.com/wp-content/uploads/2026/04/image-3-9.webp#0",
-    "section.block.block-products-mobile#0|img|https://merywood.com/wp-content/uploads/2026/04/image-5_mobile.webp#0"
-   ]
-  },
-  {
-   "note": "cùng vị trí trên máy tính và điện thoại: Dược mỹ phẩm",
+   "note": "cùng vị trí trên điện thoại, máy tính bảng và máy tính: Giải pháp bao bì",
    "targets": [
     "section.bioa-produce-mobile-source-safe.block.block-we-produce#0|img|https://merywood.com/wp-content/uploads/2026/04/produce-1.webp#0",
     "section.bioa-produce-mobile-clean#0|img|https://merywood.com/wp-content/uploads/2026/04/produce-1.webp#0"
+   ]
+  },
+  {
+   "id": "home_d3fee30c",
+   "note": "cùng vị trí trên điện thoại, máy tính bảng và máy tính: Mỹ phẩm",
+   "targets": [
+    "section.bioa-produce-mobile-source-safe.block.block-we-produce#0|img|https://merywood.com/wp-content/uploads/2026/04/produce-2.webp#0",
+    "section.bioa-produce-mobile-clean#0|img|https://merywood.com/wp-content/uploads/2026/04/produce-2.webp#0",
+    "section.bioa-produce-mobile-source-safe.block.block-we-produce#0|source|https://merywood.com/wp-content/uploads/2025/06/produce-2_mobile.webp#0"
    ]
   }
  ],

@@ -56,8 +56,57 @@ const APPROVED = [
   { sha: "4d724371765bbab46dd7f3c99fde064a71629b3e", phase: "R26", files: ["functions/_middleware.js"] },
   // R27 F04 (owner 2026-11-16): WWW-APEX — in the Production environment www.bioagroup.vn 301 to the apex before any
   // other handling (tests/r27-www-apex.test.mjs); apex, Preview and hash-URL behaviour unchanged.
-  { sha: "530e1ec268bf6a727631f54104357040ffe5ca10", phase: "R27", files: ["functions/_middleware.js"] }
+  { sha: "530e1ec268bf6a727631f54104357040ffe5ca10", phase: "R27", files: ["functions/_middleware.js"] },
+  // R27 (owner one-pass cleanup 2026-11-16): F01 Footer below 375px, F02 modal keyboard, chat CTA row (Home owner);
+  // F03 reviews removal + MOQ wording (transform); scenario labels (Cosmetics/Services) + their descriptions; About
+  // image alts; Blog pending-rewrite + serum title. Scope proven by tests/phase-diff-scope.mjs R27.
+  { sha: "d93a0f0a9a856dde4b9eca0d41bd5ee3fda866f2", phase: "R27", files: ["bioa-about-refine.mjs", "bioa-blog-refine.mjs", "bioa-cosmetics-refine.mjs", "bioa-home-refine.mjs", "bioa-services-refine.mjs", "bioa-transform.mjs"] },
+  // R27: non-breaking space in the Home MOQ label ("Theo dự án" wrapped as "Theo dự / án" on desktop).
+  { sha: "4cb426bed2a145267730f410efa2eef2e61eb0f4", phase: "R27", files: ["bioa-transform.mjs"] },
+  // R27b (owner content review 2026-11-19): cosmetics-only packaging carousel + formats headings (transform), service
+  // paths (Cosmetics/Services), hidden Footer surplus labels emptied (Home owner), REDIRECT-301 (middleware).
+  { sha: "c3a3f0d518c4eea618a7682ccbcf28e80dc70cf9", phase: "R27", files: ["bioa-cosmetics-refine.mjs", "bioa-home-refine.mjs", "bioa-services-refine.mjs", "bioa-transform.mjs", "functions/_middleware.js"] },
+  // R28 (owner master prompt 2026-11-19): Mobile process-list BIO-A icon slot, Mobile chat teaser auto-hide, VI heading
+  // acronyms (Home/shared owner); rewrite of the 29 noindex pending Blog articles (Blog data). Scope: phase-diff-scope R28.
+  { sha: "410a4ad9e66fe81f13d6f92536f662b0e6bc2f6f", phase: "R28", files: ["bioa-home-refine.mjs"] },
+  { sha: "81f0042d19260a8beda41a34848bf4da0e44d570", phase: "R28", files: ["bioa-blog-refine.mjs"] },
+  // R28b (owner fix after the R28 Preview review): Mobile service-card icon slot/spacing + consultation popup bottom row
+  // (Home/shared owner); CMS-Preview-only listing of the pending articles (Blog owner, off in Production). Scope: R28b.
+  { sha: "2c29e08ca2743252257bcd183f61254fa2ef92c9", phase: "R28b", files: ["bioa-home-refine.mjs"] },
+  { sha: "644c2a4075affb44055bddbf84d2a8e1c9abb181", phase: "R28b", files: ["bioa-blog-refine.mjs"] },
+  // R28c (owner 2026-11-20): the 29 rewritten Blog articles published, 13 renamed with 301 (Blog owner). Scope: R28c.
+  { sha: "ddcbb9c7bc692a3e79842effd58c8ba76e3e7353", phase: "R28c", files: ["bioa-blog-refine.mjs"] },
+  // R28d-A (owner FAIL 2026-11-21): CHAT-RESTORE-2, the approved CHAT-C4B/C7 form back in the chat owner. Scope: R28d.
+  { sha: "6ef278f1ab0fbce126febf78d9fc6b7f73195cac", phase: "R28d", files: ["bioa-home-refine.mjs"] },
+  // R28d-D1 EN parity (owner 2026-11-23): EN strings only; scope proven by phase-diff-scope R28dD1 (3 EN pages).
+  { sha: "9e889fd01379982479ef95984872477eec79f894", phase: "R28dD1", files: ["bioa-about-refine.mjs", "bioa-cosmetics-refine.mjs", "bioa-home-refine.mjs", "bioa-transform.mjs"] },
+  { sha: "f276e2be37364847cdd119c405fe65f73c08bae6", phase: "R28dD1", files: ["bioa-transform.mjs"] },
+  { sha: "1f03ec15b98a9c30b7ac221030418491f187e06b", phase: "R28dD1", files: ["bioa-cosmetics-refine.mjs", "bioa-transform.mjs"] },
+  // R29-A (owner 2026-12-18, docs/r29/FACTORY_FACTS.md): confirmed factory facts B1-B8 and C1-C5 in VI and EN.
+  { sha: "fcdb38566b51034044ac8c3087e54bc703b18ddc", phase: "R29A", files: ["bioa-about-refine.mjs", "bioa-contacts-refine.mjs", "bioa-cosmetics-refine.mjs", "bioa-home-refine.mjs", "bioa-services-refine.mjs", "bioa-transform.mjs"] },
+  // R29 GEO (owner 2026-12-18, reconfirmed 2026-12-27): public Production serves 11 South-East Asian countries only;
+  // verified Google Search crawlers may read public pages (tests/maintenance-host-gate.test.mjs).
+  { sha: "de5846031b878665762626b436c9fd5994ebf685", phase: "R29GEO", files: ["functions/_middleware.js"] },
+  { sha: "b02e4dc9beec14082424f96bf5395ac8a0c25edb", phase: "R29GEO", files: ["functions/_middleware.js"] },
+  // R29-A (owner 2026-12-18): Home capabilities heading and first card; neutral GMP/HACCP/QC marks on Cosmetics.
+  { sha: "5434054afa3f32e6629ad43ae977e0e86ab363ff", phase: "R29A", files: ["bioa-cosmetics-refine.mjs", "bioa-home-refine.mjs", "bioa-transform.mjs"] },
+  // R29 LANG (owner accepted the VI/EN flow 2026-12-18): default Home language by country, remembered manual choice.
+  { sha: "27f6f4eedba183fc0a9f54765e2e18f978c99ec8", phase: "R29LANG", files: ["assets/js/bioa-language.js", "bioa-home-refine.mjs", "functions/_middleware.js"] }
 ];
+// Baseline tests whose expectations changed with an approved phase. Each is pinned to the reviewed content (git blob):
+// any later edit or deletion fails until it is reviewed and re-pinned here.
+const REVIEWED_TESTS = {
+  // B7: approved EN factory name.
+  "tests/footer-brand-socials.test.mjs": "cb0feb7e28b2527c0bc299dcb2d6a4b419fcb8ed",
+  "tests/phase2b-footer-owner-convergence.test.mjs": "72b5db3b423251c2dc40252c8e73eaa718e2029b",
+  // B4: Mother & Baby removed, five category cards.
+  "tests/phase2b-cosmetics-convergence.test.mjs": "b03cde808535c0b4a451118abff313f8c0f294a9",
+  "tests/phase2b-cross-device-owner-audit.mjs": "330c94a397f0469e4e4968dba8e8a8a5d561df67",
+  // C1: the Home mobile production owner reads the desktop copy, so its argument list changed.
+  "tests/phase2b-home-dead-css.test.mjs": "f4577211e599ea1b4569980d1f8721079832ed76",
+  // R29 GEO/LANG: public mode is country-gated; the locked Preview API check is kept.
+  "tests/maintenance-host-gate.test.mjs": "c154d316297f2a74fbe2902b3a38b5816582365f"
+};
 const git = (...a) => spawnSync("git", a, { encoding: "utf8" });
 
 test("protected BIO-A modules change only through approved phase commits", () => {
@@ -74,7 +123,12 @@ test("protected BIO-A modules change only through approved phase commits", () =>
   }
 });
 
-test("pre-existing tests unchanged", () => {
+test("pre-existing tests unchanged, except reviewed content", () => {
   const r = git("diff", "--name-only", "--diff-filter=MD", BASELINE, "--", "tests");
-  assert.equal(r.stdout.trim(), "", "modified/deleted existing tests:\n" + r.stdout);
+  assert.equal(r.status, 0, r.stderr);
+  const changed = r.stdout.split("\n").filter(Boolean).filter(f => {
+    const blob = git("hash-object", "--path", f, f); // working tree content, so uncommitted edits count too
+    return blob.status !== 0 || blob.stdout.trim() !== REVIEWED_TESTS[f];
+  });
+  assert.deepEqual(changed, [], "modified/deleted existing tests");
 });

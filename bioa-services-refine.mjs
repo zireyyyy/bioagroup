@@ -14,16 +14,16 @@ const serviceContent={
     ],
     scenariosTitle:"Giải Pháp Theo Từng Nhu Cầu",
     scenarios:[
-      ["Thương hiệu mới có thể kết hợp sản xuất, lựa chọn chai lọ, thiết kế bao bì và chuẩn bị lộ trình hồ sơ trong cùng một kế hoạch triển khai.","Khởi Tạo Thương Hiệu","Giải pháp mẫu"],
-      ["Dự án đã có công thức hoặc bán thành phẩm có thể tập trung vào chai lọ, sang chiết, đóng gói và hoàn thiện nhãn trước khi ra thị trường.","Sang Chiết & Hoàn Thiện","Giải pháp mẫu"],
-      ["Doanh nghiệp đã có sản phẩm có thể sử dụng riêng từng dịch vụ như thiết kế bao bì, thay đổi chai lọ hoặc hỗ trợ hồ sơ & công bố.","Mở Rộng & Chuẩn Hóa","Giải pháp mẫu"]
+      ["Thương hiệu mới có thể kết hợp sản xuất, lựa chọn chai lọ, thiết kế bao bì và chuẩn bị lộ trình hồ sơ trong cùng một kế hoạch triển khai.","Khởi Tạo Thương Hiệu","Sản xuất • Chai lọ • Thiết kế bao bì • Hồ sơ"],
+      ["Dự án đã có công thức hoặc bán thành phẩm có thể tập trung vào chai lọ, sang chiết, đóng gói và hoàn thiện nhãn trước khi ra thị trường.","Sang Chiết & Hoàn Thiện","Chai lọ • Sang chiết • Đóng gói • Nhãn"],
+      ["Doanh nghiệp đã có sản phẩm có thể sử dụng riêng từng dịch vụ như thiết kế bao bì, thay đổi chai lọ hoặc hỗ trợ hồ sơ & công bố.","Mở Rộng & Chuẩn Hóa","Thiết kế bao bì • Chai lọ • Hồ sơ & công bố"]
     ],
     rangeTitle:"Dịch Vụ Bio-A Group",
     range:[
       ["Sản Xuất & Gia Công Dược Mỹ Phẩm","Nhà máy hỗ trợ sản xuất OEM/ODM theo định hướng thương hiệu, từ mẫu đã duyệt đến triển khai thành phẩm và kiểm soát các công đoạn sản xuất."],
       ["Đóng Gói & Sang Chiết Mỹ Phẩm","Hỗ trợ sang chiết, đóng gói và hoàn thiện sản phẩm theo dung tích, quy cách bao bì và kế hoạch triển khai của từng dự án."],
-      ["Đăng Ký Thương Hiệu & Công Bố","Tư vấn lộ trình thông tin thương hiệu, nhãn, hồ sơ công bố và các hạng mục cần chuẩn bị trước khi đưa sản phẩm ra thị trường."],
-      ["Chai Lọ Mỹ Phẩm","Hỗ trợ lựa chọn chai, lọ, hũ, tuýp và dung tích phù hợp với kết cấu sản phẩm, phân khúc và định hướng nhận diện thương hiệu."],
+      ["Đăng Ký Nhãn Hiệu & Công Bố Sản Phẩm","Bio-A Group hỗ trợ chuẩn bị và trực tiếp nộp hồ sơ đăng ký nhãn hiệu. Hồ sơ công bố sản phẩm có thể chuẩn bị song song theo tiến độ dự án."],
+      ["Cung Ứng Bao Bì Mỹ Phẩm","Bio-A Group cung ứng và hỗ trợ tìm nguồn bao bì đa dạng mẫu mã, từ tuýp, chai airless, hũ đến sachet, doypack và chai/lọ."],
       ["Thiết Kế Bao Bì Mỹ Phẩm","Hỗ trợ định hướng nhãn, bố cục thông tin và thiết kế bao bì để sản phẩm đồng bộ với nhận diện thương hiệu và quy cách sản xuất."]
     ]
   },
@@ -42,16 +42,16 @@ const serviceContent={
     ],
     scenariosTitle:"Solutions for Different Project Needs",
     scenarios:[
-      ["A new brand can combine manufacturing, container selection, packaging design and documentation planning in one coordinated rollout.","New Brand Launch","Sample solution"],
-      ["A project with an existing formula or bulk product can focus on containers, filling, packing and label completion before market launch.","Filling & Finishing","Sample solution"],
-      ["An established business can use individual services such as packaging design, container changes or documentation and notification support.","Portfolio Expansion","Sample solution"]
+      ["A new brand can combine manufacturing, container selection, packaging design and documentation planning in one coordinated rollout.","New Brand Launch","Manufacturing • Containers • Packaging design • Documentation"],
+      ["A project with an existing formula or bulk product can focus on containers, filling, packing and label completion before market launch.","Filling & Finishing","Containers • Filling • Packing • Labels"],
+      ["An established business can use individual services such as packaging design, container changes or documentation and notification support.","Portfolio Expansion","Packaging design • Containers • Documentation & notification"]
     ],
     rangeTitle:"Bio-A Group Services",
     range:[
       ["Cosmetic & Cosmeceutical Manufacturing","OEM/ODM manufacturing support from approved samples through finished-product production and controlled manufacturing stages."],
       ["Cosmetic Filling & Packing","Filling, packing and finishing support based on target volume, packaging specifications and each project's rollout plan."],
-      ["Trademark & Product Notification Support","Guidance on brand information, labels, product-notification documentation and preparation before market launch."],
-      ["Cosmetic Bottles & Containers","Support selecting bottles, jars, tubes and capacities that suit product texture, positioning and brand presentation."],
+      ["Trademark Filing & Product Notification","Bio-A Group helps prepare and directly files trademark applications. We can prepare product notification documentation in parallel, depending on the project schedule."],
+      ["Cosmetic Packaging Supply","Bio-A Group supplies and helps source a range of packaging designs, including tubes, airless bottles, jars, sachets, doypacks and bottles."],
       ["Cosmetic Packaging Design","Support label direction, information layout and packaging design aligned with brand identity and production specifications."]
 
     ]
@@ -204,6 +204,8 @@ function patchRouteCss($){
 export function applyOtherServicesRefinement($,route,lang="vi"){
   if(route!=="/dich-vu-khac/")return;
   const key=lang==="en"?"en":"vi";
+  // R27 SEO: this page had the shared default description of Home; it now describes its own content.
+  {const d=key==="en"?"Bio-A Group services for cosmetic brands: contract manufacturing, containers, filling and packing, packaging design, brand registration and product notification.":"Dịch vụ hỗ trợ thương hiệu mỹ phẩm của Bio-A Group: sản xuất gia công, chai lọ, sang chiết và đóng gói, thiết kế bao bì, đăng ký thương hiệu và hồ sơ công bố sản phẩm.";$('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]').attr("content",d);}
   applyHero($,key);
   applyWhy($);
   applyProcess($,key);

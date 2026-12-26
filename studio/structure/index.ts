@@ -29,8 +29,8 @@ export const structure: StructureResolver = (S) =>
                     S.documentList()
                       .title(REGISTRY.pages[key].labelVi)
                       .schemaType('imageSlot')
-                      .filter('_type == "imageSlot" && page == $page')
-                      .params({page: key})
+                      .filter('_type == "imageSlot" && page == $page && slotId in $slotIds')
+                      .params({page: key, slotIds: REGISTRY.pages[key].images.map(({id}) => id)})
                       .defaultOrdering([{field: 'order', direction: 'asc'}])
                       .canHandleIntent(() => false),
                   ),
